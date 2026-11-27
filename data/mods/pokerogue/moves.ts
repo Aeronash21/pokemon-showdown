@@ -84,6 +84,74 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		pp: 5,
 	},
+	// PokéRogue has no species locks on these (Klink, Klang, Klinklang and
+	// Togedemaru learn Aura Wheel there; Sketch and PokeRogue Fusion can give
+	// either to anything). Aura Wheel is still Dark for Hangry Morpeko.
+	aurawheel: {
+		inherit: true,
+		onTry: undefined,
+		desc: "Has a 100% chance to raise the user's Speed by 1 stage. If the user is a Morpeko in Hangry Mode, this " +
+			"move is Dark type. Any Pokemon can use this move (as in PokéRogue).",
+		shortDesc: "100% chance to raise Speed by 1. Hangry Morpeko: Dark type.",
+	},
+	hyperspacefury: {
+		inherit: true,
+		onTry: undefined,
+		desc: "Lowers the user's Defense by 1 stage. This move cannot be redirected to a different target by any effect. " +
+			"Any Pokemon can use this move (as in PokéRogue).",
+		shortDesc: "Lowers user's Def by 1; breaks protect; bypasses Substitute.",
+	},
+	// No Retreat works once each time the Pokémon comes in, even when something
+	// else (Mean Look...) already traps it.
+	noretreat: {
+		inherit: true,
+		onTry(source, target, move) {
+			if (source.volatiles['noretreat'] || source.m.noRetreatSwitchIn === source.previouslySwitchedIn) return false;
+			if (source.volatiles['trapped']) {
+				delete move.volatileStatus;
+			}
+		},
+		onHit(target, source) {
+			source.m.noRetreatSwitchIn = source.previouslySwitchedIn;
+		},
+		desc: "Raises the user's Attack, Defense, Special Attack, Special Defense, and Speed by 1 stage, but it " +
+			"becomes prevented from switching out. The user can still switch out if it uses Baton Pass, Flip Turn, " +
+			"Parting Shot, Shed Tail, Teleport, U-turn, or Volt Switch. Works only once each time the user comes in " +
+			"(as in PokéRogue).",
+		shortDesc: "Raises all stats by 1 (not acc/eva). Traps user. Once per switch-in.",
+	},
+	// PokéRogue's Sheer Force boosts every move with an effect chance, so
+	// Thousand Waves' trapping is a secondary effect, like Spirit Shackle's:
+	// Sheer Force boosts the move and drops the trapping.
+	thousandwaves: {
+		inherit: true,
+		onHit: undefined,
+		secondary: {
+			chance: 100,
+			onHit(target, source, move) {
+				if (source.isActive) target.addVolatile('trapped', source, move, 'trapper');
+			},
+		},
+	},
+	// Telekinesis doesn't work on Wiglett or Wugtrio either.
+	telekinesis: {
+		inherit: true,
+		condition: {
+			inherit: true,
+			onStart(target) {
+				if (['Diglett', 'Dugtrio', 'Palossand', 'Sandygast', 'Wiglett', 'Wugtrio'].includes(target.baseSpecies.baseSpecies) ||
+					target.baseSpecies.name === 'Gengar-Mega') {
+					this.add('-immune', target);
+					return null;
+				}
+				if (target.volatiles['smackdown'] || target.volatiles['ingrain']) return false;
+				this.add('-start', target, 'Telekinesis');
+			},
+		},
+	},
+	// (Belch, Stuff Cheeks, Fake Out and First Impression keep the main-series
+	// selection rules, not Champions': see KEEP_MAIN_SERIES in scripts.ts.)
+
 	// (Metronome, Assist, Sleep Talk, Copycat, Mirror Move, Encore, Instruct and
 	// Sketch follow PokéRogue's banlists: move-lists.ts.)
 	sketch: {

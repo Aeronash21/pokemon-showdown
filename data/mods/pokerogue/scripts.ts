@@ -205,6 +205,24 @@ export function neutralizedByFoe(pokemon: Pokemon) {
 	return false;
 }
 
+/**
+ * Pokémon Champions changes that PokéRogue didn't take (it took the others):
+ * these keep their main-series (Gen 9) versions of the fields listed.
+ * - Belch can't be chosen until the user has eaten a Berry, and Stuff Cheeks
+ *   until it holds one.
+ * - Fake Out and First Impression can still be chosen after the first turn
+ *   (they just fail), so a Choice item or Encore doesn't force Struggle.
+ */
+const KEEP_MAIN_SERIES: {[table in 'Moves' | 'Abilities']: {[id: string]: string[]}} = {
+	Moves: {
+		belch: ['onDisableMove'],
+		stuffcheeks: ['onDisableMove'],
+		fakeout: ['onDisableMove'],
+		firstimpression: ['onDisableMove'],
+	},
+	Abilities: {},
+};
+
 /** Ditto's powders, which in the games stop working once it transforms. */
 const DITTO_POWDERS = {
 	metalpowder: {
@@ -388,8 +406,27 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 		}
 
-		// Pokémon Champions' move and ability changes (not its move bans).
+		// Pokémon Champions' move and ability changes (not its move bans), apart
+		// from the ones PokéRogue didn't take (KEEP_MAIN_SERIES).
 		applyChampionsChanges(this);
+		const mainSeries = this.mod('gen9').data;
+		for (const table of ['Moves', 'Abilities'] as const) {
+			for (const [id, fields] of Object.entries(KEEP_MAIN_SERIES[table])) {
+				const entry = this.modData(table, id) as AnyObject;
+				const original = mainSeries[table][id] as AnyObject;
+				for (const field of fields) {
+					if (original[field] === undefined) delete entry[field];
+					else entry[field] = original[field];
+				}
+			}
+		}
+
+		// Serene Grace doesn't double King's Rock's or Razor Fang's flinch chance
+		// (PokéRogue: Serene Grace doesn't affect items). They add the flinch
+		// after Serene Grace has run (it's -2).
+		for (const id of ['kingsrock', 'razorfang']) {
+			(this.modData('Items', id) as AnyObject).onModifyMovePriority = -3;
+		}
 
 		// The moves each Pokémon has learnt in any game but not in PokéRogue
 		// (all-game-moves.ts, from tools/pokerogue/build-all-game-moves.cjs).
@@ -467,7 +504,20 @@ export const Scripts: ModdedBattleScriptsData = {
 		// Transform / Imposter copy the target's passive along with its ability,
 		// except for Ditto, which keeps only its own passive (Adaptability).
 		transformInto(pokemon, effect) {
-			const transformed = Pokemon.prototype.transformInto.call(this, pokemon, effect || undefined);
+			// A Pokémon Terastallized into the Stellar type can Transform, as in
+			// PokéRogue (the core check refuses it; Ogerpon and Terapagos still can't).
+			const stellar = this.terastallized === 'Stellar' && !['Ogerpon', 'Terapagos'].includes(this.species.baseSpecies);
+			if (stellar) this.terastallized = undefined;
+			let transformed;
+			try {
+				transformed = Pokemon.prototype.transformInto.call(this, pokemon, effect || undefined);
+			} finally {
+				if (stellar) this.terastallized = 'Stellar';
+			}
+			if (transformed && stellar) {
+				this.knownType = true;
+				this.apparentType = 'Stellar';
+			}
 			if (transformed) {
 				const isDitto = this.baseSpecies.baseSpecies === 'Ditto';
 				// (none when it copied that same ability: then it's already its ability)

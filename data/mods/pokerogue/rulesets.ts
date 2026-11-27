@@ -349,6 +349,19 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			source.m.battleBondSwitchIn = source.previouslySwitchedIn;
 			this.boost({atk: 1, spa: 1, spe: 1}, source, source, this.dex.abilities.get('battlebond'));
 		},
+		// PokéRogue's OHKO accuracy: 30% (20% for Sheer Cold from a non-Ice user)
+		// + 100 x (1 - target's level / user's level), instead of + the level
+		// difference. The same at equal levels; it only changes things when the
+		// levels differ (random battles). A target above the user's level is
+		// still immune, and accuracy changes still don't apply.
+		onAccuracy(accuracy, target, source, move) {
+			if (!move.ohko || typeof accuracy !== 'number' || target.isSemiInvulnerable()) return;
+			if (target.level > source.level) return;
+			const base = move.ohko === 'Ice' && !source.hasType('Ice') ? 20 : 30;
+			// (PokéRogue rolls a whole number below the fractional accuracy, so
+			// in effect it rounds up)
+			return Math.min(100, Math.ceil(base + 100 * (1 - target.level / source.level)));
+		},
 	},
 	pokeroguefusionmod: {
 		effectType: 'Rule',

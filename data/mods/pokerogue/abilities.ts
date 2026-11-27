@@ -97,8 +97,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 	},
 	// Victreebel line: 1.5x Atk and Sp. Def for itself and allies in sun.
+	// Like Forecast, it can't be taken by Skill Swap or Wandering Spirit.
 	flowergift: {
 		inherit: true,
+		flags: {failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, breakable: 1, failskillswap: 1},
 		onAllyModifyAtk(atk, pokemon) {
 			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())) {
 				return this.chainModify(1.5);
@@ -236,5 +238,57 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		desc: "On switch-in, this Pokemon's Defense is raised by 1 stage.",
 		shortDesc: "On switch-in, this Pokemon's Defense is raised by 1 stage.",
+	},
+	// Supersweet Syrup also works every time the Pokémon comes in.
+	supersweetsyrup: {
+		inherit: true,
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Supersweet Syrup');
+			for (const target of pokemon.adjacentFoes()) {
+				if (target.volatiles['substitute']) {
+					this.add('-immune', target);
+				} else {
+					this.boost({evasion: -1}, target, pokemon, null, true);
+				}
+			}
+		},
+		desc: "On switch-in, this Pokemon lowers the evasiveness of adjacent opponents by 1 stage.",
+		shortDesc: "On switch-in, lowers the evasiveness of adjacent opponents by 1 stage.",
+	},
+	// Poison Puppeteer works for any Pokémon (a PokeRogue Fusion with Pecharunt,
+	// shared abilities in Chaos), not just Pecharunt.
+	poisonpuppeteer: {
+		inherit: true,
+		onAnyAfterSetStatus(status, target, source, effect) {
+			if (source !== this.effectState.target || target === source) return;
+			// Moves, and Toxic Chain (Pecharunt's PokéRogue passive, or a shared ability)
+			if (effect.effectType !== 'Move' && effect.name !== 'Toxic Chain') return;
+			if (status.id === 'psn' || status.id === 'tox') {
+				target.addVolatile('confusion');
+			}
+		},
+		desc: "If this Pokemon poisons a target, the target also becomes confused.",
+		shortDesc: "If this Pokemon poisons a target, the target also becomes confused.",
+	},
+	// Forecast can't be taken by Skill Swap or Wandering Spirit (nor Flower Gift).
+	forecast: {
+		inherit: true,
+		flags: {failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1},
+	},
+	// Imposter copies a random opposing Pokémon it can transform into, instead
+	// of the one directly opposite (in doubles). If none can be copied, nothing
+	// happens.
+	imposter: {
+		inherit: true,
+		onSwitchIn(pokemon) {
+			const foes = pokemon.foes();
+			this.prng.shuffle(foes);
+			for (const target of foes) {
+				if (pokemon.transformInto(target, this.dex.abilities.get('imposter'))) return;
+			}
+		},
+		desc: "On switch-in, this Pokemon Transforms into a random opposing Pokemon it can copy (as in PokéRogue). " +
+			"This Ability does not activate if this Pokemon is Skill Swapped or if Neutralizing Gas leaves the field.",
+		shortDesc: "On switch-in, this Pokemon Transforms into a random foe it can copy.",
 	},
 };
