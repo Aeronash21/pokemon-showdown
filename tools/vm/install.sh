@@ -106,6 +106,13 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+if [[ -f "$SERVER_DIR/tools/vm/backup.sh" ]] && node_ok; then
+	step "Backing up before updating"
+	bash "$SERVER_DIR/tools/vm/backup.sh" --label before-update ||
+		warn "The backup didn't finish (see above); updating anyway, which keeps accounts, ranks, ladders and logs."
+fi
+
+# ---------------------------------------------------------------------------
 step "Installing system packages (git, build tools, Caddy)"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
@@ -332,8 +339,53 @@ Environment=NODE_ENV=production
 [Install]
 WantedBy=multi-user.target
 EOF
+# nightly backups (tools/vm/backup.sh); the settings file is only written once
+cat > /etc/systemd/system/showdown-backup.service <<EOF
+[Unit]
+Description=Back up the Pokemon Showdown server (tools/vm/backup.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $SERVER_DIR/tools/vm/backup.sh
+Environment=HOME=/root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+Nice=10
+IOSchedulingClass=idle
+EOF
+cat > /etc/systemd/system/showdown-backup.timer <<EOF
+[Unit]
+Description=Back up the Pokemon Showdown server every night
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+if [[ ! -f /etc/showdown-backup.conf ]]; then
+	cat > /etc/showdown-backup.conf <<EOF
+# Settings for the nightly backups (tools/vm/backup.sh). install.sh only writes
+# this file once, so edit it freely. Backups go in $BASE/backups.
+
+# how many backups to keep on the VM
+KEEP=7
+# include the game server's logs (battles, chat, modlog)? yes or no; they can get big
+LOGS=yes
+# a Google Cloud Storage bucket to copy each backup to, so it survives the VM,
+# e.g. BUCKET=gs://your-showdown-backups (see "Backups" in tools/vm/README.md)
+BUCKET=
+# how many backups to keep in the bucket (0 keeps them all)
+BUCKET_KEEP=14
+EOF
+	chmod 644 /etc/showdown-backup.conf
+fi
 systemctl daemon-reload
 systemctl enable --quiet showdown-login showdown
+systemctl enable --quiet --now showdown-backup.timer
 systemctl restart showdown-login showdown
 
 # ---------------------------------------------------------------------------
@@ -397,6 +449,12 @@ if [[ -n "$RANKED" ]]; then
 	echo
 	echo "Other ranked names on your server. They should register soon, before anyone else does:"
 	echo "$RANKED"
+fi
+
+echo
+echo "Backups: every night in $BASE/backups (settings: /etc/showdown-backup.conf)."
+if ! grep -qE '^BUCKET=.+' /etc/showdown-backup.conf; then
+	echo "They're only on this VM until you set a bucket for them; see \"Backups\" in $SERVER_DIR/tools/vm/README.md."
 fi
 
 MINUTES=$(( ($(date +%s) - STARTED) / 60 ))

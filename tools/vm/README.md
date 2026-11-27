@@ -35,7 +35,8 @@ Pulls the newest server and client from GitHub, rebuilds and restarts:
     sudo bash /opt/showdown/server/tools/vm/update.sh
 
 Restarting ends battles in progress, so update when it's quiet (or `/lockdown`
-first). Kept across updates: accounts, ranks (`config/usergroups.csv` on the VM),
+first). Each update makes a backup first (see [Backups](#backups)). Kept across
+updates: accounts, ranks (`config/usergroups.csv` on the VM),
 ladders and logs. Other files the server changed in `config/` take GitHub's
 version; the VM's own changes stay in `git stash list` in `/opt/showdown/server`.
 
@@ -46,7 +47,8 @@ version; the VM's own changes stay in `git stash list` in `/opt/showdown/server`
 | `/opt/showdown/server` | game server; settings in `config/config.js` |
 | `/opt/showdown/client` | client; players get `play.pokemonshowdown.com/index.html` |
 | `/opt/showdown/loginserver` | login server; settings in `config/config.cjs` |
-| `/opt/showdown/data/login.sqlite` | accounts (back this up) |
+| `/opt/showdown/data/login.sqlite` | accounts |
+| `/opt/showdown/backups` | backups; settings in `/etc/showdown-backup.conf` |
 | `/opt/showdown/keys` | the key pair the login server signs logins with |
 | `/etc/caddy/Caddyfile` | web address and routing |
 
@@ -55,6 +57,66 @@ Services: `showdown`, `showdown-login`, `caddy`.
     sudo systemctl restart showdown          # restart the game server
     sudo journalctl -u showdown -n 100       # its recent log
     sudo journalctl -u showdown-login -n 100 # the login server's log
+
+## Backups
+
+Every night (between 4 and 5am, the VM's time) the VM backs up everything that
+isn't on GitHub: accounts (the login database and keys), ranks, ladders, chat
+rooms, punishments, custom avatars and CSS, settings, the game server's
+databases and its logs. Each backup is one file in `/opt/showdown/backups`, and
+the newest 7 are kept. Updates make one first too.
+
+    sudo bash /opt/showdown/server/tools/vm/backup.sh        # back up now
+    sudo bash /opt/showdown/server/tools/vm/restore.sh       # list the backups
+    sudo bash /opt/showdown/server/tools/vm/restore.sh NAME  # put one back
+    systemctl list-timers showdown-backup                    # when the next one runs
+    sudo journalctl -u showdown-backup -n 20                 # how the last one went
+
+Putting one back restarts the servers (ending battles), and backs up the
+current state first, so it can be undone. It leaves the files that come from
+GitHub alone, so it never undoes an update.
+
+Settings are in `/etc/showdown-backup.conf`: `KEEP` (how many stay on the VM),
+`LOGS=no` to leave the logs out if they get big, and the bucket below.
+
+### Keeping backups off the VM
+
+A backup on the VM's own disk is gone with the VM. To also copy each one to a
+Google Cloud Storage bucket (5 GB of storage is in Google Cloud's free tier, in
+us-west1, us-central1 and us-east1):
+
+1. **Make a bucket.** In the Cloud console: Cloud Storage > Buckets > Create.
+   Choose *Region* and the VM's region, and the *Standard* storage class. Leave
+   public access prevented: backups hold password hashes and the login key.
+2. **Let the VM write to it.** A VM can only read Cloud Storage unless told
+   otherwise, and that can only change while it's stopped (which ends battles).
+   In Compute Engine > VM instances: open the VM, click *Stop*, then *Edit*.
+   Under *Access scopes* choose *Set access for each API*, set *Storage* to
+   *Read Write*, save, and click *Start*. Or in Cloud Shell:
+
+       gcloud compute instances stop VM_NAME --zone ZONE
+       gcloud compute instances set-service-account VM_NAME --zone ZONE --scopes default,storage-rw
+       gcloud compute instances start VM_NAME --zone ZONE
+
+   If the VM's external IP address isn't reserved as static, it can change when
+   the VM starts again: check it still matches on duckdns.org.
+3. **Tell the backups about it.** `sudo nano /etc/showdown-backup.conf`, set
+   `BUCKET=gs://your-bucket-name`, save, and test it with
+   `sudo bash /opt/showdown/server/tools/vm/backup.sh`.
+
+The newest 14 are kept in the bucket (`BUCKET_KEEP`). Each backup's size is
+shown when it's made: at 14 backups, each has to stay under about 350 MB to fit
+in the free 5 GB (`LOGS=no` makes them much smaller).
+
+If copying says access is denied (403) rather than insufficient scopes, the
+VM's service account also needs a role on the bucket: on the bucket's
+*Permissions* tab, *Grant access* to the service account shown on the VM's page
+(`…-compute@developer.gserviceaccount.com`), with the role *Storage Object Admin*.
+
+To move to a new VM: run `install.sh` there, then put back a backup straight
+from the bucket (reading needs no scope change):
+
+    sudo bash /opt/showdown/server/tools/vm/restore.sh gs://your-bucket-name/showdown-backup-….tar.gz
 
 ## Notes
 

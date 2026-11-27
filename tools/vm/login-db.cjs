@@ -10,6 +10,9 @@
  *       Registers the name, or changes its password if it's registered. The
  *       password comes from standard input, so it never shows up in the
  *       process list or shell history.
+ *   node login-db.cjs backup DATABASE_FILE COPY_FILE
+ *       Copies a SQLite database safely, even while a server is using it
+ *       (for tools/vm/backup.sh; works for the game server's databases too).
  */
 'use strict';
 
@@ -19,7 +22,8 @@ const { DatabaseSync } = require('node:sqlite');
 
 const toID = name => `${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const usage = () => {
-	console.error('Usage: node login-db.cjs init DB SCHEMA | has-user DB NAME | set-password LOGINDIR DB NAME < password');
+	console.error('Usage: node login-db.cjs init DB SCHEMA | has-user DB NAME | set-password LOGINDIR DB NAME < password | ' +
+		'backup DB COPY');
 	process.exit(2);
 };
 
@@ -65,6 +69,15 @@ if (command === 'init') {
 		).run(userid, username, hash, Math.floor(Date.now() / 1000));
 		db.close();
 		console.log(`"${username}" is registered on your login server.`);
+	});
+} else if (command === 'backup') {
+	const [dbPath, copyPath] = args;
+	if (!dbPath || !copyPath) usage();
+	const { backup } = require('node:sqlite');
+	const db = new DatabaseSync(dbPath, { readOnly: true });
+	backup(db, copyPath).then(() => db.close(), err => {
+		console.error(`Couldn't copy ${dbPath}: ${err.message}`);
+		process.exit(1);
 	});
 } else {
 	usage();
