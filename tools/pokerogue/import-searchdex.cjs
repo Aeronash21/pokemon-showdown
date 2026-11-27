@@ -150,6 +150,12 @@ const NAME_OVERRIDES = {
 	'Plant Wormadam': 'Wormadam',
 	'Red Meteor Minior': 'Minior-Meteor',
 	'Red Minior': 'Minior',
+	// PokéRogue calls Super Size "Jumbo", as in Legends: Z-A (since 1.12.1.2).
+	// Without these they'd be read as cosmetic variants and dropped.
+	'Jumbo Pumpkaboo': 'Pumpkaboo-Super',
+	'Jumbo Gourgeist': 'Gourgeist-Super',
+	'Super Pumpkaboo': 'Pumpkaboo-Super',
+	'Super Gourgeist': 'Gourgeist-Super',
 };
 
 /*

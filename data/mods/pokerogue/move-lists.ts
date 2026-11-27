@@ -1,5 +1,5 @@
 /**
- * PokéRogue's move banlists (src/data/moves/invalid-moves.ts, 215a58a 2026-10-27), built
+ * PokéRogue's move banlists (src/data/moves/invalid-moves.ts, 915fae1ee 2026-11-18), built
  * by tools/pokerogue/build-move-lists.cjs: the moves each move-calling move
  * (and Encore, Instruct, Sketch) can't use in PokéRogue. PokéRogue diverges
  * from the main games on purpose: most signature moves can be called by

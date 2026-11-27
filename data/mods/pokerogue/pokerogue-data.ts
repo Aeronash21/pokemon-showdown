@@ -14,8 +14,8 @@ export const PokeRogueData: {
 	/** species ids that are in PokeRogue */
 	species: string[],
 } = {
-	version: "1.12.1.0",
-	date: "2026-10-15",
+	version: "1.12.2.8",
+	date: "2026-11-19",
 	passives: {
 	"bulbasaur": "Grassy Surge",
 	"ivysaur": "Grassy Surge",
@@ -9144,13 +9144,13 @@ export const PokeRogueData: {
 	],
 	"toedscool": [
 		"Strength Sap",
-		"Topsy-Turvy",
+		"Muddy Water",
 		"Sappy Seed",
 		"Tail Glow"
 	],
 	"toedscruel": [
 		"Strength Sap",
-		"Topsy-Turvy",
+		"Muddy Water",
 		"Sappy Seed",
 		"Tail Glow"
 	],

@@ -49,9 +49,9 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"inherit": true,
 		"baseStats": {
 			"hp": 119,
-			"atk": 108,
+			"atk": 105,
 			"def": 125,
-			"spa": 105,
+			"spa": 108,
 			"spd": 110,
 			"spe": 63
 		},
@@ -776,8 +776,8 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"inherit": true,
 		"baseStats": {
 			"hp": 100,
-			"atk": 120,
-			"def": 110,
+			"atk": 110,
+			"def": 120,
 			"spa": 160,
 			"spd": 85,
 			"spe": 60

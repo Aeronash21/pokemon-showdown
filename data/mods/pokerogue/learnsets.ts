@@ -4700,7 +4700,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"electroweb": [
 				"9M"
@@ -4719,6 +4719,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"snore": [
 				"9M"
+			],
+			"stringshot": [
+				"9L1"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"terablast": [
 				"9M"
@@ -4752,7 +4758,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"bugbuzz": [
 				"9L31"
@@ -4809,6 +4815,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"gust": [
+				"9L1"
+			],
+			"harden": [
 				"9L1"
 			],
 			"hiddenpower": [
@@ -4987,7 +4996,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"bugbuzz": [
 				"9L31"
@@ -5044,6 +5053,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"gust": [
+				"9L1"
+			],
+			"harden": [
 				"9L1"
 			],
 			"hiddenpower": [
@@ -5235,7 +5247,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"closecombat": [
 				"9E"
@@ -5251,6 +5263,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"noxioustorque": [
 				"9E"
+			],
+			"poisonsting": [
+				"9L1"
+			],
+			"stringshot": [
+				"9L1"
 			],
 			"terablast": [
 				"9M"
@@ -5290,7 +5308,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"closecombat": [
 				"9E"
@@ -5351,6 +5369,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"harden": [
+				"9L1"
 			],
 			"hiddenpower": [
 				"9M"
@@ -5528,7 +5549,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"bugbite": [
-				"9M"
+				"9L9"
 			],
 			"closecombat": [
 				"9E"
@@ -5589,6 +5610,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"harden": [
+				"9L1"
 			],
 			"hiddenpower": [
 				"9M"
@@ -6176,7 +6200,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hurricane": [
-				"9T"
+				"9L56"
 			],
 			"hyperbeam": [
 				"9M"
@@ -6366,7 +6390,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hurricane": [
-				"9T"
+				"9L56"
 			],
 			"hyperbeam": [
 				"9M"
@@ -7800,7 +7824,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"toxic": [
-				"9T"
+				"9L62"
 			],
 			"toxicspikes": [
 				"9M"
@@ -7849,7 +7873,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -7966,7 +7990,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -8045,6 +8069,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -8141,7 +8168,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -8261,7 +8288,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -8346,6 +8373,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -8445,7 +8475,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -8562,7 +8592,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -8644,6 +8674,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -8740,7 +8773,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -8860,7 +8893,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -8942,6 +8975,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -9038,7 +9074,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -9158,7 +9194,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -9240,6 +9276,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -9336,7 +9375,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -9453,7 +9492,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -9535,6 +9574,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -9631,7 +9673,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -9748,7 +9790,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -9830,6 +9872,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -9926,7 +9971,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -10046,7 +10091,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -10128,6 +10173,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -10224,7 +10272,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -10344,7 +10392,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -10429,6 +10477,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -10531,7 +10582,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -10663,7 +10714,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -10748,6 +10799,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -10847,7 +10901,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -10979,7 +11033,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -11064,6 +11118,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -11163,7 +11220,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -11295,7 +11352,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -11380,6 +11437,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -11708,7 +11768,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"agility": [
-				"9M"
+				"9L28"
 			],
 			"amnesia": [
 				"9M"
@@ -13577,6 +13637,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"brickbreak": [
 				"9M"
 			],
+			"bubblebeam": [
+				"9L18"
+			],
 			"calmmind": [
 				"9E",
 				"9M"
@@ -13585,13 +13648,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L14"
 			],
 			"cosmicpower": [
 				"9L34"
@@ -13741,7 +13807,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"magicalleaf": [
-				"9M"
+				"9L16"
 			],
 			"megakick": [
 				"9M"
@@ -13860,6 +13926,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"spotlight": [
 				"9L1"
 			],
@@ -13880,6 +13949,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L10"
 			],
 			"swift": [
 				"9M"
@@ -13975,6 +14047,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"brickbreak": [
 				"9M"
 			],
+			"bubblebeam": [
+				"9L18"
+			],
 			"calmmind": [
 				"9E",
 				"9M"
@@ -13983,13 +14058,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L14"
 			],
 			"cosmicpower": [
 				"9L34"
@@ -14151,7 +14229,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"magicalleaf": [
-				"9M"
+				"9L16"
 			],
 			"megakick": [
 				"9M"
@@ -14270,6 +14348,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"spotlight": [
 				"9L1"
 			],
@@ -14290,6 +14371,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L10"
 			],
 			"swift": [
 				"9M"
@@ -14385,6 +14469,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"brickbreak": [
 				"9M"
 			],
+			"bubblebeam": [
+				"9L18"
+			],
 			"calmmind": [
 				"9E",
 				"9M"
@@ -14393,13 +14480,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L14"
 			],
 			"cosmicpower": [
 				"9L34"
@@ -14561,7 +14651,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"magicalleaf": [
-				"9M"
+				"9L16"
 			],
 			"megakick": [
 				"9M"
@@ -14680,6 +14770,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"spotlight": [
 				"9L1"
 			],
@@ -14700,6 +14793,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L10"
 			],
 			"swift": [
 				"9M"
@@ -15302,13 +15398,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L11"
 			],
 			"counter": [
 				"9M"
@@ -15596,6 +15695,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swallow": [
 				"9L25"
 			],
+			"sweetkiss": [
+				"9L9"
+			],
 			"swift": [
 				"9M"
 			],
@@ -15697,13 +15799,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L11"
 			],
 			"counter": [
 				"9M"
@@ -16008,6 +16113,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swallow": [
 				"9L25"
+			],
+			"sweetkiss": [
+				"9L9"
 			],
 			"swift": [
 				"9M"
@@ -17907,7 +18015,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"quiverdance": [
-				"9T"
+				"9L59"
 			],
 			"reflect": [
 				"9M"
@@ -21726,6 +21834,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"mindreader": [
 				"9L36"
+			],
+			"mudbomb": [
+				"9L21"
 			],
 			"mudshot": [
 				"9L12"
@@ -26524,7 +26635,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"megahorn": [
-				"9T"
+				"9L56"
 			],
 			"mysticalfire": [
 				"9M"
@@ -29027,7 +29138,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L3"
 			],
 			"charm": [
-				"9M"
+				"9L7"
 			],
 			"chillingwater": [
 				"9M"
@@ -29215,8 +29326,14 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"uproar": [
 				"9M"
 			],
+			"watergun": [
+				"9L5"
+			],
 			"waterpulse": [
 				"9M"
+			],
+			"watersport": [
+				"9L3"
 			],
 			"waterfall": [
 				"9L53"
@@ -34897,6 +35014,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"lunge": [
 				"9M"
 			],
+			"machpunch": [
+				"9L10"
+			],
 			"meditate": [
 				"9L28"
 			],
@@ -34929,6 +35049,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"raindance": [
 				"9M"
+			],
+			"rapidspin": [
+				"9L10"
 			],
 			"rest": [
 				"9M"
@@ -35178,7 +35301,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"lowsweep": [
-				"9M"
+				"9L10"
 			],
 			"machpunch": [
 				"9L10"
@@ -35215,6 +35338,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"raindance": [
 				"9M"
+			],
+			"rapidspin": [
+				"9L10"
 			],
 			"rest": [
 				"9M"
@@ -36736,13 +36862,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L1"
 			],
 			"cottonguard": [
 				"9E"
@@ -36751,7 +36880,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"covet": [
-				"9M"
+				"9L16"
 			],
 			"curse": [
 				"9M"
@@ -36763,7 +36892,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L4"
 			],
 			"disarmingvoice": [
-				"9M"
+				"9L12"
 			],
 			"doubleedge": [
 				"9L46"
@@ -37014,6 +37143,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swagger": [
 				"9M"
 			],
+			"sweetkiss": [
+				"9L8"
+			],
 			"swift": [
 				"9M"
 			],
@@ -37154,7 +37286,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"ingrain": [
-				"9T"
+				"9L36"
 			],
 			"junglehealing": [
 				"9E"
@@ -39834,6 +39966,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"thunderbolt": [
 				"9M"
 			],
+			"tickle": [
+				"9L1"
+			],
 			"torment": [
 				"9M"
 			],
@@ -40151,6 +40286,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confusion": [
 				"9L11"
 			],
+			"copycat": [
+				"9L41"
+			],
 			"counter": [
 				"9M"
 			],
@@ -40268,6 +40406,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"lovelykiss": [
 				"9L8"
 			],
+			"luckychant": [
+				"9L31"
+			],
 			"lusterpurge": [
 				"9E"
 			],
@@ -40358,6 +40499,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"signalbeam": [
 				"9M"
 			],
+			"sing": [
+				"9L18"
+			],
 			"skillswap": [
 				"9M"
 			],
@@ -40378,6 +40522,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L8"
 			],
 			"takedown": [
 				"9M"
@@ -41784,6 +41931,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"fireblast": [
 				"9M"
 			],
+			"flail": [
+				"9L25"
+			],
 			"flamethrower": [
 				"9M"
 			],
@@ -41904,6 +42054,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"spite": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"stoneedge": [
 				"9M"
 			],
@@ -41921,6 +42074,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"tackle": [
+				"9L15"
 			],
 			"takedown": [
 				"9M"
@@ -42067,6 +42223,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"fireblast": [
 				"9M"
 			],
+			"flail": [
+				"9L25"
+			],
 			"flamethrower": [
 				"9M"
 			],
@@ -42187,6 +42346,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"spite": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"stoneedge": [
 				"9M"
 			],
@@ -42204,6 +42366,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"tackle": [
+				"9L15"
 			],
 			"takedown": [
 				"9M"
@@ -43301,7 +43466,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L35"
 			],
 			"covet": [
-				"9T"
+				"9L1"
 			],
 			"curse": [
 				"9M"
@@ -43500,7 +43665,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
 			],
 			"bite": [
 				"9L17"
@@ -43527,7 +43692,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"chillingwater": [
 				"9M"
@@ -43535,8 +43700,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -43548,7 +43716,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -43573,6 +43741,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"hail": [
 				"9M"
@@ -43637,6 +43808,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -43695,7 +43869,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"tackle": [
 				"9L1"
@@ -43704,7 +43878,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -43714,6 +43888,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"watergun": [
 				"9L1"
@@ -43756,7 +43933,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
+			],
+			"bite": [
+				"9L17"
 			],
 			"bodyslam": [
 				"9M"
@@ -43777,13 +43957,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -43795,7 +43978,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L37"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doublekick": [
 				"9L17"
@@ -43838,6 +44021,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"healbell": [
 				"9M"
@@ -43889,6 +44075,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"reflect": [
 				"9M"
+			],
+			"refresh": [
+				"9L23"
 			],
 			"rest": [
 				"9M"
@@ -43948,7 +44137,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"tackle": [
 				"9L1"
@@ -43957,7 +44146,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -43982,6 +44171,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"voltswitch": [
 				"9M"
@@ -44018,7 +44210,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
 			],
 			"bite": [
 				"9L17"
@@ -44036,13 +44228,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -44051,7 +44246,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -44100,6 +44295,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"healbell": [
 				"9M"
@@ -44157,6 +44355,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"reflect": [
 				"9M"
+			],
+			"refresh": [
+				"9L23"
 			],
 			"rest": [
 				"9M"
@@ -44222,7 +44423,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"tackle": [
 				"9L1"
@@ -44231,7 +44432,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"temperflare": [
 				"9M"
@@ -44244,6 +44445,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"weatherball": [
 				"9M"
@@ -46071,6 +46275,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firepunch": [
 				"9M"
 			],
+			"flail": [
+				"9L39"
+			],
 			"flamethrower": [
 				"9M"
 			],
@@ -46156,7 +46363,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"metronome": [
-				"9M"
+				"9L1"
 			],
 			"mudslap": [
 				"9M"
@@ -46166,6 +46373,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"obstruct": [
 				"9E"
+			],
+			"odorsleuth": [
+				"9L1"
 			],
 			"outrage": [
 				"9M"
@@ -46225,7 +46435,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"screech": [
-				"9M"
+				"9L20"
 			],
 			"secretpower": [
 				"9M"
@@ -46441,6 +46651,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firepunch": [
 				"9M"
 			],
+			"flail": [
+				"9L39"
+			],
 			"flamethrower": [
 				"9M"
 			],
@@ -46526,7 +46739,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"metronome": [
-				"9M"
+				"9L1"
 			],
 			"mudslap": [
 				"9M"
@@ -46536,6 +46749,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"obstruct": [
 				"9E"
+			],
+			"odorsleuth": [
+				"9L1"
 			],
 			"outrage": [
 				"9M"
@@ -46595,7 +46811,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"screech": [
-				"9M"
+				"9L20"
 			],
 			"secretpower": [
 				"9M"
@@ -51587,7 +51803,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"petalblizzard": [
-				"9T"
+				"9L70"
 			],
 			"petaldance": [
 				"9L1"
@@ -51850,7 +52066,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"petalblizzard": [
-				"9T"
+				"9L70"
 			],
 			"petaldance": [
 				"9L1"
@@ -54871,7 +55087,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"skyattack": [
-				"9T"
+				"9L63"
 			],
 			"sleeptalk": [
 				"9M"
@@ -56046,7 +56262,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"tailwind": [
-				"9T"
+				"9L56"
 			],
 			"takedown": [
 				"9M"
@@ -56064,7 +56280,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"toxic": [
-				"9T"
+				"9L62"
 			],
 			"uturn": [
 				"9M"
@@ -59315,7 +59531,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"zapcannon": [
-				"9T"
+				"9L71"
 			]
 		}
 	},
@@ -59604,7 +59820,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"zapcannon": [
-				"9T"
+				"9L71"
 			]
 		}
 	},
@@ -59742,6 +59958,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"playrough": [
 				"9M"
 			],
+			"poisonpowder": [
+				"9L14"
+			],
 			"pollenpuff": [
 				"9M"
 			],
@@ -59825,7 +60044,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"toxic": [
-				"9M"
+				"9L24"
 			],
 			"trailblaze": [
 				"9M"
@@ -60064,6 +60283,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"snowscape": [
 				"9M"
+			],
+			"splash": [
+				"9L1"
 			],
 			"steelroller": [
 				"9M"
@@ -60356,6 +60578,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"snowscape": [
 				"9M"
+			],
+			"splash": [
+				"9L1"
 			],
 			"steelroller": [
 				"9M"
@@ -60756,7 +60981,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L54"
 			],
 			"doubleslap": [
 				"9L15"
@@ -60819,7 +61044,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hypervoice": [
-				"9T"
+				"9L66"
 			],
 			"hypnosis": [
 				"9L1"
@@ -60837,7 +61062,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"lowkick": [
-				"9M"
+				"9L27"
 			],
 			"lowsweep": [
 				"9M"
@@ -62175,7 +62400,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endeavor": [
-				"9M"
+				"9L25"
 			],
 			"endure": [
 				"9M"
@@ -62286,7 +62511,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"seedbomb": [
-				"9M"
+				"9L43"
 			],
 			"sleeptalk": [
 				"9M"
@@ -62316,7 +62541,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"synthesis": [
-				"9M"
+				"9L28"
 			],
 			"tackle": [
 				"9L1"
@@ -63112,7 +63337,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
+			],
+			"bite": [
+				"9L17"
 			],
 			"bodyslam": [
 				"9M"
@@ -63124,7 +63352,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
@@ -63135,8 +63363,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confusion": [
 				"9L1"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -63148,7 +63379,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -63194,6 +63425,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gravity": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"healbell": [
 				"9M"
@@ -63282,6 +63516,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -63301,7 +63538,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"safeguard": [
-				"9M"
+				"9L23"
 			],
 			"sandattack": [
 				"9L5"
@@ -63346,7 +63583,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -63365,6 +63602,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trickroom": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"weatherball": [
 				"9M"
@@ -63404,7 +63644,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L60"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
+			],
+			"bite": [
+				"9L17"
 			],
 			"bodyslam": [
 				"9M"
@@ -63416,7 +63659,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
@@ -63424,8 +63667,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confuseray": [
 				"9L17"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"crunch": [
 				"9L45"
@@ -63440,7 +63686,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -63474,6 +63720,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"guardswap": [
 				"9L41"
@@ -63547,6 +63796,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -63608,7 +63860,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"tackle": [
 				"9L1"
@@ -63617,7 +63869,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"taunt": [
 				"9M"
@@ -63642,6 +63894,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"weatherball": [
 				"9M"
@@ -65131,10 +65386,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	"wobbuffet": {
 		"learnset": {
 			"amnesia": [
-				"9M"
+				"9L1"
 			],
 			"charm": [
-				"9M"
+				"9L1"
 			],
 			"comeuppance": [
 				"9E"
@@ -65146,7 +65401,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"encore": [
-				"9M"
+				"9L1"
 			],
 			"mirrorcoat": [
 				"9L1"
@@ -65159,6 +65414,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"shedtail": [
 				"9E"
+			],
+			"splash": [
+				"9L1"
 			],
 			"taunt": [
 				"9E"
@@ -66797,7 +67055,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rockpolish": [
-				"9M"
+				"9L19"
 			],
 			"rockslide": [
 				"9L34"
@@ -66815,7 +67073,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"sandtomb": [
-				"9M"
+				"9L37"
 			],
 			"sandstorm": [
 				"9L55"
@@ -67075,7 +67333,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rockpolish": [
-				"9M"
+				"9L19"
 			],
 			"rockslide": [
 				"9L34"
@@ -67093,7 +67351,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"sandtomb": [
-				"9M"
+				"9L37"
 			],
 			"sandstorm": [
 				"9L55"
@@ -68128,7 +68386,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"airslash": [
-				"9M"
+				"9L49"
 			],
 			"assurance": [
 				"9M"
@@ -68182,7 +68440,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L39"
 			],
 			"doubleteam": [
-				"9M"
+				"9L36"
 			],
 			"dualchop": [
 				"9M"
@@ -68389,10 +68647,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"vacuumwave": [
-				"9M"
+				"9L1"
 			],
 			"venoshock": [
 				"9M"
+			],
+			"wingattack": [
+				"9L20"
 			],
 			"xscissor": [
 				"9L42"
@@ -68414,7 +68675,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"airslash": [
-				"9M"
+				"9L49"
 			],
 			"assurance": [
 				"9M"
@@ -68468,7 +68729,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L39"
 			],
 			"doubleteam": [
-				"9M"
+				"9L36"
 			],
 			"dualchop": [
 				"9M"
@@ -68675,10 +68936,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"vacuumwave": [
-				"9M"
+				"9L1"
 			],
 			"venoshock": [
 				"9M"
+			],
+			"wingattack": [
+				"9L20"
 			],
 			"xscissor": [
 				"9L42"
@@ -69793,7 +70057,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"covet": [
-				"9T"
+				"9L15"
 			],
 			"crunch": [
 				"9M"
@@ -70034,6 +70298,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"avalanche": [
 				"9M"
 			],
+			"babydolleyes": [
+				"9L1"
+			],
 			"bodyslam": [
 				"9M"
 			],
@@ -70047,7 +70314,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L33"
 			],
 			"closecombat": [
 				"9M"
@@ -70099,7 +70366,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"fling": [
-				"9M"
+				"9L45"
 			],
 			"focusblast": [
 				"9M"
@@ -70172,6 +70439,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"payback": [
 				"9L13"
+			],
+			"playnice": [
+				"9L1"
 			],
 			"playrough": [
 				"9L29"
@@ -70567,7 +70837,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"earthpower": [
-				"9T"
+				"9L58"
 			],
 			"earthquake": [
 				"9M"
@@ -71791,6 +72061,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"liquidation": [
 				"9M"
+			],
+			"lockon": [
+				"9L4"
 			],
 			"mudshot": [
 				"9M"
@@ -73322,7 +73595,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9T"
+				"9L60"
 			],
 			"odorsleuth": [
 				"9L1"
@@ -73590,7 +73863,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9T"
+				"9L60"
 			],
 			"odorsleuth": [
 				"9L1"
@@ -74196,7 +74469,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"charm": [
-				"9M"
+				"9L33"
 			],
 			"collisioncourse": [
 				"9E"
@@ -74217,7 +74490,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L42"
 			],
 			"doubleteam": [
 				"9M"
@@ -74238,13 +74511,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L19"
 			],
 			"facade": [
 				"9M"
 			],
 			"firefang": [
 				"9T"
+			],
+			"flail": [
+				"9L6"
 			],
 			"focusenergy": [
 				"9M"
@@ -74303,6 +74579,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"knockoff": [
 				"9L19"
 			],
+			"lastresort": [
+				"9L37"
+			],
 			"magnitude": [
 				"9L1"
 			],
@@ -74314,6 +74593,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"mudslap": [
 				"9M"
+			],
+			"naturalgift": [
+				"9L19"
+			],
+			"odorsleuth": [
+				"9L1"
 			],
 			"playrough": [
 				"9M"
@@ -74414,8 +74699,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swagger": [
 				"9M"
 			],
+			"tackle": [
+				"9L1"
+			],
 			"takedown": [
-				"9M"
+				"9L28"
 			],
 			"terablast": [
 				"9M"
@@ -75257,7 +75545,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"lowsweep": [
-				"9M"
+				"9L10"
+			],
+			"machpunch": [
+				"9L10"
 			],
 			"megakick": [
 				"9M"
@@ -76394,13 +76685,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"chillingwater": [
 				"9M"
 			],
 			"confide": [
 				"9M"
+			],
+			"copycat": [
+				"9L1"
 			],
 			"cottonguard": [
 				"9E"
@@ -76409,7 +76703,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"covet": [
-				"9M"
+				"9L16"
 			],
 			"curse": [
 				"9M"
@@ -76421,7 +76715,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L4"
 			],
 			"disarmingvoice": [
-				"9M"
+				"9L12"
 			],
 			"doubleedge": [
 				"9L46"
@@ -76671,6 +76965,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L8"
 			],
 			"swift": [
 				"9M"
@@ -80257,7 +80554,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dualchop": [
-				"9T"
+				"9L51"
 			],
 			"earthpower": [
 				"9M"
@@ -80603,7 +80900,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dualchop": [
-				"9T"
+				"9L51"
 			],
 			"earthpower": [
 				"9M"
@@ -84193,7 +84490,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"electroweb": [
 				"9M"
@@ -84207,11 +84504,20 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"malignantchain": [
 				"9E"
 			],
+			"poisonsting": [
+				"9L5"
+			],
 			"snore": [
 				"9M"
 			],
 			"storedpower": [
 				"9E"
+			],
+			"stringshot": [
+				"9L1"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"terablast": [
 				"9M"
@@ -84242,7 +84548,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -84283,6 +84589,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -84309,6 +84618,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"ominouswind": [
 				"9M"
+			],
+			"poisonsting": [
+				"9L5"
 			],
 			"protect": [
 				"9L37"
@@ -84361,6 +84673,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"storedpower": [
 				"9E"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9M"
 			],
@@ -84378,6 +84693,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -84411,7 +84729,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"electroweb": [
 				"9M"
@@ -84425,11 +84743,20 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"malignantchain": [
 				"9E"
 			],
+			"poisonsting": [
+				"9L5"
+			],
 			"snore": [
 				"9M"
 			],
 			"storedpower": [
 				"9E"
+			],
+			"stringshot": [
+				"9L1"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"terablast": [
 				"9M"
@@ -84457,7 +84784,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -84501,6 +84828,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -84530,6 +84860,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"poisonpowder": [
 				"9L15"
+			],
+			"poisonsting": [
+				"9L5"
 			],
 			"protect": [
 				"9L37"
@@ -84582,6 +84915,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"storedpower": [
 				"9E"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9M"
 			],
@@ -84596,6 +84932,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -84900,6 +85239,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firepunch": [
 				"9M"
 			],
+			"flail": [
+				"9L18"
+			],
 			"flash": [
 				"9M"
 			],
@@ -84970,6 +85312,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"metronome": [
 				"9M"
 			],
+			"mist": [
+				"9L9"
+			],
 			"mudshot": [
 				"9M"
 			],
@@ -84978,6 +85323,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"muddywater": [
 				"9M"
+			],
+			"naturalgift": [
+				"9L12"
 			],
 			"naturepower": [
 				"9L27"
@@ -85172,6 +85520,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firepunch": [
 				"9M"
 			],
+			"flail": [
+				"9L18"
+			],
 			"flash": [
 				"9M"
 			],
@@ -85260,6 +85611,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"metronome": [
 				"9M"
 			],
+			"mist": [
+				"9L9"
+			],
 			"mudshot": [
 				"9M"
 			],
@@ -85268,6 +85622,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"muddywater": [
 				"9M"
+			],
+			"naturalgift": [
+				"9L12"
 			],
 			"naturepower": [
 				"9L27"
@@ -85614,11 +85971,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"assurance": [
 				"9M"
 			],
+			"astonish": [
+				"9L6"
+			],
 			"attract": [
 				"9M"
 			],
 			"beatup": [
 				"9M"
+			],
+			"bide": [
+				"9L1"
 			],
 			"bitterblade": [
 				"9E"
@@ -85669,7 +86032,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"explosion": [
-				"9M"
+				"9L33"
 			],
 			"extrasensory": [
 				"9L36"
@@ -85712,6 +86075,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"harden": [
 				"9L1"
+			],
+			"headbutt": [
+				"9L24"
 			],
 			"hiddenpower": [
 				"9M"
@@ -85806,6 +86172,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"rocktomb": [
 				"9M"
 			],
+			"rollout": [
+				"9L11"
+			],
 			"round": [
 				"9M"
 			],
@@ -85870,6 +86239,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"synthesis": [
 				"9L34"
 			],
+			"tackle": [
+				"9L1"
+			],
 			"takedown": [
 				"9M"
 			],
@@ -85919,11 +86291,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"assurance": [
 				"9M"
 			],
+			"astonish": [
+				"9L6"
+			],
 			"attract": [
 				"9M"
 			],
 			"beatup": [
 				"9T"
+			],
+			"bide": [
+				"9L1"
 			],
 			"bitterblade": [
 				"9E"
@@ -85983,7 +86361,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"explosion": [
-				"9M"
+				"9L33"
 			],
 			"extrasensory": [
 				"9L36"
@@ -86032,6 +86410,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"harden": [
 				"9L1"
+			],
+			"headbutt": [
+				"9L24"
 			],
 			"heatwave": [
 				"9M"
@@ -86156,6 +86537,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"rocktomb": [
 				"9M"
 			],
+			"rollout": [
+				"9L11"
+			],
 			"round": [
 				"9M"
 			],
@@ -86225,6 +86609,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"synthesis": [
 				"9L34"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -86833,16 +87220,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"aerialace": [
-				"9M"
+				"9L29"
 			],
 			"agility": [
-				"9M"
+				"9L36"
 			],
 			"aircutter": [
-				"9M"
+				"9L22"
 			],
 			"airslash": [
-				"9M"
+				"9L40"
 			],
 			"attract": [
 				"9M"
@@ -86960,6 +87347,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"protect": [
 				"9L1"
+			],
+			"pursuit": [
+				"9L26"
+			],
+			"quickattack": [
+				"9L19"
 			],
 			"raindance": [
 				"9M"
@@ -87663,7 +88056,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L34"
 			],
 			"confide": [
 				"9M"
@@ -87785,6 +88178,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"lightscreen": [
 				"9M"
+			],
+			"luckychant": [
+				"9L19"
 			],
 			"magicroom": [
 				"9M"
@@ -87989,7 +88385,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L34"
 			],
 			"confide": [
 				"9M"
@@ -88111,6 +88507,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"lightscreen": [
 				"9M"
+			],
+			"luckychant": [
+				"9L19"
 			],
 			"magicroom": [
 				"9M"
@@ -88508,7 +88907,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"agility": [
-				"9M"
+				"9L22"
 			],
 			"aircutter": [
 				"9L1"
@@ -88516,11 +88915,14 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"airslash": [
 				"9L38"
 			],
+			"aquajet": [
+				"9L30"
+			],
 			"attract": [
 				"9M"
 			],
 			"batonpass": [
-				"9M"
+				"9L35"
 			],
 			"blizzard": [
 				"9M"
@@ -88530,6 +88932,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"bubble": [
 				"9L1"
+			],
+			"bubblebeam": [
+				"9L17"
 			],
 			"bugbite": [
 				"9M"
@@ -88583,7 +88988,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L17"
 			],
 			"haze": [
-				"9M"
+				"9L25"
 			],
 			"helpinghand": [
 				"9M"
@@ -88617,6 +89022,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"lunge": [
 				"9M"
+			],
+			"mist": [
+				"9L25"
 			],
 			"mudshot": [
 				"9M"
@@ -88695,6 +89103,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"solarbeam": [
 				"9M"
+			],
+			"stickyweb": [
+				"9L38"
 			],
 			"strugglebug": [
 				"9M"
@@ -89032,7 +89443,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L28"
 			],
 			"gigadrain": [
-				"9M"
+				"9L26"
 			],
 			"gigaimpact": [
 				"9M"
@@ -89042,6 +89453,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"grassyterrain": [
 				"9M"
+			],
+			"growth": [
+				"9L29"
 			],
 			"gunkshot": [
 				"9M"
@@ -89099,6 +89513,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"poisonjab": [
 				"9M"
+			],
+			"poisonpowder": [
+				"9L19"
 			],
 			"pounce": [
 				"9M"
@@ -89163,6 +89580,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"spore": [
+				"9L40"
+			],
 			"stoneedge": [
 				"9M"
 			],
@@ -89209,7 +89629,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"toxic": [
-				"9M"
+				"9L33"
 			],
 			"trailblaze": [
 				"9E"
@@ -89224,7 +89644,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"worryseed": [
-				"9M"
+				"9L22"
 			],
 			"zenheadbutt": [
 				"9M"
@@ -89496,7 +89916,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"amnesia": [
-				"9M"
+				"9L17"
 			],
 			"attract": [
 				"9M"
@@ -89529,7 +89949,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L33"
 			],
 			"covet": [
-				"9M"
+				"9L22"
 			],
 			"crushgrip": [
 				"9E"
@@ -89571,11 +89991,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"falseswipe": [
 				"9M"
 			],
+			"feintattack": [
+				"9L11"
+			],
 			"fireblast": [
 				"9M"
 			],
 			"firepunch": [
 				"9M"
+			],
+			"flail": [
+				"9L33"
 			],
 			"flamethrower": [
 				"9M"
@@ -89680,7 +90106,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rest": [
-				"9M"
+				"9L19"
 			],
 			"retaliate": [
 				"9M"
@@ -89729,6 +90155,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"shockwave": [
 				"9M"
+			],
+			"slackoff": [
+				"9L9"
 			],
 			"slash": [
 				"9L27"
@@ -89801,6 +90230,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"xscissor": [
 				"9M"
+			],
+			"yawn": [
+				"9L1"
 			],
 			"zenheadbutt": [
 				"9M"
@@ -89880,7 +90312,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L17"
 			],
 			"entrainment": [
 				"9E"
@@ -89913,10 +90345,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"focusenergy": [
-				"9M"
+				"9L1"
 			],
 			"focuspunch": [
-				"9M"
+				"9L37"
+			],
+			"furyswipes": [
+				"9L1"
 			],
 			"gigaimpact": [
 				"9M"
@@ -90006,7 +90441,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"playrough": [
-				"9M"
+				"9T"
 			],
 			"poisonjab": [
 				"9M"
@@ -90039,7 +90474,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"reversal": [
-				"9M"
+				"9L43"
 			],
 			"roar": [
 				"9M"
@@ -90082,6 +90517,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"slackoff": [
 				"9L9"
+			],
+			"slash": [
+				"9L27"
 			],
 			"sleeptalk": [
 				"9M"
@@ -90147,7 +90585,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"uproar": [
-				"9M"
+				"9L9"
 			],
 			"waterpulse": [
 				"9M"
@@ -90346,6 +90784,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"batonpass": [
 				"9L35"
 			],
+			"bide": [
+				"9L29"
+			],
 			"bugbite": [
 				"9L29"
 			],
@@ -90362,7 +90803,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dig": [
-				"9M"
+				"9L37"
 			],
 			"doubleedge": [
 				"9M"
@@ -90380,7 +90821,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"falseswipe": [
-				"9M"
+				"9L33"
 			],
 			"flash": [
 				"9M"
@@ -90413,13 +90854,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L52"
 			],
 			"metalclaw": [
-				"9M"
+				"9L21"
 			],
 			"mindreader": [
 				"9L32"
 			],
 			"mudslap": [
-				"9M"
+				"9L17"
 			],
 			"nightslash": [
 				"9M"
@@ -90542,6 +90983,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"allyswitch": [
 				"9M"
 			],
+			"bide": [
+				"9L29"
+			],
 			"bugbite": [
 				"9M"
 			],
@@ -90558,7 +91002,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L29"
 			],
 			"dig": [
-				"9M"
+				"9L37"
 			],
 			"doubleedge": [
 				"9M"
@@ -90576,7 +91020,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"falseswipe": [
-				"9M"
+				"9L33"
 			],
 			"flash": [
 				"9M"
@@ -90615,13 +91059,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L49"
 			],
 			"metalclaw": [
-				"9M"
+				"9L21"
 			],
 			"mindreader": [
 				"9L25"
 			],
 			"mudslap": [
-				"9M"
+				"9L17"
 			],
 			"nightslash": [
 				"9M"
@@ -98122,6 +98566,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"venoshock": [
 				"9M"
 			],
+			"watersport": [
+				"9L7"
+			],
 			"weatherball": [
 				"9M"
 			],
@@ -98488,7 +98935,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"painsplit": [
-				"9M"
+				"9L44"
 			],
 			"poisongas": [
 				"9L8"
@@ -101792,11 +102239,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"airslash": [
 				"9M"
 			],
+			"astonish": [
+				"9L1"
+			],
 			"attract": [
 				"9M"
 			],
 			"bide": [
 				"9L1"
+			],
+			"bite": [
+				"9L8"
 			],
 			"bodyslam": [
 				"9M"
@@ -101817,13 +102270,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"crunch": [
-				"9M"
+				"9L29"
 			],
 			"defog": [
 				"9M"
 			],
 			"dig": [
-				"9M"
+				"9L26"
 			],
 			"doubleedge": [
 				"9M"
@@ -101870,6 +102323,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"facade": [
 				"9M"
 			],
+			"feint": [
+				"9L1"
+			],
 			"feintattack": [
 				"9L15"
 			],
@@ -101878,6 +102334,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"firstimpression": [
 				"9M"
+			],
+			"fissure": [
+				"9L61"
 			],
 			"fly": [
 				"9M"
@@ -101997,7 +102456,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"superpower": [
-				"9M"
+				"9L49"
 			],
 			"supersonic": [
 				"9L1"
@@ -102051,11 +102510,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"alluringvoice": [
 				"9M"
 			],
+			"astonish": [
+				"9L1"
+			],
 			"attract": [
 				"9M"
 			],
 			"bide": [
 				"9L1"
+			],
+			"bite": [
+				"9L8"
 			],
 			"bodyslam": [
 				"9M"
@@ -102082,13 +102547,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"crunch": [
-				"9M"
+				"9L29"
 			],
 			"defog": [
 				"9M"
 			],
 			"dig": [
-				"9M"
+				"9L26"
 			],
 			"doubleedge": [
 				"9M"
@@ -102141,6 +102606,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"facade": [
 				"9M"
 			],
+			"feint": [
+				"9L1"
+			],
 			"feintattack": [
 				"9L15"
 			],
@@ -102158,6 +102626,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"firstimpression": [
 				"9M"
+			],
+			"fissure": [
+				"9L61"
 			],
 			"flamethrower": [
 				"9M"
@@ -102307,7 +102778,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"superpower": [
-				"9M"
+				"9L49"
 			],
 			"supersonic": [
 				"9L1"
@@ -107567,6 +108038,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"facade": [
 				"9M"
 			],
+			"flail": [
+				"9L25"
+			],
 			"flipturn": [
 				"9M"
 			],
@@ -107672,6 +108146,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"snore": [
 				"9M"
 			],
+			"splash": [
+				"9L1"
+			],
 			"steameruption": [
 				"9E"
 			],
@@ -107686,6 +108163,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L15"
 			],
 			"takedown": [
 				"9M"
@@ -110513,6 +110993,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"energyball": [
 				"9M"
 			],
+			"entrainment": [
+				"9L19"
+			],
 			"expandingforce": [
 				"9M"
 			],
@@ -110550,7 +111033,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L47"
 			],
 			"healingwish": [
-				"9T"
+				"9L57"
 			],
 			"helpinghand": [
 				"9M"
@@ -110569,6 +111052,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"knockoff": [
 				"9M"
+			],
+			"lastresort": [
+				"9L16"
 			],
 			"lightscreen": [
 				"9L25"
@@ -110664,7 +111150,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"synchronoise": [
-				"9T"
+				"9L54"
 			],
 			"takedown": [
 				"9L19"
@@ -110787,6 +111273,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"energyball": [
 				"9M"
 			],
+			"entrainment": [
+				"9L19"
+			],
 			"expandingforce": [
 				"9M"
 			],
@@ -110824,7 +111313,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L47"
 			],
 			"healingwish": [
-				"9T"
+				"9L57"
 			],
 			"helpinghand": [
 				"9M"
@@ -110843,6 +111332,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"knockoff": [
 				"9M"
+			],
+			"lastresort": [
+				"9L16"
 			],
 			"lightscreen": [
 				"9L25"
@@ -110938,7 +111430,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"synchronoise": [
-				"9T"
+				"9L54"
 			],
 			"takedown": [
 				"9L19"
@@ -113361,6 +113853,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"brine": [
 				"9L19"
 			],
+			"clamp": [
+				"9L1"
+			],
 			"coil": [
 				"9L45"
 			],
@@ -113422,7 +113917,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9M"
+				"9L1"
 			],
 			"mudslap": [
 				"9M"
@@ -113463,6 +113958,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"shellsidearm": [
 				"9E"
 			],
+			"shellsmash": [
+				"9L50"
+			],
 			"sleeptalk": [
 				"9M"
 			],
@@ -113495,6 +113993,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"toxic": [
 				"9M"
+			],
+			"watergun": [
+				"9L1"
 			],
 			"waterpulse": [
 				"9L14"
@@ -113543,6 +114044,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"captivate": [
+				"9L1"
+			],
+			"clamp": [
 				"9L1"
 			],
 			"coil": [
@@ -113603,7 +114107,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9M"
+				"9L1"
 			],
 			"mudslap": [
 				"9M"
@@ -113647,6 +114151,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"shellsidearm": [
 				"9E"
 			],
+			"shellsmash": [
+				"9L50"
+			],
 			"signalbeam": [
 				"9M"
 			],
@@ -113676,6 +114183,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"toxic": [
 				"9M"
+			],
+			"watergun": [
+				"9L1"
 			],
 			"waterpulse": [
 				"9L14"
@@ -122112,7 +122622,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L5"
 			],
 			"woodhammer": [
-				"9T"
+				"9L70"
 			],
 			"workup": [
 				"9M"
@@ -122465,7 +122975,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"facade": [
-				"9M"
+				"9L31"
 			],
 			"faketears": [
 				"9M"
@@ -122492,7 +123002,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"flamethrower": [
-				"9M"
+				"9L47"
 			],
 			"flareblitz": [
 				"9L56"
@@ -122564,7 +123074,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L17"
 			],
 			"overheat": [
 				"9M"
@@ -122793,7 +123303,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"facade": [
-				"9M"
+				"9L31"
 			],
 			"faketears": [
 				"9M"
@@ -122820,7 +123330,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"flamethrower": [
-				"9M"
+				"9L47"
 			],
 			"flareblitz": [
 				"9L47"
@@ -122898,7 +123408,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L17"
 			],
 			"overheat": [
 				"9M"
@@ -123036,7 +123546,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"torment": [
-				"9M"
+				"9L25"
 			],
 			"toxic": [
 				"9M"
@@ -123329,7 +123839,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"charm": [
-				"9M"
+				"9L11"
 			],
 			"chillingwater": [
 				"9M"
@@ -123575,6 +124085,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"avalanche": [
 				"9M"
 			],
+			"bide": [
+				"9L20"
+			],
 			"blizzard": [
 				"9M"
 			],
@@ -123597,7 +124110,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L11"
 			],
 			"chillingwater": [
 				"9M"
@@ -123865,6 +124378,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"waterpulse": [
 				"9M"
+			],
+			"watersport": [
+				"9L8"
 			],
 			"waterfall": [
 				"9M"
@@ -125165,7 +125681,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"bugbite": [
-				"9M"
+				"9L16"
 			],
 			"bugbuzz": [
 				"9L46"
@@ -125312,7 +125828,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"strugglebug": [
-				"9M"
+				"9L6"
 			],
 			"substitute": [
 				"9M"
@@ -125568,6 +126084,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"attract": [
 				"9M"
 			],
+			"babydolleyes": [
+				"9L11"
+			],
 			"bite": [
 				"9L18"
 			],
@@ -125773,6 +126292,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"attract": [
 				"9M"
 			],
+			"babydolleyes": [
+				"9L11"
+			],
 			"bite": [
 				"9L18"
 			],
@@ -125810,7 +126332,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"electricterrain": [
-				"9T"
+				"9L67"
 			],
 			"electroball": [
 				"9M"
@@ -126362,6 +126884,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"venoshock": [
 				"9M"
+			],
+			"watersport": [
+				"9L7"
 			],
 			"weatherball": [
 				"9L1"
@@ -128460,10 +128985,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L1"
 			],
 			"bugbuzz": [
-				"9M"
+				"9L29"
 			],
 			"captivate": [
 				"9L33"
@@ -128649,7 +129174,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"strugglebug": [
-				"9M"
+				"9L1"
 			],
 			"substitute": [
 				"9M"
@@ -131997,6 +132522,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"foresight": [
 				"9L1"
 			],
+			"frustration": [
+				"9L13"
+			],
 			"gigaimpact": [
 				"9M"
 			],
@@ -132298,6 +132826,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"foresight": [
 				"9L1"
+			],
+			"frustration": [
+				"9L13"
 			],
 			"gigaimpact": [
 				"9M"
@@ -132620,7 +133151,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"magicalleaf": [
-				"9L1"
+				"9T"
 			],
 			"meanlook": [
 				"9L19"
@@ -132632,7 +133163,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"mysticalfire": [
-				"9L1"
+				"9T"
 			],
 			"nastyplot": [
 				"9M"
@@ -132653,7 +133184,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L46"
 			],
 			"phantomforce": [
-				"9L1"
+				"9T"
 			],
 			"poltergeist": [
 				"9M"
@@ -133379,7 +133910,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"playrough": [
-				"9M"
+				"9L50"
 			],
 			"protect": [
 				"9M"
@@ -133434,6 +133965,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"substitute": [
 				"9M"
+			],
+			"suckerpunch": [
+				"9L41"
 			],
 			"sunnyday": [
 				"9M"
@@ -134687,7 +135221,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L15"
 			],
 			"raindance": [
-				"9T"
+				"9L62"
 			],
 			"recover": [
 				"9E"
@@ -137768,6 +138302,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L19"
+			],
 			"counter": [
 				"9L6"
 			],
@@ -137799,7 +138336,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L1"
 			],
 			"extremespeed": [
 				"9L65"
@@ -137809,6 +138346,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"feint": [
 				"9L11"
+			],
+			"finalgambit": [
+				"9L55"
 			],
 			"flashcannon": [
 				"9M"
@@ -137838,7 +138378,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L42"
 			],
 			"helpinghand": [
-				"9M"
+				"9L42"
 			],
 			"hiddenpower": [
 				"9M"
@@ -137895,7 +138435,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L37"
 			],
 			"payback": [
 				"9M"
@@ -137937,7 +138477,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"reversal": [
-				"9M"
+				"9L29"
 			],
 			"roar": [
 				"9M"
@@ -137949,7 +138489,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rocksmash": [
-				"9M"
+				"9L15"
 			],
 			"rocktomb": [
 				"9M"
@@ -137961,7 +138501,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"screech": [
-				"9M"
+				"9L24"
 			],
 			"secretpower": [
 				"9M"
@@ -138093,6 +138633,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L19"
+			],
 			"counter": [
 				"9L6"
 			],
@@ -138124,7 +138667,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L1"
 			],
 			"extremespeed": [
 				"9L65"
@@ -138134,6 +138677,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"feint": [
 				"9L11"
+			],
+			"finalgambit": [
+				"9L55"
 			],
 			"flashcannon": [
 				"9M"
@@ -138163,7 +138709,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L42"
 			],
 			"helpinghand": [
-				"9M"
+				"9L42"
 			],
 			"hiddenpower": [
 				"9M"
@@ -138220,7 +138766,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L37"
 			],
 			"payback": [
 				"9M"
@@ -138262,7 +138808,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"reversal": [
-				"9M"
+				"9L29"
 			],
 			"roar": [
 				"9M"
@@ -138274,7 +138820,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rocksmash": [
-				"9M"
+				"9L15"
 			],
 			"rocktomb": [
 				"9M"
@@ -138286,7 +138832,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"screech": [
-				"9M"
+				"9L24"
 			],
 			"secretpower": [
 				"9M"
@@ -138418,6 +138964,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L19"
+			],
 			"counter": [
 				"9L6"
 			],
@@ -138449,7 +138998,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L1"
 			],
 			"extremespeed": [
 				"9L65"
@@ -138459,6 +139008,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"feint": [
 				"9L11"
+			],
+			"finalgambit": [
+				"9L55"
 			],
 			"flashcannon": [
 				"9M"
@@ -138488,7 +139040,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L42"
 			],
 			"helpinghand": [
-				"9M"
+				"9L42"
 			],
 			"hiddenpower": [
 				"9M"
@@ -138545,7 +139097,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L37"
 			],
 			"payback": [
 				"9M"
@@ -138587,7 +139139,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"reversal": [
-				"9M"
+				"9L29"
 			],
 			"roar": [
 				"9M"
@@ -138599,7 +139151,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"rocksmash": [
-				"9M"
+				"9L15"
 			],
 			"rocktomb": [
 				"9M"
@@ -138611,7 +139163,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"screech": [
-				"9M"
+				"9L24"
 			],
 			"secretpower": [
 				"9M"
@@ -139632,6 +140184,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"chillingwater": [
 				"9M"
 			],
+			"closecombat": [
+				"9L52"
+			],
 			"coaching": [
 				"9M"
 			],
@@ -139925,7 +140480,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"closecombat": [
-				"9M"
+				"9L60"
 			],
 			"coaching": [
 				"9M"
@@ -143155,7 +143710,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"ingrain": [
-				"9T"
+				"9L36"
 			],
 			"junglehealing": [
 				"9E"
@@ -144316,6 +144871,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"hyperbeam": [
 				"9M"
 			],
+			"hypnosis": [
+				"9L38"
+			],
 			"leechlife": [
 				"9M"
 			],
@@ -144477,7 +145035,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
+			],
+			"bite": [
+				"9L17"
 			],
 			"bodyslam": [
 				"9M"
@@ -144492,13 +145053,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -144507,7 +145071,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -144547,6 +145111,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"grassyglide": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"healbell": [
 				"9M"
@@ -144614,6 +145181,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -144675,7 +145245,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"swordsdance": [
 				"9L37"
@@ -144690,7 +145260,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -144700,6 +145270,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"weatherball": [
 				"9M"
@@ -144745,7 +145318,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L33"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
 			],
 			"bite": [
 				"9L17"
@@ -144763,7 +145336,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"chillingwater": [
 				"9M"
@@ -144771,8 +145344,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -144781,7 +145357,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -144815,6 +145391,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gravity": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"hail": [
 				"9M"
@@ -144888,6 +145467,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -144943,7 +145525,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"swift": [
-				"9M"
+				"9L17"
 			],
 			"tackle": [
 				"9L1"
@@ -144952,7 +145534,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -144965,6 +145547,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"tripleaxel": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"waterpulse": [
 				"9M"
@@ -145153,8 +145738,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"poisonjab": [
 				"9L19"
 			],
+			"poisonsting": [
+				"9L1"
+			],
 			"poisontail": [
-				"9M"
+				"9L19"
 			],
 			"protect": [
 				"9M"
@@ -145221,6 +145809,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"skyuppercut": [
 				"9L44"
+			],
+			"slash": [
+				"9L27"
 			],
 			"sleeptalk": [
 				"9M"
@@ -145308,7 +145899,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	"mamoswine": {
 		"learnset": {
 			"amnesia": [
-				"9M"
+				"9L49"
 			],
 			"ancientpower": [
 				"9L1"
@@ -145366,6 +145957,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"facade": [
 				"9M"
+			],
+			"flail": [
+				"9T"
 			],
 			"furyattack": [
 				"9L37"
@@ -145711,7 +146305,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L26"
 			],
 			"recycle": [
-				"9M"
+				"9L36"
 			],
 			"rest": [
 				"9M"
@@ -145856,13 +146450,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"calmmind": [
-				"9M"
+				"9L25"
 			],
 			"chargebeam": [
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L34"
 			],
 			"closecombat": [
 				"9L62"
@@ -145883,7 +146477,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"disarmingvoice": [
-				"9M"
+				"9L6"
 			],
 			"doubleedge": [
 				"9M"
@@ -145895,10 +146489,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"drainingkiss": [
-				"9M"
+				"9L14"
 			],
 			"dreameater": [
-				"9M"
+				"9L39"
 			],
 			"dualchop": [
 				"9M"
@@ -145949,7 +146543,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L14"
 			],
 			"futuresight": [
-				"9M"
+				"9L37"
 			],
 			"gigaimpact": [
 				"9M"
@@ -145992,7 +146586,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"imprison": [
-				"9M"
+				"9L29"
 			],
 			"knockoff": [
 				"9M"
@@ -146015,11 +146609,14 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"lowsweep": [
 				"9M"
 			],
+			"luckychant": [
+				"9L19"
+			],
 			"magicroom": [
 				"9M"
 			],
 			"magicalleaf": [
-				"9M"
+				"9L17"
 			],
 			"megakick": [
 				"9M"
@@ -146070,7 +146667,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"psychic": [
-				"9M"
+				"9L27"
 			],
 			"psychicterrain": [
 				"9M"
@@ -146287,13 +146884,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"calmmind": [
-				"9M"
+				"9L25"
 			],
 			"chargebeam": [
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L34"
 			],
 			"closecombat": [
 				"9L62"
@@ -146314,7 +146911,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"disarmingvoice": [
-				"9M"
+				"9L6"
 			],
 			"doubleedge": [
 				"9M"
@@ -146326,10 +146923,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"drainingkiss": [
-				"9M"
+				"9L14"
 			],
 			"dreameater": [
-				"9M"
+				"9L39"
 			],
 			"dualchop": [
 				"9M"
@@ -146380,7 +146977,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L14"
 			],
 			"futuresight": [
-				"9M"
+				"9L37"
 			],
 			"gigaimpact": [
 				"9M"
@@ -146423,7 +147020,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"imprison": [
-				"9M"
+				"9L29"
 			],
 			"knockoff": [
 				"9M"
@@ -146446,11 +147043,14 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"lowsweep": [
 				"9M"
 			],
+			"luckychant": [
+				"9L19"
+			],
 			"magicroom": [
 				"9M"
 			],
 			"magicalleaf": [
-				"9M"
+				"9L17"
 			],
 			"megakick": [
 				"9M"
@@ -146501,7 +147101,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"psychic": [
-				"9M"
+				"9L27"
 			],
 			"psychicterrain": [
 				"9M"
@@ -146742,7 +147342,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"flashcannon": [
-				"9M"
+				"9T"
 			],
 			"gigaimpact": [
 				"9M"
@@ -146752,6 +147352,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"hardpress": [
 				"9M"
+			],
+			"harden": [
+				"9L4"
 			],
 			"heavyslam": [
 				"9M"
@@ -146827,6 +147430,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"rocksmash": [
 				"9M"
+			],
+			"rockthrow": [
+				"9L10"
 			],
 			"rocktomb": [
 				"9M"
@@ -147256,6 +147862,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"avalanche": [
 				"9M"
 			],
+			"bite": [
+				"9L19"
+			],
 			"blizzard": [
 				"9L61"
 			],
@@ -147281,7 +147890,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L32"
 			],
 			"crunch": [
-				"9M"
+				"9L41"
 			],
 			"curse": [
 				"9L75"
@@ -147334,6 +147943,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"haze": [
 				"9M"
 			],
+			"headbutt": [
+				"9L28"
+			],
 			"helpinghand": [
 				"9M"
 			],
@@ -147350,7 +147962,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9T"
 			],
 			"icefang": [
-				"9M"
+				"9L23"
 			],
 			"icepunch": [
 				"9M"
@@ -147402,7 +148014,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"protect": [
-				"9M"
+				"9L32"
 			],
 			"psychup": [
 				"9M"
@@ -147531,6 +148143,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"avalanche": [
 				"9M"
 			],
+			"bite": [
+				"9L19"
+			],
 			"blizzard": [
 				"9L61"
 			],
@@ -147556,7 +148171,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L32"
 			],
 			"crunch": [
-				"9M"
+				"9L41"
 			],
 			"curse": [
 				"9L75"
@@ -147609,6 +148224,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"haze": [
 				"9M"
 			],
+			"headbutt": [
+				"9L28"
+			],
 			"helpinghand": [
 				"9M"
 			],
@@ -147625,7 +148243,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9T"
 			],
 			"icefang": [
-				"9M"
+				"9L23"
 			],
 			"icepunch": [
 				"9M"
@@ -147677,7 +148295,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"protect": [
-				"9M"
+				"9L32"
 			],
 			"psychup": [
 				"9M"
@@ -164704,7 +165322,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L9"
 			],
 			"facade": [
 				"9M"
@@ -164749,7 +165367,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hammerarm": [
-				"9T"
+				"9L70"
 			],
 			"hardpress": [
 				"9M"
@@ -165017,7 +165635,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L9"
 			],
 			"facade": [
 				"9M"
@@ -165062,7 +165680,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hammerarm": [
-				"9T"
+				"9L70"
 			],
 			"hardpress": [
 				"9M"
@@ -165839,7 +166457,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"megahorn": [
-				"9T"
+				"9L70"
 			],
 			"nightslash": [
 				"9M"
@@ -167240,6 +167858,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"burningjealousy": [
 				"9M"
+			],
+			"captivate": [
+				"9L33"
 			],
 			"charm": [
 				"9M"
@@ -174738,7 +175359,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9T"
 			],
 			"bugbuzz": [
-				"9M"
+				"9L36"
 			],
 			"bulletseed": [
 				"9M"
@@ -174762,7 +175383,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L29"
 			],
 			"energyball": [
 				"9M"
@@ -174779,6 +175400,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"fellstinger": [
 				"9L29"
 			],
+			"flail": [
+				"9L43"
+			],
 			"flash": [
 				"9M"
 			],
@@ -174790,6 +175414,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"grassknot": [
 				"9M"
+			],
+			"grasswhistle": [
+				"9L1"
 			],
 			"grassyglide": [
 				"9M"
@@ -174855,7 +175482,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psychocut": [
 				"9E"
@@ -174919,6 +175546,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"steelwing": [
 				"9M"
+			],
+			"stickyweb": [
+				"9L31"
 			],
 			"stringshot": [
 				"9L1"
@@ -178624,7 +179254,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"afteryou": [
-				"9T"
+				"9L60"
 			],
 			"assurance": [
 				"9M"
@@ -182175,7 +182805,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L21"
 			],
 			"takedown": [
-				"9M"
+				"9L23"
 			],
 			"terablast": [
 				"9M"
@@ -182407,7 +183037,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L21"
 			],
 			"takedown": [
-				"9M"
+				"9L23"
 			],
 			"terablast": [
 				"9M"
@@ -183374,7 +184004,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"tailslap": [
-				"9L1"
+				"9L25"
 			],
 			"takedown": [
 				"9M"
@@ -188064,7 +188694,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L48"
 			],
 			"doubleironbash": [
 				"9E"
@@ -188079,7 +188709,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"endure": [
-				"9M"
+				"9L8"
 			],
 			"energyball": [
 				"9M"
@@ -188091,13 +188721,19 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L11"
 			],
 			"fellstinger": [
-				"9T"
+				"9L60"
+			],
+			"flail": [
+				"9L24"
 			],
 			"focusblast": [
 				"9M"
 			],
 			"furyattack": [
 				"9L14"
+			],
+			"furycutter": [
+				"9L4"
 			],
 			"gigadrain": [
 				"9M"
@@ -188181,7 +188817,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"scaryface": [
-				"9M"
+				"9L27"
 			],
 			"screech": [
 				"9M"
@@ -188220,7 +188856,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L36"
 			],
 			"takedown": [
-				"9M"
+				"9L40"
 			],
 			"taunt": [
 				"9M"
@@ -190785,6 +191421,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swagger": [
 				"9M"
 			],
+			"tackle": [
+				"9L1"
+			],
 			"takedown": [
 				"9M"
 			],
@@ -190832,7 +191471,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"acidspray": [
-				"9M"
+				"9L49"
 			],
 			"acrobatics": [
 				"9M"
@@ -190842,6 +191481,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"attract": [
 				"9M"
+			],
+			"bind": [
+				"9L9"
 			],
 			"bodypress": [
 				"9M"
@@ -190865,7 +191507,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"chargebeam": [
-				"9M"
+				"9L1"
 			],
 			"closecombat": [
 				"9M"
@@ -191056,6 +191698,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"snore": [
 				"9M"
 			],
+			"spark": [
+				"9L1"
+			],
 			"stompingtantrum": [
 				"9M"
 			],
@@ -191083,6 +191728,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swift": [
 				"9M"
 			],
+			"tackle": [
+				"9L1"
+			],
 			"takedown": [
 				"9M"
 			],
@@ -191105,10 +191753,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"thunderwave": [
-				"9M"
+				"9L1"
 			],
 			"thunderbolt": [
-				"9M"
+				"9L44"
 			],
 			"toxic": [
 				"9M"
@@ -191139,7 +191787,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L19"
 			],
 			"acidspray": [
-				"9M"
+				"9L49"
 			],
 			"acrobatics": [
 				"9M"
@@ -191149,6 +191797,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"attract": [
 				"9M"
+			],
+			"bind": [
+				"9L9"
 			],
 			"bodypress": [
 				"9M"
@@ -191172,7 +191823,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"chargebeam": [
-				"9M"
+				"9L1"
 			],
 			"closecombat": [
 				"9M"
@@ -191363,6 +192014,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"snore": [
 				"9M"
 			],
+			"spark": [
+				"9L1"
+			],
 			"stompingtantrum": [
 				"9M"
 			],
@@ -191390,6 +192044,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"swift": [
 				"9M"
 			],
+			"tackle": [
+				"9L1"
+			],
 			"takedown": [
 				"9M"
 			],
@@ -191412,10 +192069,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"thunderwave": [
-				"9M"
+				"9L1"
 			],
 			"thunderbolt": [
-				"9M"
+				"9L44"
 			],
 			"toxic": [
 				"9M"
@@ -193883,7 +194540,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L27"
 			],
 			"chillingwater": [
 				"9M"
@@ -194522,6 +195179,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"absorb": [
 				"9L1"
 			],
+			"acid": [
+				"9L4"
+			],
+			"acidarmor": [
+				"9L24"
+			],
 			"acidspray": [
 				"9L4"
 			],
@@ -194534,8 +195197,11 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"batonpass": [
 				"9M"
 			],
+			"bide": [
+				"9L8"
+			],
 			"bodyslam": [
-				"9M"
+				"9L36"
 			],
 			"bugbite": [
 				"9M"
@@ -194550,7 +195216,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"curse": [
-				"9M"
+				"9L11"
 			],
 			"doubleedge": [
 				"9M"
@@ -194589,7 +195255,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"guardswap": [
-				"9M"
+				"9L33"
 			],
 			"hiddenpower": [
 				"9M"
@@ -194610,7 +195276,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"mefirst": [
-				"9T"
+				"9L60"
 			],
 			"megadrain": [
 				"9L17"
@@ -194634,7 +195300,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L33"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"quickattack": [
 				"9L11"
@@ -194713,6 +195379,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"watershuriken": [
 				"9L1"
+			],
+			"yawn": [
+				"9L20"
 			]
 		}
 	},
@@ -195352,6 +196021,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"psychup": [
 				"9M"
+			],
+			"quickguard": [
+				"9L45"
 			],
 			"raindance": [
 				"9M"
@@ -197719,7 +198391,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"skyattack": [
-				"9T"
+				"9L76"
 			],
 			"skydrop": [
 				"9L41"
@@ -199626,7 +200298,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"bugbite": [
-				"9M"
+				"9L24"
 			],
 			"bugbuzz": [
 				"9L42"
@@ -199644,7 +200316,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L60"
 			],
 			"doubleteam": [
 				"9M"
@@ -199662,7 +200334,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"fierydance": [
-				"9T"
+				"9L100"
 			],
 			"fireblast": [
 				"9L80"
@@ -199671,13 +200343,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L6"
 			],
 			"flamecharge": [
-				"9M"
+				"9L6"
+			],
+			"flamewheel": [
+				"9L18"
 			],
 			"flamethrower": [
 				"9M"
 			],
 			"flareblitz": [
-				"9M"
+				"9L72"
 			],
 			"fly": [
 				"9M"
@@ -199698,7 +200373,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hurricane": [
-				"9T"
+				"9L70"
 			],
 			"hyperbeam": [
 				"9M"
@@ -199737,7 +200412,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"ragepowder": [
-				"9T"
+				"9L90"
 			],
 			"raindance": [
 				"9M"
@@ -199806,10 +200481,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"takedown": [
-				"9M"
+				"9L48"
 			],
 			"terablast": [
 				"9M"
+			],
+			"thrash": [
+				"9L66"
 			],
 			"thunderbolt": [
 				"9E"
@@ -206598,7 +207276,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hammerarm": [
-				"9T"
+				"9L72"
 			],
 			"helpinghand": [
 				"9M"
@@ -206951,7 +207629,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"hammerarm": [
-				"9T"
+				"9L72"
 			],
 			"helpinghand": [
 				"9M"
@@ -207737,7 +208415,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"futuresight": [
-				"9T"
+				"9L80"
 			],
 			"gigaimpact": [
 				"9M"
@@ -208050,7 +208728,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"futuresight": [
-				"9T"
+				"9L80"
 			],
 			"gigaimpact": [
 				"9M"
@@ -208806,7 +209484,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"haze": [
-				"9T"
+				"9L70"
 			],
 			"helpinghand": [
 				"9M"
@@ -208860,7 +209538,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"nightslash": [
-				"9T"
+				"9L77"
 			],
 			"pound": [
 				"9L1"
@@ -209089,7 +209767,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"haze": [
-				"9T"
+				"9L70"
 			],
 			"helpinghand": [
 				"9M"
@@ -209143,7 +209821,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"nightslash": [
-				"9T"
+				"9L77"
 			],
 			"pound": [
 				"9L1"
@@ -210231,7 +210909,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"flareblitz": [
-				"9T"
+				"9L83"
 			],
 			"fly": [
 				"9L60"
@@ -210419,7 +211097,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"decorate": [
 				"9E"
@@ -210442,8 +211120,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"protect": [
 				"9L1"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9M"
+			],
+			"stunspore": [
+				"9L6"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"terablast": [
 				"9M"
@@ -210477,7 +211164,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -210536,6 +211223,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -210570,7 +211260,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -210626,6 +211316,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -210646,6 +211339,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -210697,7 +211393,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -210756,6 +211452,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -210790,7 +211489,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -210846,6 +211545,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -210866,6 +211568,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -210917,7 +211622,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -210976,6 +211681,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -211010,7 +211718,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -211066,6 +211774,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -211086,6 +211797,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -211137,7 +211851,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -211196,6 +211910,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -211230,7 +211947,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -211286,6 +212003,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -211306,6 +212026,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -211357,7 +212080,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -211416,6 +212139,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -211450,7 +212176,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -211506,6 +212232,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -211526,6 +212255,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -211577,7 +212309,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -211636,6 +212368,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -211670,7 +212405,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -211726,6 +212461,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -211746,6 +212484,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -211797,7 +212538,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -211856,6 +212597,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -211890,7 +212634,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -211946,6 +212690,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -211966,6 +212713,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -212017,7 +212767,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -212076,6 +212826,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -212110,7 +212863,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -212166,6 +212919,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -212186,6 +212942,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -212237,7 +212996,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -212296,6 +213055,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -212330,7 +213092,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -212386,6 +213148,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -212406,6 +213171,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -212457,7 +213225,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -212516,6 +213284,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -212550,7 +213321,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -212606,6 +213377,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -212626,6 +213400,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -212677,7 +213454,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -212736,6 +213513,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -212770,7 +213550,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -212826,6 +213606,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -212846,6 +213629,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -212897,7 +213683,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -212956,6 +213742,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -212990,7 +213779,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -213046,6 +213835,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -213066,6 +213858,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -213117,7 +213912,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -213176,6 +213971,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -213210,7 +214008,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -213266,6 +214064,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -213286,6 +214087,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -213337,7 +214141,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -213396,6 +214200,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -213430,7 +214237,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -213486,6 +214293,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -213506,6 +214316,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -213557,7 +214370,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -213616,6 +214429,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -213650,7 +214466,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -213706,6 +214522,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -213726,6 +214545,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -213777,7 +214599,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -213836,6 +214658,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -213870,7 +214695,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -213926,6 +214751,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -213946,6 +214774,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -213997,7 +214828,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -214056,6 +214887,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -214090,7 +214924,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -214146,6 +214980,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -214166,6 +215003,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -214217,7 +215057,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -214276,6 +215116,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -214310,7 +215153,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -214366,6 +215209,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -214386,6 +215232,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -214437,7 +215286,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -214496,6 +215345,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -214530,7 +215382,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -214586,6 +215438,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -214606,6 +215461,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -214657,7 +215515,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"bugbite": [
-				"9M"
+				"9L15"
 			],
 			"bugbuzz": [
 				"9L35"
@@ -214716,6 +215574,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"gust": [
 				"9L1"
 			],
+			"harden": [
+				"9L1"
+			],
 			"hiddenpower": [
 				"9M"
 			],
@@ -214750,7 +215611,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L55"
 			],
 			"protect": [
-				"9M"
+				"9L1"
 			],
 			"psybeam": [
 				"9L17"
@@ -214806,6 +215667,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"solarbeam": [
 				"9M"
 			],
+			"stringshot": [
+				"9L1"
+			],
 			"strugglebug": [
 				"9L1"
 			],
@@ -214826,6 +215690,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swift": [
 				"9M"
+			],
+			"tackle": [
+				"9L1"
 			],
 			"tailwind": [
 				"9M"
@@ -218858,6 +219725,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"magicalleaf": [
 				"9M"
 			],
+			"megahorn": [
+				"9L54"
+			],
 			"milkdrink": [
 				"9L50"
 			],
@@ -219022,7 +219892,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"earthquake": [
-				"9T"
+				"9L60"
 			],
 			"endeavor": [
 				"9M"
@@ -219087,7 +219957,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"megahorn": [
-				"9M"
+				"9L65"
 			],
 			"milkdrink": [
 				"9L58"
@@ -226910,7 +227780,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dragonpulse": [
-				"9T"
+				"9L51"
 			],
 			"endure": [
 				"9M"
@@ -228504,7 +229374,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L9"
 			],
 			"batonpass": [
-				"9M"
+				"9L33"
+			],
+			"bite": [
+				"9L17"
 			],
 			"bodyslam": [
 				"9M"
@@ -228516,13 +229389,16 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L29"
 			],
 			"confide": [
 				"9M"
 			],
+			"copycat": [
+				"9L37"
+			],
 			"covet": [
-				"9M"
+				"9L20"
 			],
 			"curse": [
 				"9M"
@@ -228537,7 +229413,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"doubleedge": [
-				"9M"
+				"9L41"
 			],
 			"doubleteam": [
 				"9M"
@@ -228568,6 +229444,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"gigaimpact": [
 				"9M"
+			],
+			"growl": [
+				"9L1"
 			],
 			"healbell": [
 				"9M"
@@ -228641,6 +229520,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"reflect": [
 				"9M"
 			],
+			"refresh": [
+				"9L23"
+			],
 			"rest": [
 				"9M"
 			],
@@ -228705,7 +229587,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"takedown": [
-				"9M"
+				"9L25"
 			],
 			"terablast": [
 				"9M"
@@ -228715,6 +229597,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"trailblaze": [
 				"9M"
+			],
+			"trumpcard": [
+				"9L49"
 			],
 			"weatherball": [
 				"9M"
@@ -230130,6 +231015,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		"learnset": {
 			"absorb": [
 				"9L5"
+			],
+			"acidarmor": [
+				"9L1"
 			],
 			"acidspray": [
 				"9L1"
@@ -232159,7 +233047,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"moonblast": [
-				"9T"
+				"9L57"
 			],
 			"mysticalfire": [
 				"9M"
@@ -232183,7 +233071,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"powerwhip": [
-				"9T"
+				"9L70"
 			],
 			"protect": [
 				"9M"
@@ -232418,7 +233306,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"moonblast": [
-				"9T"
+				"9L57"
 			],
 			"mysticalfire": [
 				"9M"
@@ -232442,7 +233330,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"powerwhip": [
-				"9T"
+				"9L70"
 			],
 			"protect": [
 				"9M"
@@ -232677,7 +233565,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"moonblast": [
-				"9T"
+				"9L57"
 			],
 			"mysticalfire": [
 				"9M"
@@ -232701,7 +233589,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"powerwhip": [
-				"9T"
+				"9L70"
 			],
 			"protect": [
 				"9M"
@@ -232936,7 +233824,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"moonblast": [
-				"9T"
+				"9L57"
 			],
 			"mysticalfire": [
 				"9M"
@@ -232960,7 +233848,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"powerwhip": [
-				"9T"
+				"9L70"
 			],
 			"protect": [
 				"9M"
@@ -237302,7 +238190,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L8"
 			],
 			"phantomforce": [
-				"9T"
+				"9L66"
 			],
 			"pluck": [
 				"9L24"
@@ -240236,7 +241124,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L53"
 			],
 			"airslash": [
-				"9T"
+				"9L59"
 			],
 			"attract": [
 				"9M"
@@ -240269,10 +241157,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"crunch": [
-				"9M"
+				"9L35"
 			],
 			"dig": [
-				"9M"
+				"9L40"
+			],
+			"discharge": [
+				"9L59"
 			],
 			"doubleteam": [
 				"9M"
@@ -240326,7 +241217,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"irondefense": [
-				"9M"
+				"9L53"
 			],
 			"lightscreen": [
 				"9M"
@@ -240449,7 +241340,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"xscissor": [
-				"9M"
+				"9L30"
 			],
 			"zapcannon": [
 				"9L65"
@@ -240739,6 +241630,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"crabhammer": [
+				"9L37"
+			],
 			"dig": [
 				"9M"
 			],
@@ -240855,7 +241749,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"payback": [
-				"9M"
+				"9L29"
 			],
 			"poweruppunch": [
 				"9L22"
@@ -241011,6 +241905,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"confide": [
 				"9M"
 			],
+			"crabhammer": [
+				"9L37"
+			],
 			"dig": [
 				"9M"
 			],
@@ -241127,7 +242024,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"payback": [
-				"9M"
+				"9L29"
 			],
 			"poweruppunch": [
 				"9L22"
@@ -242918,7 +243815,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	"lycanroc": {
 		"learnset": {
 			"accelerock": [
-				"9T"
+				"9L64"
 			],
 			"agility": [
 				"9M"
@@ -243330,7 +244227,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"reversal": [
-				"9T"
+				"9L64"
 			],
 			"roar": [
 				"9L27"
@@ -243451,7 +244348,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	"lycanrocdusk": {
 		"learnset": {
 			"accelerock": [
-				"9T"
+				"9L64"
 			],
 			"agility": [
 				"9M"
@@ -245598,7 +246495,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"solarbeam": [
-				"9M"
+				"9L50"
 			],
 			"solarblade": [
 				"9L63"
@@ -246313,7 +247210,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"endeavor": [
-				"9M"
+				"9L53"
 			],
 			"endure": [
 				"9M"
@@ -246437,6 +247334,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"scaryface": [
 				"9M"
+			],
+			"scratch": [
+				"9L1"
 			],
 			"secretpower": [
 				"9M"
@@ -247166,6 +248066,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firstimpression": [
 				"9E"
 			],
+			"flail": [
+				"9L24"
+			],
 			"fling": [
 				"9M"
 			],
@@ -247255,6 +248158,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"solarbeam": [
 				"9M"
+			],
+			"splash": [
+				"9L1"
 			],
 			"stomp": [
 				"9L28"
@@ -247369,6 +248275,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"firstimpression": [
 				"9E"
 			],
+			"flail": [
+				"9L24"
+			],
 			"fling": [
 				"9M"
 			],
@@ -247436,7 +248345,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"powerwhip": [
-				"9T"
+				"9L60"
 			],
 			"protect": [
 				"9M"
@@ -247482,6 +248391,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"solarblade": [
 				"9M"
+			],
+			"splash": [
+				"9L1"
 			],
 			"stomp": [
 				"9L28"
@@ -260443,6 +261355,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"meteorbeam": [
 				"9M"
 			],
+			"moonlight": [
+				"9L1"
+			],
 			"morningsun": [
 				"9L31"
 			],
@@ -260716,6 +261631,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"moonlight": [
 				"9L31"
+			],
+			"morningsun": [
+				"9L1"
 			],
 			"nightdaze": [
 				"9L43"
@@ -270093,7 +271011,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9T"
+				"9L57"
 			],
 			"ironhead": [
 				"9M"
@@ -270318,7 +271236,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9T"
+				"9L57"
 			],
 			"ironhead": [
 				"9M"
@@ -271103,6 +272021,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"return": [
 				"9M"
 			],
+			"roar": [
+				"9L10"
+			],
 			"round": [
 				"9M"
 			],
@@ -271273,7 +272194,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"roar": [
-				"9M"
+				"9L10"
 			],
 			"round": [
 				"9M"
@@ -277071,7 +277992,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"inferno": [
-				"9T"
+				"9L74"
 			],
 			"knockoff": [
 				"9M"
@@ -277246,7 +278167,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"inferno": [
-				"9T"
+				"9L74"
 			],
 			"knockoff": [
 				"9M"
@@ -280129,7 +281050,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L42"
 			],
 			"crosschop": [
-				"9T"
+				"9L63"
 			],
 			"crosspoison": [
 				"9M"
@@ -281184,7 +282105,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dazzlinggleam": [
-				"9M"
+				"9L44"
 			],
 			"doublekick": [
 				"9L22"
@@ -281338,7 +282259,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"protect": [
-				"9M"
+				"9L20"
 			],
 			"psybeam": [
 				"9L25"
@@ -281362,7 +282283,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L18"
 			],
 			"recycle": [
-				"9M"
+				"9L32"
 			],
 			"reflect": [
 				"9T"
@@ -281372,6 +282293,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"return": [
 				"9M"
+			],
+			"roleplay": [
+				"9L15"
 			],
 			"round": [
 				"9M"
@@ -281451,6 +282375,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"thunderbolt": [
 				"9M"
 			],
+			"tickle": [
+				"9L1"
+			],
 			"torment": [
 				"9M"
 			],
@@ -281516,7 +282443,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L29"
 			],
 			"darkpulse": [
-				"9M"
+				"9L44"
 			],
 			"destinybond": [
 				"9L62"
@@ -292420,7 +293347,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"glaciallance": [
-				"9L1"
+				"9L80"
 			],
 			"grassknot": [
 				"9M"
@@ -292694,7 +293621,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"astralbarrage": [
-				"9L1"
+				"9L80"
 			],
 			"batonpass": [
 				"9M"
@@ -293299,7 +294226,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"airslash": [
-				"9M"
+				"9L49"
 			],
 			"ancientpower": [
 				"9M"
@@ -293551,7 +294478,10 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"vacuumwave": [
-				"9M"
+				"9L1"
+			],
+			"wingattack": [
+				"9L20"
 			],
 			"xscissor": [
 				"9L42"
@@ -293569,6 +294499,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"avalanche": [
 				"9M"
 			],
+			"babydolleyes": [
+				"9L1"
+			],
 			"bodypress": [
 				"9M"
 			],
@@ -293585,7 +294518,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L33"
 			],
 			"closecombat": [
 				"9M"
@@ -293643,7 +294576,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"fling": [
-				"9M"
+				"9L45"
 			],
 			"focusblast": [
 				"9M"
@@ -293725,6 +294658,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"payback": [
 				"9L13"
+			],
+			"playnice": [
+				"9L1"
 			],
 			"playrough": [
 				"9L29"
@@ -300490,7 +301426,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9M"
+				"9L20"
 			],
 			"ironhead": [
 				"9M"
@@ -300553,7 +301489,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"smackdown": [
-				"9M"
+				"9L10"
 			],
 			"stealthrock": [
 				"9L40"
@@ -302309,6 +303245,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"batonpass": [
 				"9M"
 			],
+			"bite": [
+				"9L8"
+			],
 			"crosspoison": [
 				"9M"
 			],
@@ -302895,6 +303834,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"mudslap": [
 				"9L1"
 			],
+			"muddywater": [
+				"9E"
+			],
 			"painsplit": [
 				"9M"
 			],
@@ -302978,9 +303920,6 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"terablast": [
 				"9M"
-			],
-			"topsyturvy": [
-				"9E"
 			],
 			"toxic": [
 				"9M"
@@ -303091,6 +304030,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			"mudslap": [
 				"9L1"
 			],
+			"muddywater": [
+				"9E"
+			],
 			"painsplit": [
 				"9M"
 			],
@@ -303177,9 +304119,6 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"terablast": [
 				"9M"
-			],
-			"topsyturvy": [
-				"9E"
 			],
 			"toxic": [
 				"9M"
@@ -304046,7 +304985,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L1"
 			],
 			"dig": [
-				"9M"
+				"9L29"
 			],
 			"doubleteam": [
 				"9M"
@@ -304121,7 +305060,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"mudshot": [
-				"9M"
+				"9L15"
 			],
 			"mudslap": [
 				"9M"
@@ -323392,7 +324331,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"charm": [
-				"9M"
+				"9L20"
 			],
 			"confide": [
 				"9M"
@@ -323530,7 +324469,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L13"
 			],
 			"nuzzle": [
 				"9L23"
@@ -323636,6 +324575,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"swagger": [
 				"9M"
+			],
+			"sweetkiss": [
+				"9L7"
 			],
 			"swift": [
 				"9M"
@@ -324114,7 +325056,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"irondefense": [
-				"9M"
+				"9L28"
 			],
 			"ironhead": [
 				"9L33"
@@ -324175,6 +325117,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"rocktomb": [
 				"9M"
+			],
+			"rollout": [
+				"9T"
 			],
 			"round": [
 				"9M"
@@ -327455,7 +328400,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"psychic": [
-				"9M"
+				"9L47"
 			],
 			"psychicnoise": [
 				"9M"
@@ -327633,7 +328578,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"doubleedge": [
-				"9M"
+				"9L47"
 			],
 			"doubleteam": [
 				"9M"
@@ -327684,13 +328629,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L59"
 			],
 			"fling": [
-				"9M"
+				"9L33"
 			],
 			"focusblast": [
 				"9M"
 			],
 			"focusenergy": [
-				"9M"
+				"9L17"
 			],
 			"focuspunch": [
 				"9M"
@@ -327703,6 +328648,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"headsmash": [
 				"9E"
+			],
+			"headbutt": [
+				"9L11"
 			],
 			"heatwave": [
 				"9M"
@@ -327769,6 +328717,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"protect": [
 				"9M"
+			],
+			"rage": [
+				"9L23"
 			],
 			"raindance": [
 				"9M"
@@ -329434,7 +330385,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9E"
 			],
 			"megahorn": [
-				"9T"
+				"9L56"
 			],
 			"mistyterrain": [
 				"9M"
@@ -330642,7 +331593,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"dazzlinggleam": [
-				"9M"
+				"9L44"
 			],
 			"doublekick": [
 				"9L22"
@@ -330793,7 +331744,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"protect": [
-				"9M"
+				"9L20"
 			],
 			"psybeam": [
 				"9L25"
@@ -330817,7 +331768,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9L18"
 			],
 			"recycle": [
-				"9M"
+				"9L32"
 			],
 			"reflect": [
 				"9T"
@@ -330827,6 +331778,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"return": [
 				"9M"
+			],
+			"roleplay": [
+				"9L15"
 			],
 			"round": [
 				"9M"
@@ -330902,6 +331856,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			],
 			"thunderbolt": [
 				"9M"
+			],
+			"tickle": [
+				"9L1"
 			],
 			"torment": [
 				"9M"
@@ -335357,7 +336314,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"megahorn": [
-				"9T"
+				"9L70"
 			],
 			"nightslash": [
 				"9M"
@@ -336767,7 +337724,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"bodyslam": [
-				"9M"
+				"9L45"
 			],
 			"bubble": [
 				"9L1"
@@ -336946,6 +337903,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		"learnset": {
 			"absorb": [
 				"9L5"
+			],
+			"acidarmor": [
+				"9L1"
 			],
 			"acidspray": [
 				"9L1"
@@ -337608,7 +338568,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 				"9M"
 			],
 			"nastyplot": [
-				"9M"
+				"9L24"
 			],
 			"naturepower": [
 				"9M"
