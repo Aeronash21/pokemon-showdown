@@ -373,6 +373,26 @@ const POKEROGUE_CHALLENGES: {name: string, rules: string[], desc: string, note: 
 		desc: `Pok&eacute;Rogue's Passives challenge: no Pok&eacute;mon has its passive ability.`,
 	},
 	{
+		name: 'Moveset Randomizer',
+		rules: ['PokeRogue Moveset Randomizer'],
+		note: `Moveset Randomizer: every Pokémon's moves are replaced by four random moves when the battle starts ` +
+			`(at least one an attack; never a move this format bans).`,
+		desc: `Pok&eacute;Rogue's Moveset Randomizer challenge: when the battle starts, every Pok&eacute;mon's moves ` +
+			`are replaced by four random moves, at least one of them an attack (never Struggle, Splash, Hold Hands ` +
+			`or a move the format bans).`,
+	},
+	{
+		name: 'Ability Randomizer',
+		rules: ['PokeRogue Ability Randomizer'],
+		note: `Ability Randomizer: every Pokémon's ability and passive are random (Mega Evolutions and Gigantamax ` +
+			`get a random ability too; never a form-changing or negative ability, or one this format bans).`,
+		desc: `Pok&eacute;Rogue's Ability Randomizer challenge: when the battle starts, every Pok&eacute;mon's ` +
+			`ability and passive are replaced by random ones, and a Mega Evolution or Gigantamax gets a random ` +
+			`ability too. Never a form-changing or negative ability (Truant, Slow Start...), Commander, or an ability ` +
+			`the format bans; a Pok&eacute;mon keeps its own form-change ability (Battle Bond, Disguise, Zero to ` +
+			`Hero...) as its ability.`,
+	},
+	{
 		name: 'Starter Points',
 		rules: ['PokeRogue Starter Points = 10'],
 		note: `Starter Points: your team's PokéRogue starter costs, with both cost reductions (3+ points: 2 less; ` +

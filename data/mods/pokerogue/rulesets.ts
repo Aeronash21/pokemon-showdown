@@ -24,6 +24,52 @@ function pokeRogueNumber(species: Species, dex: ModdedDex, key: 'starterCost' | 
 	return undefined;
 }
 
+/*
+ * PokéRogue's randomizer challenges (PokeRogue Moveset Randomizer / Ability
+ * Randomizer): what they hand out. (Exported for scripts.ts, which re-rolls a
+ * Mega Evolution's ability.)
+ */
+const RANDOMIZER_EXCLUDED_MOVES = ['struggle', 'splash', 'holdhands'];
+/** Form-changing and negative abilities, and Commander: PokéRogue never hands these out. */
+export const RANDOMIZER_EXCLUDED_ABILITIES = [
+	'disguise', 'forecast', 'gulpmissile', 'hungerswitch', 'iceface', 'multitype', 'powerconstruct', 'rkssystem',
+	'schooling', 'shieldsdown', 'stancechange', 'terashift', 'zenmode', 'zerotohero',
+	'defeatist', 'klutz', 'normalize', 'slowstart', 'stall', 'truant', 'wimpout',
+	'commander',
+];
+/** A Pokémon keeps these (its own form-change abilities) as its ability (passives are always random). */
+export const RANDOMIZER_KEPT_ABILITIES = [
+	'battlebond', 'disguise', 'iceface', 'powerconstruct', 'schooling', 'shieldsdown', 'teraformzero', 'terashell',
+	'terashift', 'zerotohero',
+];
+/** Every move the Moveset Randomizer can hand out in this battle (nothing the format bans). */
+function randomizerMoves(battle: Battle): ID[] {
+	const cached = (battle as AnyObject).pokeRogueRandomizerMoves;
+	if (cached) return cached;
+	const ruleTable = battle.ruleTable;
+	const moves = battle.dex.moves.all().filter(move =>
+		!move.isZ && !move.isMax && !(move as AnyObject).realMove && (!move.isNonstandard || move.isNonstandard === 'Past') &&
+		!RANDOMIZER_EXCLUDED_MOVES.includes(move.id) && !ruleTable.isBanned('move:' + move.id) &&
+		!(move.ohko && ruleTable.has('ohkoclause'))
+	).map(move => move.id);
+	(battle as AnyObject).pokeRogueRandomizerMoves = moves;
+	return moves;
+}
+/** A random ability the Ability Randomizer can hand out in this battle (nothing the format bans), not one of `not`. */
+export function randomizerAbility(battle: Battle, not: (string | undefined)[] = []): ID {
+	let abilities: ID[] = (battle as AnyObject).pokeRogueRandomizerAbilities;
+	if (!abilities) {
+		const ruleTable = battle.ruleTable;
+		abilities = battle.dex.abilities.all().filter(ability =>
+			ability.num > 0 && (!ability.isNonstandard || ability.isNonstandard === 'Past') &&
+			!RANDOMIZER_EXCLUDED_ABILITIES.includes(ability.id) && !ruleTable.isBanned('ability:' + ability.id)
+		).map(ability => ability.id);
+		(battle as AnyObject).pokeRogueRandomizerAbilities = abilities;
+	}
+	const choices = abilities.filter(id => !not.includes(id));
+	return battle.sample(choices.length ? choices : abilities);
+}
+
 /** The PokéRogue move list entry a species uses (battle-only forms use their base form's). */
 function pokeRogueLearnsetEntry(species: Species, dex: ModdedDex): AnyObject | null {
 	let current: Species | null = species;
@@ -233,6 +279,72 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		},
 		// (PokeRogue Mod's onBegin leaves every passive off)
 	},
+	pokeroguemovesetrandomizer: {
+		effectType: 'Rule',
+		name: 'PokeRogue Moveset Randomizer',
+		desc: "Every Pok&eacute;mon's moves are replaced by four random moves at the start of the battle, at least " +
+			"one of them an attack (Pok&eacute;Rogue's Moveset Randomizer challenge). Never Struggle, Splash, " +
+			"Hold Hands or a move the format bans.",
+		onBegin() {
+			this.add('rule', 'PokeRogue Moveset Randomizer: Every Pokémon has four random moves');
+			const pool = randomizerMoves(this);
+			const attacks = pool.filter(id => this.dex.moves.get(id).category !== 'Status');
+			for (const pokemon of this.getAllPokemon()) {
+				const moves: ID[] = [];
+				while (moves.length < 4) {
+					const id = this.sample(pool);
+					if (!moves.includes(id)) moves.push(id);
+				}
+				// (at least one attack, as in PokéRogue)
+				if (moves.every(id => this.dex.moves.get(id).category === 'Status')) {
+					let attack = this.sample(attacks);
+					while (moves.includes(attack)) attack = this.sample(attacks);
+					moves[this.random(4)] = attack;
+				}
+				pokemon.ppUps = [];
+				pokemon.baseMoveSlots.splice(0, pokemon.baseMoveSlots.length, ...moves.map(id => {
+					const move = this.dex.moves.get(id);
+					const ppUps = move.noPPBoosts || move.id === 'trumpcard' ? 0 : 3;
+					pokemon.ppUps.push(ppUps);
+					const pp = this.calculatePP(move, ppUps);
+					return {
+						move: move.name, id: move.id, pp, maxpp: pp, target: move.target,
+						disabled: false, disabledSource: '', used: false,
+					};
+				}));
+				pokemon.moveSlots = pokemon.baseMoveSlots.slice();
+				pokemon.set.moves = moves.map(id => this.dex.moves.get(id).name);
+			}
+		},
+	},
+	pokerogueabilityrandomizer: {
+		effectType: 'Rule',
+		name: 'PokeRogue Ability Randomizer',
+		desc: "Every Pok&eacute;mon's ability and passive are replaced by random ones at the start of the battle, and " +
+			"a Mega Evolution, Gigantamax or other permanent form change gets a random ability too " +
+			"(Pok&eacute;Rogue's Ability Randomizer challenge). Never a form-changing or negative ability, " +
+			"Commander, or an ability the format bans; a Pok&eacute;mon keeps its own form-change ability " +
+			"(Battle Bond, Disguise, Zero to Hero...) as its ability.",
+		onBegin() {
+			this.add('rule', 'PokeRogue Ability Randomizer: Every Pokémon has a random ability and passive');
+			// (after PokeRogue Mod's onBegin, which set up the passives)
+			for (const pokemon of this.getAllPokemon()) {
+				if (!RANDOMIZER_KEPT_ABILITIES.includes(pokemon.baseAbility)) {
+					const ability = randomizerAbility(this);
+					pokemon.baseAbility = pokemon.ability = ability;
+					pokemon.abilityState = this.initEffectState({id: ability, target: pokemon});
+				}
+				// (PokéRogue randomizes every passive; only the ability keeps a form-change ability)
+				if (pokemon.m.passiveOn && pokemon.m.passive) {
+					// (it stays through form changes: see updatePassive and onBeforeSwitchIn)
+					pokemon.m.passive = pokemon.m.randomPassive = randomizerAbility(this, [pokemon.baseAbility]);
+				}
+				pokemon.m.innates = pokemon.m.passiveOn && pokemon.m.passive && pokemon.m.passive !== pokemon.baseAbility ?
+					[pokemon.m.passive] : [];
+			}
+		},
+		// (a permanent form change's random ability: scripts.ts setAbility)
+	},
 	pokeroguemod: {
 		effectType: 'Rule',
 		name: 'PokeRogue Mod',
@@ -378,8 +490,9 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				return;
 			}
 			// The passive follows the current form (it may have changed while
-			// switched out, e.g. Mega Evolution is permanent).
-			const passive = passiveOf(pokemon.species);
+			// switched out, e.g. Mega Evolution is permanent), unless the Ability
+			// Randomizer gave it a random one.
+			const passive = pokemon.m.randomPassive || passiveOf(pokemon.species);
 			if (passive) pokemon.m.passive = this.toID(passive);
 			pokemon.m.innates = pokemon.m.passive && pokemon.m.passive !== pokemon.ability ? [pokemon.m.passive] : [];
 			const gassed = neutralizedByFoe(pokemon);

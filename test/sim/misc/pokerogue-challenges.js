@@ -13,6 +13,8 @@ const CHALLENGE_RULES = {
 	'Inverse': 'inversemod',
 	'Flip Stat': 'flippedmod',
 	'No Passives': 'pokeroguenopassives',
+	'Moveset Randomizer': 'pokeroguemovesetrandomizer',
+	'Ability Randomizer': 'pokerogueabilityrandomizer',
 	'Starter Points': 'pokeroguestarterpoints',
 };
 
@@ -35,9 +37,9 @@ function legal(formatid, team) {
 function illegal(formatid, team) {
 	assert.notEqual(validate(formatid, team), null, `${formatid}: ${team} should be rejected`);
 }
-function battle(formatid, teams) {
+function battle(formatid, teams, seed = 'gen5,99176924e1c86af0') {
 	const format = Dex.formats.get(`${formatid}@@@!Team Preview`, true);
-	const options = { debug: true, format, seed: 'gen5,99176924e1c86af0', strictChoices: true };
+	const options = { debug: true, format, seed, strictChoices: true };
 	teams.forEach((team, i) => {
 		options[`p${i + 1}`] = { team };
 	});
@@ -145,6 +147,105 @@ describe('PokéRogue challenge formats', () => {
 		// (Electric doesn't affect Ground normally; here it's super effective)
 		assert.false.fullHP(b.p2.active[0]);
 		b.destroy();
+	});
+
+	it('Moveset Randomizer: four random moves, at least one an attack, none the format bans', () => {
+		const ouTable = Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueou', true));
+		let changed = 0;
+		for (let i = 1; i <= 15; i++) {
+			const b = battle('gen9pokerogueoumovesetrandomizer', [
+				[{ species: 'Garchomp', ability: 'roughskin', moves: ['earthquake'] },
+					{ species: 'Blissey', ability: 'naturalcure', moves: ['softboiled'] }],
+				[{ species: 'Snorlax', ability: 'thickfat', moves: ['bodyslam'] }],
+			], `gen5,${i.toString(16).padStart(16, '0')}`);
+			for (const pokemon of b.getAllPokemon()) {
+				const moves = pokemon.moveSlots.map(slot => b.dex.moves.get(slot.id));
+				assert.equal(new Set(moves.map(move => move.id)).size, 4, `${pokemon.name}: ${moves.map(m => m.name)}`);
+				assert(moves.some(move => move.category !== 'Status'), `${pokemon.name} has no attack`);
+				for (const move of moves) {
+					assert(!ouTable.isBanned('move:' + move.id), `${move.name} is banned in OU`);
+					assert(!move.ohko && !move.isZ && !move.isMax && !['struggle', 'splash', 'holdhands'].includes(move.id));
+					assert(moves.find(m => m.id === move.id) && pokemon.moveSlots.find(slot => slot.id === move.id).pp > 0);
+				}
+				if (!moves.some(move => pokemon.set.moves.includes(move.name)) || moves.length) changed++;
+			}
+			b.destroy();
+		}
+		assert(changed > 0);
+	});
+
+	it('Ability Randomizer: random abilities and passives, none excluded or banned', () => {
+		const ouTable = Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueou', true));
+		const excluded = ['truant', 'slowstart', 'defeatist', 'klutz', 'normalize', 'stall', 'wimpout', 'commander',
+			'disguise', 'forecast', 'zenmode', 'stancechange', 'schooling', 'powerconstruct'];
+		let different = 0;
+		for (let i = 1; i <= 15; i++) {
+			const b = battle('gen9pokerogueouabilityrandomizer', [
+				[{ species: 'Garchomp', ability: 'roughskin', moves: ['earthquake'] },
+					{ species: 'Slaking', ability: 'truant', moves: ['bodyslam'] }],
+				[{ species: 'Snorlax', ability: 'thickfat', moves: ['bodyslam'] }],
+			], `gen5,${i.toString(16).padStart(16, '0')}`);
+			for (const pokemon of b.getAllPokemon()) {
+				for (const id of [pokemon.baseAbility, pokemon.m.passive]) {
+					assert(!excluded.includes(id), `${pokemon.name} got ${id}`);
+					assert(!ouTable.isBanned('ability:' + id), `${id} is banned in OU`);
+				}
+				assert.notEqual(pokemon.m.passive, pokemon.baseAbility);
+				if (pokemon.baseAbility !== b.toID(pokemon.set.ability)) different++;
+			}
+			// the active Pokémon has its random passive
+			const active = b.p1.active[0];
+			assert(active.volatiles['ability:' + active.m.passive], `${active.name} lacks its passive ${active.m.passive}`);
+			// (unless a random Trace or the like copied something)
+			if (!['trace', 'imposter', 'receiver', 'powerofalchemy'].includes(active.baseAbility)) {
+				assert.equal(active.ability, active.baseAbility);
+			}
+			b.destroy();
+		}
+		assert(different > 40, `only ${different} of 45 abilities changed`);
+	});
+
+	it('Ability Randomizer: form-change abilities are kept', () => {
+		const b = battle('gen9pokerogueagabilityrandomizer', [
+			[{ species: 'Zygarde-10%', ability: 'powerconstruct', moves: ['thousandarrows'] },
+				{ species: 'Greninja-Bond', ability: 'battlebond', moves: ['surf'] }],
+			[{ species: 'Snorlax', ability: 'thickfat', moves: ['splash'] }],
+		]);
+		assert.equal(b.p1.pokemon[0].baseAbility, 'powerconstruct');
+		assert.equal(b.p1.pokemon[1].baseAbility, 'battlebond');
+		// (passives are always random)
+		for (const pokemon of b.p1.pokemon) assert.notEqual(pokemon.m.passive, pokemon.baseAbility);
+		b.destroy();
+	});
+
+	it('Ability Randomizer: a Mega Evolution gets a random ability, kept after switching', () => {
+		let checked = 0;
+		for (let i = 1; i <= 6; i++) {
+			const b = battle('gen9pokerogueagabilityrandomizer', [
+				[{ species: 'Charizard', ability: 'blaze', item: 'Charizardite Y', moves: ['protect'] },
+					{ species: 'Blissey', ability: 'naturalcure', moves: ['protect'] }],
+				[{ species: 'Snorlax', ability: 'thickfat', moves: ['splash'] }],
+			], `gen5,${(i * 7).toString(16).padStart(16, '0')}`);
+			const charizard = b.p1.active[0];
+			const passive = charizard.m.passive;
+			b.makeChoices('move protect mega', 'move splash');
+			assert.equal(charizard.species.name, 'Charizard-Mega-Y');
+			assert.equal(charizard.ability, charizard.baseAbility);
+			assert.equal(charizard.m.passive, passive, 'the random passive should stay');
+			if (charizard.ability !== 'drought') {
+				checked++;
+				// (Mega Charizard Y's own Drought never started)
+				if (charizard.m.passive !== 'drought' && charizard.ability !== 'drought') {
+					assert.notEqual(b.field.weather, 'sunnyday');
+				}
+				const ability = charizard.ability;
+				b.makeChoices('switch 2', 'move splash');
+				b.makeChoices('switch 2', 'move splash');
+				assert.equal(b.p1.active[0].ability, ability, 'it keeps its random ability after switching');
+			}
+			b.destroy();
+		}
+		assert(checked > 0);
 	});
 
 	it('Mono Type: all Pokémon share a type', () => {

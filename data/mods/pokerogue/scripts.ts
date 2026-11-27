@@ -42,6 +42,7 @@ import {AllGameMoves} from './all-game-moves';
 import {PokeRogueTiers} from './tiers';
 import {applyChampionsChanges, championsCalculatePP, CHAMPIONS_ACTIONS, CHAMPIONS_POKEMON} from './champions-changes';
 import {applyPokeRogueMoveLists} from './move-lists';
+import {RANDOMIZER_KEPT_ABILITIES, randomizerAbility} from './rulesets';
 
 /** In the PokéRogue dex but impossible to get in these formats. */
 const EXCLUDED_SPECIES = new Set<string>([
@@ -165,7 +166,8 @@ export function updatePassive(pokemon: Pokemon, announce = true) {
 	if (!pokemon.m.passiveOn) return;
 	// A transformed Ditto keeps Adaptability whatever form it takes.
 	if (pokemon.transformed && pokemon.baseSpecies.baseSpecies === 'Ditto') return;
-	const passiveName = passiveOf(pokemon.species);
+	// (the Ability Randomizer's random passive stays through form changes)
+	const passiveName = pokemon.m.randomPassive || passiveOf(pokemon.species);
 	// Forms without their own PokéRogue entry keep their current passive.
 	const passive = passiveName ? battle.toID(passiveName) : (pokemon.m.passive as ID | undefined);
 	if (!passive) return;
@@ -561,6 +563,21 @@ export const Scripts: ModdedBattleScriptsData = {
 			return transformed;
 		},
 
+		// Ability Randomizer: a permanent form change (Mega Evolution, Gigantamax,
+		// Primal Reversion...) gets a random ability instead of the form's own, as in
+		// PokéRogue, unless it's a form-change ability the Pokémon keeps (Power
+		// Construct...). (Picked here, so the form's own ability never starts.)
+		setAbility(ability, source, sourceEffect, isFromFormeChange, isTransform) {
+			if (isFromFormeChange && !isTransform && this.battle.ruleTable.has('pokerogueabilityrandomizer')) {
+				const id = this.battle.toID(typeof ability === 'string' ? ability : ability.id);
+				if (!RANDOMIZER_KEPT_ABILITIES.includes(id)) {
+					ability = randomizerAbility(this.battle, [this.m.passive]);
+					this.m.formeAbility = ability;
+				}
+			}
+			return Pokemon.prototype.setAbility.call(this, ability, source, sourceEffect, isFromFormeChange, isTransform);
+		},
+
 		formeChange(speciesId, source, isPermanent, abilitySlot, message) {
 			// Innate Disguise / Ice Face must not reset the Pokémon's real ability.
 			if (isPermanent && source && ['ability:disguise', 'ability:iceface'].includes(source.id)) {
@@ -573,6 +590,11 @@ export const Scripts: ModdedBattleScriptsData = {
 				return changed;
 			}
 			const changed = Pokemon.prototype.formeChange.call(this, speciesId, source, isPermanent, abilitySlot, message);
+			// (Ability Randomizer: it keeps its random ability after switching out too)
+			if (this.m.formeAbility) {
+				this.baseAbility = this.m.formeAbility;
+				delete this.m.formeAbility;
+			}
 			if (changed) updatePassive(this);
 			return changed;
 		},
