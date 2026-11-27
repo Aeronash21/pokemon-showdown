@@ -17,7 +17,8 @@
  *   species.pokeRogue     true for everything in the PokéRogue dex
  *   species.passive       its passive ability's name
  *   species.eggMoves      its four egg moves (the 4th is the rare one)
- *   species.starterCost   its starter cost (evolutions cost the same as their starter)
+ *   species.starterCost   its starter cost after PokéRogue's cost reductions (see
+ *                         minimumStarterCost; evolutions cost the same as their starter)
  *   species.pokeRogueGen  its generation as PokéRogue counts it (regional forms
  *                         count as their region's)
  *
@@ -226,6 +227,16 @@ const KEEP_MAIN_SERIES: {[table in 'Moves' | 'Abilities']: {[id: string]: string
 	Abilities: {},
 };
 
+/**
+ * A starter's cost after the most cost reductions PokéRogue allows (two, bought
+ * with candy): each takes 1 point off, or halves a cost that's down to 1. So 3+
+ * points go down by 2, 2 points to 0.5 and 1 point to 0.25.
+ */
+export function minimumStarterCost(cost: number) {
+	for (let i = 0; i < 2; i++) cost = cost > 1 ? cost - 1 : cost / 2;
+	return cost;
+}
+
 /** Ditto's powders, which in the games stop working once it transforms. */
 const DITTO_POWDERS = {
 	metalpowder: {
@@ -287,7 +298,9 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (passive) pokedexEntry.passive = passive;
 			if (PokeRogueData.eggMoves[id]) pokedexEntry.eggMoves = PokeRogueData.eggMoves[id];
 			// (for the PokeRogue Starter Points and PokeRogue Mono Gen rules)
-			if (PokeRogueData.starterCosts[id] !== undefined) pokedexEntry.starterCost = PokeRogueData.starterCosts[id];
+			if (PokeRogueData.starterCosts[id] !== undefined) {
+				pokedexEntry.starterCost = minimumStarterCost(PokeRogueData.starterCosts[id]);
+			}
 			if (PokeRogueData.generations[id] !== undefined) pokedexEntry.pokeRogueGen = PokeRogueData.generations[id];
 			if (ABILITY_CHANGES[id]) pokedexEntry.abilities = {0: ABILITY_CHANGES[id]};
 

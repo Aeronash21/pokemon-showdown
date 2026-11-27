@@ -77,19 +77,25 @@ describe('PokéRogue challenge formats', () => {
 		legal(format, [['Venusaur', { item: 'Venusaurite' }], 'Gengar']);
 	});
 
-	it('Starter Points: the team costs 10 points or fewer', () => {
+	it('Starter Points: the team costs 10 points or fewer, with every cost reduction', () => {
 		const format = 'gen9pokerogueagstarterpoints';
-		// Venusaur 3 + Charizard 3 + Blastoise 3 + Raticate 1 = 10
-		legal(format, ['Venusaur', 'Charizard', 'Blastoise', 'Raticate']);
-		// + Butterfree 2 = 12
-		illegal(format, ['Venusaur', 'Charizard', 'Blastoise', 'Raticate', 'Butterfree']);
+		// PokéRogue's two cost reductions: 3+ points go down by 2, 2 points to 0.5, 1 point to 0.25
+		const cost = name => prDex.species.get(name).starterCost;
+		assert.equal(cost('Eternatus'), 8); // (10)
+		assert.equal(cost('Mewtwo'), 6); // (8)
+		assert.equal(cost('Garchomp'), 2); // (4)
+		assert.equal(cost('Venusaur'), 1); // (3)
+		assert.equal(cost('Butterfree'), 0.5); // (2)
+		assert.equal(cost('Raticate'), 0.25); // (1)
+		// Eternatus 8 + Garchomp 2 = 10
+		legal(format, ['Eternatus', 'Garchomp']);
+		// + Raticate 0.25 = 10.25
+		illegal(format, ['Eternatus', 'Garchomp', 'Raticate']);
+		// Mewtwo 6 + Venusaur 1 + Charizard 1 + Blastoise 1 + Butterfree 0.5 + Raticate 0.25 = 9.75
+		legal(format, ['Mewtwo', 'Venusaur', 'Charizard', 'Blastoise', 'Butterfree', 'Raticate']);
 		// Mega and Gigantamax forms cost the same as their starter
-		legal(format, [
-			['Venusaur', { item: 'Venusaurite' }], ['Charizard', { item: 'Max Mushrooms' }], 'Blastoise', 'Raticate',
-		]);
-		// Mewtwo costs 8, Eternatus 10
-		legal(format, ['Eternatus']);
-		illegal(format, ['Mewtwo', 'Venusaur']);
+		legal(format, [['Venusaur', { item: 'Venusaurite' }], ['Charizard', { item: 'Max Mushrooms' }], 'Eternatus']);
+		illegal(format, [['Venusaur', { item: 'Venusaurite' }], ['Charizard', { item: 'Max Mushrooms' }], 'Eternatus', 'Raticate']);
 	});
 
 	it('No Passives: passives are off, so a banned passive is fine', () => {

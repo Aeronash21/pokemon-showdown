@@ -196,7 +196,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 	pokeroguestarterpoints: {
 		effectType: 'ValidatorRule',
 		name: 'PokeRogue Starter Points',
-		desc: "The Pok&eacute;mon's Pok&eacute;Rogue starter costs have to add up to this many points or fewer " +
+		desc: "The Pok&eacute;mon's Pok&eacute;Rogue starter costs, after the most cost reductions Pok&eacute;Rogue " +
+			"allows (3+ points: 2 less; 2 points: 0.5; 1 point: 0.25), have to add up to this many points or fewer " +
 			"(Pok&eacute;Rogue's Classic mode: 10). An evolved, Mega or Gigantamax Pok&eacute;mon costs the same as " +
 			"its starter.",
 		hasValue: 'positive-integer',
@@ -213,7 +214,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			}
 			if (total <= limit) return;
 			return [
-				`Your team costs ${total} starter points, but the limit is ${limit} (PokéRogue's starter points).`,
+				`Your team costs ${total} starter points, but the limit is ${limit} (PokéRogue's starter points, ` +
+				`with every cost reduction).`,
 				`(${costs.join(', ')})`,
 			];
 		},

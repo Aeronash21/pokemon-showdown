@@ -375,11 +375,12 @@ const POKEROGUE_CHALLENGES: {name: string, rules: string[], desc: string, note: 
 	{
 		name: 'Starter Points',
 		rules: ['PokeRogue Starter Points = 10'],
-		note: `Starter Points: your team's PokéRogue starter costs add up to 10 or fewer (evolutions cost the same ` +
-			`as their starter).`,
+		note: `Starter Points: your team's PokéRogue starter costs, with both cost reductions (3+ points: 2 less; ` +
+			`2 points: 0.5; 1 point: 0.25), add up to 10 or fewer (evolutions cost the same as their starter).`,
 		desc: `Pok&eacute;Rogue's starter points: your team's Pok&eacute;Rogue starter costs add up to 10 points or ` +
-			`fewer, as in Pok&eacute;Rogue's Classic mode. An evolved, Mega or Gigantamax Pok&eacute;mon costs the ` +
-			`same as its starter.`,
+			`fewer, as in Pok&eacute;Rogue's Classic mode. Every cost has both of Pok&eacute;Rogue's cost reductions ` +
+			`(3+ points: 2 less; 2 points: 0.5; 1 point: 0.25). An evolved, Mega or Gigantamax Pok&eacute;mon costs ` +
+			`the same as its starter.`,
 	},
 ];
 
