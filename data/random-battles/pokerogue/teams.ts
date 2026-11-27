@@ -252,6 +252,9 @@ export class PokeRogueTeams extends RandomTeams {
 		// into the regular G-Max forms).
 		if (species.id === 'pikachugmax') return 'Pikachu-Starter';
 		if (species.id === 'eeveegmax') return 'Eevee-Starter';
+		// A form reached from more than one (Mega Zygarde) starts as the first:
+		// Zygarde, which Power Construct makes Complete Forme so it can Mega Evolve.
+		if (Array.isArray(species.battleOnly)) return species.battleOnly[0];
 		const forme = super.getForme(species);
 		const result = this.dex.species.get(forme);
 		if ((result as AnyObject).pokeRogue) return forme;

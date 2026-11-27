@@ -27863,6 +27863,34 @@
 			}
 		]
 	},
+	"zygardemega": {
+		"level": 66,
+		"sets": [
+			{
+				"role": "Doubles Bulky Attacker",
+				"movepool": [
+					"Core Enforcer",
+					"Earth Power",
+					"Draco Meteor",
+					"Glare",
+					"Protect",
+					"Substitute"
+				],
+				"abilities": [
+					"Power Construct"
+				],
+				"teraTypes": [
+					"Dragon",
+					"Ground",
+					"Fairy"
+				],
+				"required": [
+					"Substitute"
+				],
+				"level": 66
+			}
+		]
+	},
 	"diancie": {
 		"level": 75,
 		"sets": [

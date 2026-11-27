@@ -1055,7 +1055,7 @@ const SKIP = new Set([
 	'pikachulibre', 'zygardecomplete', 'necrozmaultra', 'ogerponwellspringtera', 'ogerponhearthflametera',
 	'ogerponcornerstonetera', 'ogerpontealtera', 'terapagosterastal', 'terapagosstellar', 'zaciancrowned',
 	'zamazentacrowned', 'rayquazamega',
-	// needs Power Construct to trigger first; far above everything else anyway
+	// written out in TRIGGERED_MEGAS instead (it needs Power Construct to trigger first)
 	'zygardemega',
 ]);
 /**
@@ -1132,6 +1132,27 @@ const ULTRA_BURST = {
 	},
 };
 const ULTRA_BURST_LEVELS = 3;
+/**
+ * Megas that need an ability to trigger first, written out as move pools.
+ * Mega Zygarde starts as Zygarde with Power Construct and Zygardite: once it's
+ * at half HP (Substitute gets it there) it becomes Complete Forme, and only
+ * then can it Mega Evolve. Its level is picked by hand: it battles as plain
+ * Zygarde until then, and at 778 base stat total it's far above everything
+ * else afterwards.
+ */
+const TRIGGERED_MEGAS = {
+	zygardemega: {
+		level: 66, abilities: ['Power Construct'], teraTypes: ['Dragon', 'Ground', 'Fairy'], required: ['Substitute'],
+		singles: {
+			role: 'Bulky Attacker',
+			movepool: ['Core Enforcer', 'Earth Power', 'Draco Meteor', 'Focus Blast', 'Glare', 'Substitute'],
+		},
+		doubles: {
+			role: 'Doubles Bulky Attacker',
+			movepool: ['Core Enforcer', 'Earth Power', 'Draco Meteor', 'Glare', 'Protect', 'Substitute'],
+		},
+	},
+};
 function levelFromBST(species) {
 	const bst = Object.values(species.baseStats).reduce((a, b) => a + b, 0);
 	return Math.max(68, Math.min(98, Math.round(110 - bst / 20)));
@@ -1283,6 +1304,18 @@ function build(mode) {
 			return rest;
 		});
 		out[species.id] = {level: Math.max(...finalSets.map(t => t.level)), sets: finalSets};
+	}
+
+	for (const id in TRIGGERED_MEGAS) {
+		const written = TRIGGERED_MEGAS[id];
+		const {role, movepool} = isDoubles ? written.doubles : written.singles;
+		const template = {
+			role, movepool: movepool.slice(), abilities: written.abilities.slice(), teraTypes: written.teraTypes.slice(),
+			required: written.required.slice(), level: written.level,
+		};
+		out[id] = {level: written.level, sets: [template]};
+		review.push(`${dex.species.get(id).name.padEnd(26)} ${String(written.level).padStart(3)} (written out)  ${role}: ` +
+			`${movepool.join(', ')}  [required: ${written.required.join(', ')}]`);
 	}
 
 	/** A written-out set (FIXED_SETS / EXTRA_SETS) as a template. */
