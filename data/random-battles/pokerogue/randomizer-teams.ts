@@ -77,7 +77,8 @@ export class PokeRogueRandomizerTeams {
 				nature: this.prng.sample(natures),
 				evs: { hp: 84, atk: 84, def: 84, spa: 84, spd: 84, spe: 84 },
 				ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
-				level: 100,
+				// ('Adjust Level = N' changes it)
+				level: this.dex.formats.getRuleTable(this.format).adjustLevel || 100,
 				teraType: this.prng.sample(types),
 			});
 		}

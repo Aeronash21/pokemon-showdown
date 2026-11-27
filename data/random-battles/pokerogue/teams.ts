@@ -109,6 +109,77 @@ const VARIABLE_POWER: {[moveid: string]: number} = {
 	wringout: 96, acrobatics: 90, storedpower: 60, powertrip: 60, punishment: 60, flail: 100, reversal: 100,
 };
 
+/**
+ * Attacks worth having next to a stronger one of the same type: they do
+ * something else (recovery, priority, burns, HP-based power, crits...).
+ */
+const SPECIALIST_ATTACKS = new Set(['grassyglide', 'eruption', 'waterspout', 'dragonenergy', 'freezedry', 'breakingswipe',
+	'flamecharge', 'trailblaze', 'poweruppunch', 'terablast', 'scald', 'snipeshot', 'acrobatics', 'facade', 'hex',
+	'venoshock', 'weatherball', 'risingvoltage', 'expandingforce', 'terrainpulse', 'mistyexplosion', 'explosion',
+	'selfdestruct', 'doubleshock', 'burnup']);
+/** Moves that charge a turn first, and the weather that skips it. */
+const CHARGE_MOVES: {[moveid: string]: string | null} = {
+	solarbeam: 'sun', solarblade: 'sun', electroshot: 'rain', meteorbeam: null, geomancy: null, skyattack: null,
+	skullbash: null, razorwind: null, freezeshock: null, iceburn: null,
+};
+/** Items that are used up (Acrobatics doubles once they're gone, Unburden activates). */
+const CONSUMABLE_ITEMS = new Set(['Focus Sash', 'White Herb', 'Power Herb', 'Mental Herb', 'Mirror Herb', 'Air Balloon',
+	'Weakness Policy', 'Booster Energy', 'Throat Spray', 'Red Card', 'Eject Button', 'Eject Pack', 'Electric Seed',
+	'Grassy Seed', 'Misty Seed', 'Psychic Seed', 'Room Service', 'Adrenaline Orb', 'Blunder Policy', 'Absorb Bulb',
+	'Cell Battery', 'Luminous Moss', 'Snowball']);
+const SLEEP_MOVES = new Set(['spore', 'sleeppowder', 'hypnosis', 'yawn', 'sing', 'lovelykiss', 'grasswhistle', 'darkvoid',
+	'relicsong']);
+/** What sets each weather / terrain (abilities and moves). */
+const WEATHER_SETTERS: {[id: string]: string} = {
+	drought: 'sun', orichalcumpulse: 'sun', desolateland: 'sun', drizzle: 'rain', primordialsea: 'rain',
+	sandstream: 'sand', sandspit: 'sand', snowwarning: 'snow',
+	sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', snowscape: 'snow', chillyreception: 'snow', hail: 'snow',
+};
+const TERRAIN_SETTERS: {[id: string]: string} = {
+	electricsurge: 'electric', hadronengine: 'electric', grassysurge: 'grassy', seedsower: 'grassy',
+	psychicsurge: 'psychic', mistysurge: 'misty',
+	electricterrain: 'electric', grassyterrain: 'grassy', psychicterrain: 'psychic', mistyterrain: 'misty',
+};
+/** Abilities that do nothing without a weather / terrain. */
+const WEATHER_ABILITIES: {[ability: string]: string} = {
+	swiftswim: 'rain', raindish: 'rain', hydration: 'rain', chlorophyll: 'sun', solarpower: 'sun', leafguard: 'sun',
+	flowergift: 'sun', sandrush: 'sand', sandforce: 'sand', sandveil: 'sand', slushrush: 'snow', snowcloak: 'snow',
+	icebody: 'snow',
+};
+const TERRAIN_ABILITIES: {[ability: string]: string} = {surgesurfer: 'electric', grasspelt: 'grassy'};
+const attack = (move: Move) => move.category !== 'Status';
+/** Abilities that only boost some moves: they do nothing without one. */
+const ABILITY_NEEDS: {[ability: string]: (moves: Move[]) => boolean} = {
+	ironfist: ms => ms.some(m => m.flags['punch'] && attack(m)),
+	strongjaw: ms => ms.some(m => m.flags['bite']),
+	megalauncher: ms => ms.some(m => m.flags['pulse'] && attack(m)),
+	sharpness: ms => ms.some(m => m.flags['slicing']),
+	punkrock: ms => ms.some(m => m.flags['sound'] && attack(m)),
+	liquidvoice: ms => ms.some(m => m.flags['sound'] && attack(m)),
+	toughclaws: ms => ms.some(m => m.flags['contact'] && attack(m)),
+	reckless: ms => ms.some(m => m.recoil || m.hasCrashDamage),
+	rockhead: ms => ms.some(m => m.recoil),
+	technician: ms => ms.some(m => attack(m) && m.basePower > 0 && m.basePower <= 60),
+	skilllink: ms => ms.some(m => m.multihit),
+	transistor: ms => ms.some(m => m.type === 'Electric' && attack(m)),
+	dragonsmaw: ms => ms.some(m => m.type === 'Dragon' && attack(m)),
+	steelworker: ms => ms.some(m => m.type === 'Steel' && attack(m)),
+	steelyspirit: ms => ms.some(m => m.type === 'Steel' && attack(m)),
+	rockypayload: ms => ms.some(m => m.type === 'Rock' && attack(m)),
+	darkaura: ms => ms.some(m => m.type === 'Dark' && attack(m)),
+	fairyaura: ms => ms.some(m => m.type === 'Fairy' && attack(m)),
+	galewings: ms => ms.some(m => m.type === 'Flying'),
+	triage: ms => ms.some(m => m.flags['heal'] || m.drain),
+	sheerforce: ms => ms.some(m => m.secondaries || (m as AnyObject).hasSheerForce),
+	serenegrace: ms => ms.some(m => m.secondaries),
+	prankster: ms => ms.some(m => !attack(m)),
+	hugepower: ms => ms.some(m => m.category === 'Physical'),
+	purepower: ms => ms.some(m => m.category === 'Physical'),
+	hustle: ms => ms.some(m => m.category === 'Physical'),
+	gorillatactics: ms => ms.some(m => m.category === 'Physical'),
+	...Object.fromEntries(Object.keys(ATE).map(ate => [ate, (ms: Move[]) => ms.some(m => m.type === 'Normal' && attack(m))])),
+};
+
 export class PokeRogueTeams extends RandomTeams {
 	override randomSets: {[species: string]: RandomTeamsTypes.RandomSpeciesData} = require('./sets.json');
 	override randomDoublesSets: {[species: string]: RandomTeamsTypes.RandomSpeciesData} = require('./doubles-sets.json');
@@ -200,6 +271,19 @@ export class PokeRogueTeams extends RandomTeams {
 		})) {
 			return false;
 		}
+		// Passives set weather too (Gen 9's lists only know the usual setters): no
+		// Pokémon whose passive sets a different weather from the team's.
+		const passiveWeather = WEATHER_SETTERS[this.dex.toID((species as AnyObject).passive || '')];
+		if (passiveWeather) {
+			for (const set of pokemon) {
+				const passive = (set as AnyObject).passive === false ? '' :
+					(this.dex.species.get(set.species) as AnyObject).passive || '';
+				for (const source of [this.battleAbility(set), passive, ...set.moves]) {
+					const weather = WEATHER_SETTERS[this.dex.toID(source)];
+					if (weather && weather !== passiveWeather) return false;
+				}
+			}
+		}
 		return super.getPokemonCompatibility(species, pokemon, isDoubles);
 	}
 
@@ -264,7 +348,10 @@ export class PokeRogueTeams extends RandomTeams {
 			}
 		}
 
-		if (template.fixed) return this.applyFixedSet(set, template);
+		if (template.fixed) {
+			this.fixedSets.add(set);
+			return this.applyFixedSet(set, template);
+		}
 		this.addRequiredMoves(set, template, species);
 		this.trimMoves(set, template, species);
 		this.fillMoves(set, template);
@@ -273,11 +360,291 @@ export class PokeRogueTeams extends RandomTeams {
 		// Gigantamax with Galarica Wreath (an item every client knows)
 		if (set.item === 'Max Mushrooms') set.item = 'Galarica Wreath';
 		this.fitPassiveMoves(set, template, species);
+		this.removeDuplicateAttacks(set, template, species);
 		this.fixChoiceItem(set);
 		this.fitPassiveItem(set, species);
+		this.replaceUnworkableMoves(set, template, species);
+		this.fixChoiceItem(set);
+		this.fitItem(set, template, species);
 		// No EVs in PokéRogue random battles (the teambuilder formats keep them).
 		set.evs = {hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0};
 		return set;
+	}
+
+	/**
+	 * Fixes that need the whole team: abilities that need a weather or terrain
+	 * nobody sets, two Pokémon setting different weathers, abilities that boost
+	 * moves the set doesn't have, Aurora Veil without snow, Solar Beam without
+	 * sun. (Fusion teams come through here too.)
+	 */
+	override randomTeam() {
+		this.fixedSets = new WeakSet();
+		const team = super.randomTeam();
+		this.polishTeam(team);
+		return team;
+	}
+
+	/** Sets written by hand (FIXED_SETS): left exactly as they are. */
+	protected fixedSets = new WeakSet<RandomTeamsTypes.RandomSet>();
+
+	/** An attack that's worth keeping next to a stronger one of its type. */
+	protected isSpecialistAttack(move: Move) {
+		if (move.priority > 0 || UTILITY_ATTACKS.has(move.id) || SPECIALIST_ATTACKS.has(move.id) || move.drain ||
+			move.willCrit || move.multihit) return true;
+		// (a burn / paralysis / poison chance of 30% or more)
+		if (move.secondaries?.some(s => s.status && (s.chance || 100) >= 30)) return true;
+		// spread and single-target attacks next to each other, with more than one foe
+		return (this.hasAllies || this.isFFA) && ['allAdjacentFoes', 'allAdjacent'].includes(move.target);
+	}
+
+	/** The type a move has for this set (Aerilate and the like). */
+	protected moveTypeFor(move: Move, effects: ID[]) {
+		const ate = effects.find(e => ATE[e]);
+		return move.type === 'Normal' && ate && move.category !== 'Status' ? ATE[ate] : move.type;
+	}
+
+	/**
+	 * Two attacks of the same type and category that do the same job (Axe Kick
+	 * and High Jump Kick, Earthquake and High Horsepower): the weaker one makes
+	 * way for coverage from the set's move pool. The moves the set is built
+	 * around stay.
+	 */
+	protected removeDuplicateAttacks(set: RandomTeamsTypes.RandomSet, template: PokeRogueTemplate, species: Species) {
+		const required = new Set((template.required || []).map(m => this.dex.moves.get(m).id));
+		const effects = this.setEffects(set, species);
+		for (let pass = 0; pass < 2; pass++) {
+			const attacks = set.moves.map(m => this.dex.moves.get(m))
+				.filter(m => m.category !== 'Status' && !this.isSpecialistAttack(m));
+			let drop: Move | null = null;
+			for (const [i, a] of attacks.entries()) {
+				for (const b of attacks.slice(i + 1)) {
+					if (drop || a.category !== b.category || this.moveTypeFor(a, effects) !== this.moveTypeFor(b, effects)) continue;
+					const [weaker, stronger] = this.passivePower(effects, a, species) < this.passivePower(effects, b, species) ?
+						[a, b] : [b, a];
+					drop = !required.has(weaker.id) ? weaker : !required.has(stronger.id) ? stronger : null;
+				}
+			}
+			if (!drop) return;
+			const replacement = this.replacementMove(set, template, species, drop, true, true);
+			if (!replacement) return;
+			set.moves[set.moves.findIndex(m => this.dex.toID(m) === drop.id)] = replacement;
+		}
+	}
+
+	/** Why a move can't work on this set, if it can't. */
+	protected unworkable(move: Move, set: RandomTeamsTypes.RandomSet, species: Species) {
+		const ids = set.moves.map(m => this.dex.toID(m));
+		const effects = this.setEffects(set, species);
+		switch (move.id) {
+		case 'dreameater': return !ids.some(id => SLEEP_MOVES.has(id)) && !effects.includes('comatose' as ID);
+		case 'sleeptalk': case 'snore': return !ids.includes('rest' as ID) && !effects.includes('comatose' as ID);
+		case 'spitup': case 'swallow': return !ids.includes('stockpile' as ID);
+		case 'belch': case 'stuffcheeks': case 'naturalgift': return !set.item.endsWith(' Berry');
+		case 'burnup': return !species.types.includes('Fire');
+		case 'doubleshock': return !species.types.includes('Electric');
+		case 'lastresort': case 'synchronoise': return true;
+		}
+		return false;
+	}
+
+	/**
+	 * A move from the set's move pool to replace `old` (coverage of a new type
+	 * when it's an attack): the strongest that fits, of the same category if
+	 * there is one.
+	 */
+	protected replacementMove(
+		set: RandomTeamsTypes.RandomSet, template: PokeRogueTemplate, species: Species, old: Move, newType: boolean,
+		attacksOnly = false
+	): ID | null {
+		const effects = this.setEffects(set, species);
+		const have = new Set(set.moves.map(m => this.dex.toID(m)));
+		const types = new Set(set.moves.map(m => this.dex.moves.get(m))
+			.filter(m => m.category !== 'Status' && m.id !== old.id).map(m => this.moveTypeFor(m, effects)));
+		const pool = (this.fixedSets.has(set) ? [] : template.movepool).map(m => this.dex.moves.get(m)).filter(m =>
+			!have.has(m.id) && !this.unworkable(m, set, species) && (!attacksOnly || m.category !== 'Status') &&
+			(!newType || m.category === 'Status' || !types.has(this.moveTypeFor(m, effects))) &&
+			!(this.hasAllies ? false : FFA_REMOVED_MOVES.has(m.id)));
+		if (!pool.length) return null;
+		const wantAttack = old.category !== 'Status';
+		const score = (m: Move) => (m.category === old.category ? 1000 : (m.category !== 'Status') === wantAttack ? 500 : 0) +
+			this.passivePower(effects, m, species);
+		return pool.reduce((best, m) => score(m) > score(best) ? m : best).id;
+	}
+
+	/** Moves that can't work on the set (Sleep Talk without Rest, Belch without a Berry...) are replaced. */
+	protected replaceUnworkableMoves(set: RandomTeamsTypes.RandomSet, template: PokeRogueTemplate, species: Species) {
+		for (const [i, name] of set.moves.entries()) {
+			const move = this.dex.moves.get(name);
+			if (!this.unworkable(move, set, species)) continue;
+			const replacement = this.replacementMove(set, template, species, move, move.category !== 'Status');
+			if (replacement) set.moves[i] = replacement;
+		}
+	}
+
+	/**
+	 * Items the set's moves and passive call for: Black Sludge rather than
+	 * Leftovers on a Poison type, Power Herb for Geomancy / Meteor Beam and the
+	 * like, no Air Balloon on a Levitate or Flying Pokémon, and no held item to
+	 * hold back Acrobatics (another Flying attack takes its place instead).
+	 */
+	protected fitItem(set: RandomTeamsTypes.RandomSet, template: PokeRogueTemplate, species: Species) {
+		const item = this.dex.items.get(set.item);
+		if (item.megaStone || item.zMove || template.item) {
+			// (no room for Power Herb: a move that doesn't charge instead of Geomancy and the like)
+			for (const [i, name] of set.moves.entries()) {
+				const move = this.dex.moves.get(name);
+				if (!(move.id in CHARGE_MOVES) || CHARGE_MOVES[move.id]) continue;
+				const replacement = this.replacementMove(set, template, species, move, move.category !== 'Status');
+				if (replacement && !(replacement in CHARGE_MOVES)) set.moves[i] = replacement;
+			}
+			return;
+		}
+		const effects = this.setEffects(set, species);
+		const ids = set.moves.map(m => this.dex.toID(m));
+		if (ids.some(id => id in CHARGE_MOVES && !CHARGE_MOVES[id])) set.item = 'Power Herb';
+		if (set.item === 'Air Balloon' && (species.types.includes('Flying') || effects.includes('levitate' as ID))) {
+			set.item = 'Leftovers';
+		}
+		if (set.item === 'Leftovers' && species.types.includes('Poison')) set.item = 'Black Sludge';
+		this.fixAcrobatics(set, species, this.pokeRogueMoves(species));
+	}
+
+	/** The strongest attack it learns that the set doesn't have, of a type it has none of (and of `type`, if given). */
+	protected newAttack(set: RandomTeamsTypes.RandomSet, species: Species, learnable: Set<ID>, type?: string) {
+		const effects = this.setEffects(set, species);
+		const moves = set.moves.map(m => this.dex.moves.get(m));
+		const types = new Set(moves.filter(m => m.category !== 'Status').map(m => this.moveTypeFor(m, effects)));
+		const physical = moves.filter(m => m.category === 'Physical').length;
+		const special = moves.filter(m => m.category === 'Special').length;
+		const category = physical > special ? 'Physical' : special > physical ? 'Special' : null;
+		const options = [...learnable].map(id => this.dex.moves.get(id)).filter(m =>
+			m.category !== 'Status' && !moves.some(have => have.id === m.id) && !(m.id in CHARGE_MOVES) &&
+			!PASSIVE_MOVE_BANS.has(m.id) && !this.unworkable(m, set, species) && (category ? m.category === category : true) &&
+			(type ? this.moveTypeFor(m, effects) === type : !types.has(this.moveTypeFor(m, effects))) &&
+			this.rawPower(m, effects) >= 60);
+		if (!options.length) return null;
+		return options.reduce((a, b) => this.passivePower(effects, b, species) > this.passivePower(effects, a, species) ? b : a);
+	}
+
+	/** Acrobatics with an item that's never used up: another Flying attack instead. */
+	protected fixAcrobatics(set: RandomTeamsTypes.RandomSet, species: Species, learnable: Set<ID>) {
+		const index = set.moves.findIndex(m => this.dex.toID(m) === 'acrobatics');
+		if (index < 0 || !set.item || CONSUMABLE_ITEMS.has(set.item) || set.item.endsWith(' Berry')) return;
+		const flying = this.newAttack({...set, moves: set.moves.filter((m, i) => i !== index)}, species, learnable, 'Flying');
+		if (flying) set.moves[index] = flying.id;
+	}
+
+	/** The abilities a set could have instead (none for Megas, which change ability, or hand-written sets). */
+	protected abilityChoices(set: RandomTeamsTypes.RandomSet) {
+		if (this.fixedSets.has(set) || this.dex.items.get(set.item).megaStone) return [];
+		// (a fusion's ability comes from its second Pokémon)
+		const source = this.dex.species.get(set.fusion || set.species);
+		return [...new Set(Object.values(source.abilities))].filter(a => a && this.dex.abilities.get(a).exists);
+	}
+
+	/** Does the ability do nothing on this set, in this team? */
+	protected uselessAbility(ability: ID, set: RandomTeamsTypes.RandomSet, weathers: Set<string>, terrains: Set<string>) {
+		const moves = set.moves.map(m => this.dex.moves.get(m));
+		if (WEATHER_ABILITIES[ability] && !weathers.has(WEATHER_ABILITIES[ability])) return true;
+		if (TERRAIN_ABILITIES[ability] && !terrains.has(TERRAIN_ABILITIES[ability])) return true;
+		if (ABILITY_NEEDS[ability] && !ABILITY_NEEDS[ability](moves)) return true;
+		if (!this.hasAllies && ALLY_ONLY_ABILITIES.has(ability)) return true;
+		if (['harvest', 'cheekpouch', 'ripen', 'gluttony'].includes(ability) && !set.item.endsWith(' Berry')) return true;
+		if (ability === 'unburden' && !CONSUMABLE_ITEMS.has(set.item) && !set.item.endsWith(' Berry')) return true;
+		if (ability === 'contrary' && moves.some(m => m.category === 'Status' && m.target === 'self' &&
+			Object.values(m.boosts || {}).some(b => b > 0))) return true;
+		return false;
+	}
+
+	/** Another of the set's abilities, if one is better here (the highest-rated that does something). */
+	protected switchAbility(
+		set: RandomTeamsTypes.RandomSet, weathers: Set<string>, terrains: Set<string>, avoidWeather: boolean
+	) {
+		const passive = this.dex.toID((this.dex.species.get(set.species) as AnyObject).passive || '');
+		const current = this.dex.toID(set.ability);
+		const choices = this.abilityChoices(set).map(a => this.dex.abilities.get(a)).filter(a =>
+			a.id !== current && a.id !== passive && !this.uselessAbility(a.id, set, weathers, terrains) &&
+			!(avoidWeather && WEATHER_SETTERS[a.id]));
+		if (!choices.length) return false;
+		set.ability = choices.reduce((best, a) => a.rating > best.rating ? a : best).name;
+		return true;
+	}
+
+	/** The ability it battles with: a Mega's (or a Primal's) once it transforms. */
+	protected battleAbility(set: RandomTeamsTypes.RandomSet) {
+		const item = this.dex.items.get(set.item);
+		const forme = item.megaStone?.[set.species] ||
+			(item.id === 'redorb' && set.species === 'Groudon' ? 'Groudon-Primal' : '') ||
+			(item.id === 'blueorb' && set.species === 'Kyogre' ? 'Kyogre-Primal' : '');
+		return this.dex.toID(forme ? this.dex.species.get(forme).abilities[0] : set.ability);
+	}
+
+	protected polishTeam(team: RandomTeamsTypes.RandomSet[]) {
+		const passiveOf = (set: RandomTeamsTypes.RandomSet) => (set as AnyObject).passive === false ? '' :
+			this.dex.toID((this.dex.species.get(set.species) as AnyObject).passive || '');
+		const sources = (table: {[id: string]: string}) => {
+			const found: {set: RandomTeamsTypes.RandomSet, kind: 'ability' | 'passive' | 'move', value: string}[] = [];
+			for (const set of team) {
+				const ability = this.battleAbility(set);
+				if (table[ability]) found.push({set, kind: 'ability', value: table[ability]});
+				if (table[passiveOf(set)]) found.push({set, kind: 'passive', value: table[passiveOf(set)]});
+				for (const move of set.moves) {
+					if (table[this.dex.toID(move)]) found.push({set, kind: 'move', value: table[this.dex.toID(move)]});
+				}
+			}
+			return found;
+		};
+		const terrains = new Set(sources(TERRAIN_SETTERS).map(s => s.value));
+
+		// One weather per team: the first that can't be changed (a passive, a move,
+		// an ability with no alternative) stays; other weather abilities make way.
+		let weatherSources = sources(WEATHER_SETTERS);
+		if (new Set(weatherSources.map(s => s.value)).size > 1) {
+			const fixed = weatherSources.find(s => s.kind !== 'ability' || this.abilityChoices(s.set).length <= 1) ||
+				weatherSources[0];
+			for (const source of weatherSources) {
+				if (source.kind !== 'ability' || source.value === fixed.value) continue;
+				this.switchAbility(source.set, new Set([fixed.value]), terrains, true);
+			}
+			weatherSources = sources(WEATHER_SETTERS);
+		}
+		const weathers = new Set(weatherSources.map(s => s.value));
+
+		for (const set of team) {
+			if (this.fixedSets.has(set)) continue;
+			if (this.uselessAbility(this.dex.toID(set.ability), set, weathers, terrains)) {
+				// (never a new weather: it could leave someone else's weather ability with nothing)
+				this.switchAbility(set, weathers, terrains, true);
+			}
+			const ids = set.moves.map(m => this.dex.toID(m));
+			const species = this.dex.species.get(set.species);
+			const item = this.dex.items.get(set.item);
+			// Aurora Veil needs snow: Reflect or Light Screen instead
+			if (ids.includes('auroraveil' as ID) && !weathers.has('snow')) {
+				const learnable = this.pokeRogueMoves(species);
+				const screen = ['reflect', 'lightscreen'].find(id => learnable.has(id as ID) && !ids.includes(id as ID));
+				if (screen) set.moves[ids.indexOf('auroraveil' as ID)] = screen;
+			}
+			// Solar Beam without sun, Electro Shot without rain: Power Herb
+			if (!item.megaStone && !item.zMove &&
+				ids.some(id => id in CHARGE_MOVES && CHARGE_MOVES[id] && !weathers.has(CHARGE_MOVES[id]!))) {
+				set.item = 'Power Herb';
+			}
+			// (a fusion's moves can change after its set is built)
+			const learnable = new Set([...this.pokeRogueMoves(species),
+				...(set.fusion ? this.pokeRogueMoves(this.dex.species.get(set.fusion)) : [])]);
+			this.fixAcrobatics(set, species, learnable);
+			// Weather Ball without a weather: an attack of a new type
+			if (ids.includes('weatherball' as ID) && !weathers.size) {
+				const replacement = this.newAttack(set, species, learnable);
+				if (replacement) set.moves[ids.indexOf('weatherball' as ID)] = replacement.id;
+			}
+			// No item (Acrobatics that made way for another move)
+			if (!set.item && !set.moves.some(m => this.dex.toID(m) === 'acrobatics')) {
+				const attacks = set.moves.filter(m => this.dex.moves.get(m).category !== 'Status').length;
+				set.item = attacks >= 3 ? 'Life Orb' : species.types.includes('Poison') ? 'Black Sludge' : 'Leftovers';
+			}
+		}
 	}
 
 	/**
