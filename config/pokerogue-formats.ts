@@ -229,19 +229,22 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 
 	{
 		// Four players, p1 + p3 vs p2 + p4. Each player brings 6, picks 3 at Team Preview and
-		// controls one active Pokémon. Started by challenging one player and adding the other
-		// two with /addplayer (Multi Battles can't use the ladder search).
+		// controls one active Pokémon. Started from the Battle! button (the battle starts once
+		// four players are searching; unrated, since the ladder only rates two-player battles)
+		// or by challenging one player and adding the other two with /addplayer.
 		//
 		// Banlist (for now): every Restricted Legendary except Cosmog, Cosmoem, Necrozma, Calyrex and
 		// Terapagos, plus everything Smogon's Gen 7, 8 and 9 2v2 Doubles ban. Bans are
 		// kept simple: Pokémon, abilities / items / moves for everyone, and passive bans.
 		name: '[Gen 9] PokeRogue 2v2 (Bring 6 Pick 3)',
 		desc: `${POKEROGUE_BUILDER_DESC} Four-player 2v2 Multi Battle: every player builds a team of 6, picks 3 at ` +
-			`Team Preview and controls one active Pok&eacute;mon. Challenge one player, then add the other two ` +
+			`Team Preview and controls one active Pok&eacute;mon. Search with the Battle! button (the battle starts ` +
+			`when four players are searching; unrated), or challenge one player, then add the other two ` +
 			`with <code>/addplayer [user], p3</code> and <code>/addplayer [user], p4</code>.`,
 		mod: 'pokerogue',
 		gameType: 'multi',
-		searchShow: false,
+		// (on the Battle! button; the ladder only rates two-player battles, so it's unrated)
+		rated: false,
 		tournamentShow: false,
 		ruleset: [
 			// (Smogon 2v2 Doubles: Standard Doubles, Accuracy Moves, Terastal, Sleep and Evasion Items Clauses)
