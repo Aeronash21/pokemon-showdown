@@ -1863,11 +1863,14 @@ export const commands: Chat.ChatCommands = {
 		}
 		this.sendReplyBox(
 			`Pok&eacute;mon Showdown! damage calculator. (Courtesy of Honko, Austin, dhelmise, &amp; jetou)<br />` +
-			`- <a href="https://calc.pokemonshowdown.com/index.html?gen=${dex.gen}">Damage Calculator</a>`
+			`- <a href="https://calc.pokemonshowdown.com/index.html?gen=${dex.gen}">Damage Calculator</a><br />` +
+			// this server's own, for PokéRogue formats
+			`- <a href="/view-pokeroguecalc">Pok&eacute;Rogue Damage Calculator</a> (passives, fusions and ` +
+			`Pok&eacute;Rogue's changes; also /prcalc)`
 		);
 	},
 	calchelp: [
-		`/calc - Provides a link to a damage calculator`,
+		`/calc - Provides a link to a damage calculator (and this server's PokéRogue one: /prcalc)`,
 		`/rcalc - Provides a link to the random battles damage calculator`,
 		`/bsscalc - Provides a link to the Battle Spot damage calculator`,
 		`!calc - Shows everyone a link to a damage calculator. Requires: + % @ # ~`,
