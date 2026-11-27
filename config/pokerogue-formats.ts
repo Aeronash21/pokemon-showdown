@@ -195,6 +195,20 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		],
 	},
 	{
+		name: '[Gen 9] PokeRogue Full Randomizer',
+		desc: `Everything is random: six random Pok&eacute;Rogue Pok&eacute;mon at level 100, each with four random ` +
+			`moves (at least one an attack), a random ability and passive (Pok&eacute;Rogue's Ability Randomizer, ` +
+			`so Mega Evolution and other form changes roll new ones), a random nature and Tera Type, and no item.`,
+		mod: 'pokerogue',
+		team: 'random',
+		ruleset: [
+			'Obtainable', 'Species Clause', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'PokeRogue Mod',
+			'PokeRogue Ability Randomizer',
+		],
+		// (with random moves, a team could have no way to hit it)
+		banlist: ['Wonder Guard'],
+	},
+	{
 		name: '[Gen 9] PokeRogue FFA Random Battle',
 		desc: `Four-player free-for-all with random Pok&eacute;Rogue teams (egg moves and passives included). ` +
 			`Bring 12, pick 6.`,

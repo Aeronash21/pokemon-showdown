@@ -253,3 +253,47 @@ describe('PokéRogue challenge formats', () => {
 		illegal('gen9pokerogueagmonotype', ['Charizard', 'Venusaur']);
 	});
 });
+
+describe('[Gen 9] PokeRogue Full Randomizer', () => {
+	const FORMAT = 'gen9pokeroguefullrandomizer';
+
+	it('should give six different random Pokémon with random moves, no items', () => {
+		const generator = Sim.Teams.getGenerator(FORMAT, 'gen5,000000000000abcd');
+		const movePool = generator.getPools().moves;
+		const seen = new Set();
+		for (let i = 0; i < 20; i++) {
+			const team = generator.getTeam();
+			assert.equal(team.length, 6);
+			assert.equal(new Set(team.map(s => prDex.species.get(s.species).baseSpecies)).size, 6, 'Species Clause');
+			for (const s of team) {
+				const species = prDex.species.get(s.species);
+				assert(species.exists && !species.battleOnly && !species.requiredItem && !species.requiredItems, s.species);
+				assert.equal(s.item, '');
+				assert.equal(s.level, 100);
+				assert.equal(new Set(s.moves).size, 4);
+				for (const move of s.moves) assert(movePool.includes(prDex.toID(move)), move);
+				assert(s.moves.some(move => prDex.moves.get(move).category !== 'Status'), 'at least one attack');
+				seen.add(s.species);
+			}
+		}
+		// (random, not from a short list)
+		assert(seen.size > 100);
+	});
+
+	it('should give random abilities and passives when the battle starts, never Wonder Guard', () => {
+		const abilities = new Set();
+		for (let i = 1; i <= 10; i++) {
+			const b = new Sim.Battle({ formatid: FORMAT, seed: `gen5,${i.toString(16).padStart(16, '0')}` });
+			b.setPlayer('p1', { name: 'A' });
+			b.setPlayer('p2', { name: 'B' });
+			for (const pokemon of b.getAllPokemon()) {
+				assert(pokemon.m.passive && pokemon.m.passive !== pokemon.baseAbility, `${pokemon.name}'s passive`);
+				assert.notEqual(pokemon.baseAbility, 'wonderguard');
+				assert.notEqual(pokemon.m.passive, 'wonderguard');
+				abilities.add(pokemon.baseAbility);
+			}
+			b.destroy();
+		}
+		assert(abilities.size > 60);
+	});
+});

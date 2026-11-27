@@ -1,8 +1,9 @@
 // Data files may only import types (see test/sim/data.js), so these
 // helpers read the PokéRogue info that scripts.ts init() puts on species.
+import type { RuleTable } from '../../../sim/dex-formats';
 
 /** The passive ability name of a species (or form), or null. */
-function passiveOf(species: Species): string | null {
+export function passiveOf(species: Species): string | null {
 	const data = species as AnyObject;
 	return data.cosmeticPassives?.[species.id] || data.passive || null;
 }
@@ -42,16 +43,35 @@ export const RANDOMIZER_KEPT_ABILITIES = [
 	'battlebond', 'disguise', 'iceface', 'powerconstruct', 'schooling', 'shieldsdown', 'teraformzero', 'terashell',
 	'terashift', 'zerotohero',
 ];
-/** Every move the Moveset Randomizer can hand out in this battle (nothing the format bans). */
-function randomizerMoves(battle: Battle): ID[] {
-	const cached = (battle as AnyObject).pokeRogueRandomizerMoves;
-	if (cached) return cached;
-	const ruleTable = battle.ruleTable;
-	const moves = battle.dex.moves.all().filter(move =>
+/** Every move the Moveset Randomizer can hand out under these rules (nothing the format bans). */
+export function randomizerMovePool(dex: ModdedDex, ruleTable: RuleTable): ID[] {
+	return dex.moves.all().filter(move =>
 		!move.isZ && !move.isMax && !(move as AnyObject).realMove && (!move.isNonstandard || move.isNonstandard === 'Past') &&
 		!RANDOMIZER_EXCLUDED_MOVES.includes(move.id) && !ruleTable.isBanned('move:' + move.id) &&
 		!(move.ohko && ruleTable.has('ohkoclause'))
 	).map(move => move.id);
+}
+/** Four different random moves from the pool, at least one of them an attack (as in PokéRogue). */
+export function randomMoveset(
+	dex: ModdedDex, pool: ID[], prng: { sample<T>(items: readonly T[]): T, random(n: number): number }
+): ID[] {
+	const moves: ID[] = [];
+	while (moves.length < 4) {
+		const id = prng.sample(pool);
+		if (!moves.includes(id)) moves.push(id);
+	}
+	if (moves.every(id => dex.moves.get(id).category === 'Status')) {
+		const attacks = pool.filter(id => dex.moves.get(id).category !== 'Status');
+		let attack = prng.sample(attacks);
+		while (moves.includes(attack)) attack = prng.sample(attacks);
+		moves[prng.random(4)] = attack;
+	}
+	return moves;
+}
+function randomizerMoves(battle: Battle): ID[] {
+	const cached = (battle as AnyObject).pokeRogueRandomizerMoves;
+	if (cached) return cached;
+	const moves = randomizerMovePool(battle.dex, battle.ruleTable);
 	(battle as AnyObject).pokeRogueRandomizerMoves = moves;
 	return moves;
 }
@@ -288,19 +308,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onBegin() {
 			this.add('rule', 'PokeRogue Moveset Randomizer: Every Pokémon has four random moves');
 			const pool = randomizerMoves(this);
-			const attacks = pool.filter(id => this.dex.moves.get(id).category !== 'Status');
 			for (const pokemon of this.getAllPokemon()) {
-				const moves: ID[] = [];
-				while (moves.length < 4) {
-					const id = this.sample(pool);
-					if (!moves.includes(id)) moves.push(id);
-				}
-				// (at least one attack, as in PokéRogue)
-				if (moves.every(id => this.dex.moves.get(id).category === 'Status')) {
-					let attack = this.sample(attacks);
-					while (moves.includes(attack)) attack = this.sample(attacks);
-					moves[this.random(4)] = attack;
-				}
+				const moves = randomMoveset(this.dex, pool, this);
 				pokemon.ppUps = [];
 				pokemon.baseMoveSlots.splice(0, pokemon.baseMoveSlots.length, ...moves.map(id => {
 					const move = this.dex.moves.get(id);
