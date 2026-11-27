@@ -7,6 +7,23 @@ function passiveOf(species: Species): string | null {
 	return data.cosmeticPassives?.[species.id] || data.passive || null;
 }
 
+/**
+ * A number scripts.ts init() put on a species (starterCost, pokeRogueGen).
+ * Battle-only and cosmetic forms without their own use their base form's.
+ */
+function pokeRogueNumber(species: Species, dex: ModdedDex, key: 'starterCost' | 'pokeRogueGen'): number | undefined {
+	let current: Species | null = species;
+	for (let i = 0; current && i < 3; i++) {
+		const value = (current as AnyObject)[key];
+		if (typeof value === 'number') return value;
+		const from: string | string[] | undefined = current.battleOnly || current.changesFrom ||
+			(current.baseSpecies !== current.name ? current.baseSpecies : undefined);
+		const next: Species = dex.species.get(Array.isArray(from) ? from[0] : from || '');
+		current = next.exists && next.id !== current.id ? next : null;
+	}
+	return undefined;
+}
+
 /** The PokéRogue move list entry a species uses (battle-only forms use their base form's). */
 function pokeRogueLearnsetEntry(species: Species, dex: ModdedDex): AnyObject | null {
 	let current: Species | null = species;
@@ -150,6 +167,70 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		// The moves: data/mods/pokerogue/all-game-moves.ts. PokeRogue Mod's
 		// checkCanLearn allows them when a format has this rule.
 	},
+
+	// PokéRogue's challenge modes (the challenge variants in
+	// config/pokerogue-formats.ts; Mono Type, Inverse and Flip Stat use
+	// Same Type Clause, Inverse Mod and Flipped Mod).
+	pokeroguemonogen: {
+		effectType: 'ValidatorRule',
+		name: 'PokeRogue Mono Gen',
+		desc: "All Pok&eacute;mon have to be from the same generation, as Pok&eacute;Rogue counts it: regional " +
+			"forms count as their region's generation (Alolan forms Gen 7, Galarian and Hisuian Gen 8, Paldean Gen 9), " +
+			"and an evolution as its own (Magmortar is Gen 4).",
+		onValidateTeam(team) {
+			const byGen = new Map<number, string[]>();
+			for (const set of team) {
+				const species = this.dex.species.get(set.species);
+				const gen = pokeRogueNumber(species, this.dex, 'pokeRogueGen') ?? species.gen;
+				const names = byGen.get(gen);
+				if (names) names.push(species.name);
+				else byGen.set(gen, [species.name]);
+			}
+			if (byGen.size <= 1) return;
+			return [
+				`All your Pokémon have to be from the same generation (PokéRogue's Mono Gen challenge). Yours are:`,
+				...[...byGen].sort(([a], [b]) => a - b).map(([gen, names]) => `- Gen ${gen}: ${names.join(', ')}`),
+			];
+		},
+	},
+	pokeroguestarterpoints: {
+		effectType: 'ValidatorRule',
+		name: 'PokeRogue Starter Points',
+		desc: "The Pok&eacute;mon's Pok&eacute;Rogue starter costs have to add up to this many points or fewer " +
+			"(Pok&eacute;Rogue's Classic mode: 10). An evolved, Mega or Gigantamax Pok&eacute;mon costs the same as " +
+			"its starter.",
+		hasValue: 'positive-integer',
+		onValidateTeam(team) {
+			const limit = Number(this.ruleTable.valueRules.get('pokeroguestarterpoints')) || 10;
+			let total = 0;
+			const costs: string[] = [];
+			for (const set of team) {
+				const species = this.dex.species.get(set.species);
+				const cost = pokeRogueNumber(species, this.dex, 'starterCost');
+				if (cost === undefined) return [`${species.name} has no PokéRogue starter cost.`];
+				total += cost;
+				costs.push(`${species.name} ${cost}`);
+			}
+			if (total <= limit) return;
+			return [
+				`Your team costs ${total} starter points, but the limit is ${limit} (PokéRogue's starter points).`,
+				`(${costs.join(', ')})`,
+			];
+		},
+	},
+	pokeroguenopassives: {
+		effectType: 'Rule',
+		name: 'PokeRogue No Passives',
+		desc: "No Pok&eacute;mon has its passive ability (Pok&eacute;Rogue's Passives challenge).",
+		onChangeSet(set) {
+			// (so a passive the format bans doesn't need switching off)
+			set.passive = false;
+		},
+		onBegin() {
+			this.add('rule', 'PokeRogue No Passives: No Pokémon has its passive ability');
+		},
+		// (PokeRogue Mod's onBegin leaves every passive off)
+	},
 	pokeroguemod: {
 		effectType: 'Rule',
 		name: 'PokeRogue Mod',
@@ -279,7 +360,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					pokemon.canTerastallize = null;
 				}
 
-				pokemon.m.passiveOn = pokemon.set.passive !== false;
+				pokemon.m.passiveOn = pokemon.set.passive !== false && !this.ruleTable.has('pokeroguenopassives');
 				pokemon.m.innates = [];
 				if (!pokemon.m.passiveOn) continue;
 				const passive = passiveOf(pokemon.species);

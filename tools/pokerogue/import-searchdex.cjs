@@ -16,7 +16,8 @@
  *   node tools/pokerogue/import-searchdex.cjs /tmp/pokerogue-dex
  *
  * Writes:
- *   data/mods/pokerogue/pokerogue-data.ts  passives, egg moves, version
+ *   data/mods/pokerogue/pokerogue-data.ts  passives, egg moves, starter costs,
+ *                                          generations, version
  *   data/mods/pokerogue/learnsets.ts       every PokeRogue move list
  *   data/mods/pokerogue/pokedex.ts         PokeRogue stats / abilities where
  *                                          they differ, G-Max formes as
@@ -324,6 +325,10 @@ function build() {
 			baseStats: {hp: item.hp, atk: item.atk, def: item.def, spa: item.spa, spd: item.spd, spe: item.spe},
 			eggMoves,
 			learnset,
+			// starter cost (evolutions and forms cost the same as their starter) and
+			// PokeRogue's generation (regional forms count as their region's)
+			starterCost: item.co,
+			generation: item.ge,
 		};
 	});
 
@@ -358,6 +363,8 @@ function writeData({species, version, date}) {
 
 	const passives = {};
 	const eggMoves = {};
+	const starterCosts = {};
+	const generations = {};
 	const learnsets = {};
 	const pokedex = {};
 	const gmax = {};
@@ -366,6 +373,8 @@ function writeData({species, version, date}) {
 	for (const [id, data] of Object.entries(species)) {
 		if (data.passive) passives[id] = data.passive;
 		if (data.eggMoves.length) eggMoves[id] = data.eggMoves;
+		if (data.starterCost !== undefined) starterCosts[id] = data.starterCost;
+		if (data.generation !== undefined) generations[id] = data.generation;
 		if (Object.keys(data.learnset).length) learnsets[id] = {learnset: data.learnset};
 
 		// PokeRogue-only formes: a full entry (see NEW_FORMES), with the
@@ -436,6 +445,8 @@ function writeData({species, version, date}) {
 		pokedex.toxtricitylowkeygmax = {...pokedex.toxtricitygmax, battleOnly: 'Toxtricity-Low-Key'};
 		gmax['Toxtricity-Low-Key'] = 'Toxtricity-Low-Key-Gmax';
 		if (passives.toxtricitygmax) passives.toxtricitylowkeygmax = passives.toxtricitygmax;
+		if (starterCosts.toxtricitygmax !== undefined) starterCosts.toxtricitylowkeygmax = starterCosts.toxtricitygmax;
+		if (generations.toxtricitygmax !== undefined) generations.toxtricitylowkeygmax = generations.toxtricitygmax;
 	}
 
 	const json = value => JSON.stringify(value, null, '\t');
@@ -448,6 +459,10 @@ export const PokeRogueData: {
 	passives: {[speciesid: string]: string},
 	/** species id -> egg moves; the 4th is the rare egg move */
 	eggMoves: {[speciesid: string]: string[]},
+	/** species id -> starter cost (an evolution or form costs the same as its starter) */
+	starterCosts: {[speciesid: string]: number},
+	/** species id -> PokeRogue's generation (regional forms count as their region's) */
+	generations: {[speciesid: string]: number},
 	/** species ids that are in PokeRogue */
 	species: string[],
 } = {
@@ -455,6 +470,8 @@ export const PokeRogueData: {
 	date: ${json(date)},
 	passives: ${json(passives)},
 	eggMoves: ${json(eggMoves)},
+	starterCosts: ${JSON.stringify(starterCosts)},
+	generations: ${JSON.stringify(generations)},
 	species: ${json(Object.keys(species))},
 };
 `);

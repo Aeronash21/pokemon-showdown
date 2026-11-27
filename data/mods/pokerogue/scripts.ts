@@ -14,9 +14,12 @@
  *    its move banlists for Metronome, Sketch... (move-lists.ts)
  *
  * init() puts the PokéRogue info on each species' data:
- *   species.pokeRogue  true for everything in the PokéRogue dex
- *   species.passive    its passive ability's name
- *   species.eggMoves   its four egg moves (the 4th is the rare one)
+ *   species.pokeRogue     true for everything in the PokéRogue dex
+ *   species.passive       its passive ability's name
+ *   species.eggMoves      its four egg moves (the 4th is the rare one)
+ *   species.starterCost   its starter cost (evolutions cost the same as their starter)
+ *   species.pokeRogueGen  its generation as PokéRogue counts it (regional forms
+ *                         count as their region's)
  *
  * Validation and the passive's battle hooks live in the
  * 'PokeRogue Mod' rule (rulesets.ts).
@@ -283,6 +286,9 @@ export const Scripts: ModdedBattleScriptsData = {
 			const passive = PASSIVE_CHANGES[id] || PokeRogueData.passives[id];
 			if (passive) pokedexEntry.passive = passive;
 			if (PokeRogueData.eggMoves[id]) pokedexEntry.eggMoves = PokeRogueData.eggMoves[id];
+			// (for the PokeRogue Starter Points and PokeRogue Mono Gen rules)
+			if (PokeRogueData.starterCosts[id] !== undefined) pokedexEntry.starterCost = PokeRogueData.starterCosts[id];
+			if (PokeRogueData.generations[id] !== undefined) pokedexEntry.pokeRogueGen = PokeRogueData.generations[id];
 			if (ABILITY_CHANGES[id]) pokedexEntry.abilities = {0: ABILITY_CHANGES[id]};
 
 			const species = this.data.Pokedex[id];

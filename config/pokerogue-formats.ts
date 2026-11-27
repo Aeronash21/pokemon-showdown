@@ -329,3 +329,72 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		],
 	},
 ];
+
+// ========================================================
+// CHALLENGES
+// PokéRogue's challenge modes, as variants of PokeRogue OU, Ubers and AG:
+// each has its base format's rules and banlist, plus the challenge.
+// ========================================================
+
+const POKEROGUE_CHALLENGES: {name: string, rules: string[], desc: string, note: string}[] = [
+	{
+		name: 'Mono Type',
+		rules: ['Same Type Clause'],
+		note: `Mono Type: all your Pokémon share a type.`,
+		desc: `Pok&eacute;Rogue's Mono Type challenge: all your Pok&eacute;mon share a type.`,
+	},
+	{
+		name: 'Mono Gen',
+		rules: ['PokeRogue Mono Gen'],
+		note: `Mono Gen: all your Pokémon are from the same generation, as PokéRogue counts it (regional forms count ` +
+			`as their region's).`,
+		desc: `Pok&eacute;Rogue's Mono Gen challenge: all your Pok&eacute;mon are from the same generation, as ` +
+			`Pok&eacute;Rogue counts it. Regional forms count as their region's generation (Alolan forms Gen 7, ` +
+			`Galarian and Hisuian Gen 8, Paldean Gen 9), and an evolution as its own (Magmortar is Gen 4).`,
+	},
+	{
+		name: 'Inverse',
+		rules: ['Inverse Mod'],
+		note: `Inverse: the type chart is reversed.`,
+		desc: `Pok&eacute;Rogue's Inverse Battle challenge: the type chart is reversed. Super effective hits are ` +
+			`not very effective; resisted hits and immunities are super effective.`,
+	},
+	{
+		name: 'Flip Stat',
+		rules: ['Flipped Mod'],
+		note: `Flip Stat: base stats are reversed (HP and Speed swap, Attack and Sp. Def, Defense and Sp. Atk).`,
+		desc: `Pok&eacute;Rogue's Flip Stat challenge: every Pok&eacute;mon's base stats are reversed (HP and ` +
+			`Speed swap, Attack and Sp. Def, Defense and Sp. Atk).`,
+	},
+	{
+		name: 'No Passives',
+		rules: ['PokeRogue No Passives'],
+		note: `No Passives: no Pokémon has its passive ability.`,
+		desc: `Pok&eacute;Rogue's Passives challenge: no Pok&eacute;mon has its passive ability.`,
+	},
+	{
+		name: 'Starter Points',
+		rules: ['PokeRogue Starter Points = 10'],
+		note: `Starter Points: your team's PokéRogue starter costs add up to 10 or fewer (evolutions cost the same ` +
+			`as their starter).`,
+		desc: `Pok&eacute;Rogue's starter points: your team's Pok&eacute;Rogue starter costs add up to 10 points or ` +
+			`fewer, as in Pok&eacute;Rogue's Classic mode. An evolved, Mega or Gigantamax Pok&eacute;mon costs the ` +
+			`same as its starter.`,
+	},
+];
+
+PokeRogueFormats.push({section: 'PokeRogue Challenges', column: 2});
+for (const baseName of ['OU', 'Ubers', 'AG']) {
+	const base = PokeRogueFormats.find(format => 'name' in format && format.name === `[Gen 9] PokeRogue ${baseName}`);
+	if (!base || !('name' in base)) throw new Error(`PokeRogue ${baseName} is missing`);
+	for (const challenge of POKEROGUE_CHALLENGES) {
+		PokeRogueFormats.push({
+			...base,
+			name: `${base.name} (${challenge.name})`,
+			desc: `${challenge.desc} Otherwise the same as ${base.name.slice(8)}. ${base.desc || ''}`,
+			ruleset: [...base.ruleset || [], ...challenge.rules],
+			// (shown by /tier, with the base format's own notes)
+			banlistNotes: [challenge.note, ...base.banlistNotes || []],
+		});
+	}
+}
