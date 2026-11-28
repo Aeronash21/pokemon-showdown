@@ -743,7 +743,7 @@ export class PokeRogueTeams extends RandomTeams {
 		set.moves = template.movepool.map(m => this.dex.toID(m));
 		// Hidden Power's type comes from the move name (Hidden Power Rock)
 		const hiddenPower = set.moves.find(id => id.startsWith('hiddenpower') && id !== 'hiddenpower');
-		if (hiddenPower) set.hpType = this.dex.types.get(hiddenPower.slice(11)).name;
+		if (hiddenPower) (set as RandomTeamsTypes.RandomSet & {hpType?: string}).hpType = this.dex.types.get(hiddenPower.slice(11)).name;
 		set.ability = template.abilities![0];
 		if (template.item) set.item = template.item;
 		if (template.nature) set.nature = template.nature;

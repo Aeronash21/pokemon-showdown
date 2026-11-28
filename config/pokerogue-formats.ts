@@ -165,6 +165,19 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves'],
 	},
 
+	{
+		name: '[Gen 9] PokeRogue Boss Battle',
+		desc: `${POKEROGUE_BUILDER_DESC} One player is the boss: a team of a single Pok&eacute;mon, which battles ` +
+			`with Pok&eacute;Rogue's boss bars (2, plus 1 at level 100 and 1 with 670+ base stats; a hit stops at the ` +
+			`next bar, and each broken bar raises a stat) and always has its passive. The other player is the ` +
+			`challenger: a team of up to 6, of which they pick 3 at Team Preview. Challenge only: make a Boss team or a ` +
+			`Challenger team in the teambuilder.`,
+		mod: 'pokerogue',
+		searchShow: false,
+		tournamentShow: false,
+		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod'],
+	},
+
 	// ========================================================
 	// RANDOM BATTLES
 	// Sets: tools/pokerogue/build-random-sets.cjs (egg moves and

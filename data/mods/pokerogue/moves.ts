@@ -1,4 +1,60 @@
+import {breakBossSegments} from './rulesets';
+
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
+	// A boss's own Pain Split (it fails against one): the HP it gives up goes past
+	// its segments, and every bar it drops below breaks (PokéRogue's HpSplitAttr
+	// damages it with ignoreSegments).
+	painsplit: {
+		inherit: true,
+		onHit(target, pokemon) {
+			const targetHP = target.getUndynamaxedHP();
+			const averagehp = Math.floor((targetHP + pokemon.hp) / 2) || 1;
+			const targetChange = targetHP - averagehp;
+			target.sethp(target.hp - targetChange);
+			this.add('-sethp', target, target.getHealth, '[from] move: Pain Split', '[silent]');
+			const hpBefore = pokemon.hp;
+			pokemon.sethp(averagehp);
+			this.add('-sethp', pokemon, pokemon.getHealth, '[from] move: Pain Split');
+			if (pokemon.m.bossSegments && pokemon.hp < hpBefore) {
+				const cleared = Math.ceil(pokemon.hp / (pokemon.maxhp / pokemon.m.bossSegments));
+				if (cleared <= pokemon.m.bossSegmentIndex) breakBossSegments(this, pokemon, cleared);
+			}
+		},
+	},
+	// PokéRogue bosses (Boss Battle) aren't taken down by Destiny Bond.
+	destinybond: {
+		inherit: true,
+		condition: {
+			noCopy: true, // doesn't get copied by Baton Pass
+			onStart(pokemon) {
+				this.add('-singlemove', pokemon, 'Destiny Bond');
+			},
+			onFaint(target, source, effect) {
+				if (!source || !effect || target.isAlly(source)) return;
+				if (effect.effectType === 'Move' && !effect.flags['futuremove']) {
+					if (source.volatiles['dynamax']) {
+						this.add('-hint', "Dynamaxed Pokémon are immune to Destiny Bond.");
+						return;
+					}
+					if (source.m.bossSegments) {
+						this.add('message', `${source.name} is unaffected by the effects of Destiny Bond.`);
+						return;
+					}
+					this.add('-activate', target, 'move: Destiny Bond');
+					source.faint();
+				}
+			},
+			onBeforeMovePriority: -1,
+			onBeforeMove(pokemon, target, move) {
+				if (move.id === 'destinybond') return;
+				this.debug('removing Destiny Bond before attack');
+				pokemon.removeVolatile('destinybond');
+			},
+			onMoveAborted(pokemon, target, move) {
+				pokemon.removeVolatile('destinybond');
+			},
+		},
+	},
 	// Pre-nerf (Gen 4-6) Dark Void: 80% accurate (Gen 7+: 50%), and any Pokémon
 	// that has it can use it (Gengar, Hypno, Meowstic...), not just Darkrai.
 	darkvoid: {

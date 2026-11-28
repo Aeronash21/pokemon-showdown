@@ -224,6 +224,103 @@ export function fuseSpecies(dex: ModdedDex, first: Species, second: Species, abi
 	return fused as Species;
 }
 
+/*
+ * PokéRogue boss battles: a boss's HP is split into segments ("shields") by
+ * the bars on its HP bar. These follow PokéRogue's own code (src/field/pokemon.ts
+ * EnemyPokemon.damage / handleBossSegmentCleared, src/utils/damage.ts
+ * calculateBossSegmentDamage, BattleScene.getEncounterBossSegments).
+ */
+
+/** How many segments a boss gets: 2, +1 at level 100 or above, +1 at 670+ base stats (there are no waves here). */
+export function bossSegmentsFor(level: number, species: Species) {
+	return 2 + (level >= 100 ? 1 : 0) + (species.bst >= 670 ? 1 : 0);
+}
+
+/**
+ * How much of `damage` gets through, and which segment it clears down to
+ * (PokéRogue's calculateBossSegmentDamage). A hit stops at the end of the
+ * current segment; it clears more than one only if what's left over is at
+ * least a segment's HP times 2, 4, 8...
+ */
+export function bossSegmentDamage(
+	damage: number, currentHp: number, segmentHp: number, minSegmentIndex: number, currentSegmentIndex: number
+): [number, number] {
+	const segmentIndex = currentSegmentIndex;
+	if (segmentIndex <= 0) return [damage, 1];
+	const segmentThreshold = segmentHp * segmentIndex;
+	const remainingSegmentHp = currentHp - Math.round(segmentThreshold);
+	const leftoverDamage = damage - remainingSegmentHp;
+	if (leftoverDamage < 0) return [damage, segmentIndex + 1];
+	if (leftoverDamage === 0) return [damage, segmentIndex];
+	const segmentsBypassed = Math.min(
+		Math.max(Math.floor(Math.log2(leftoverDamage / segmentHp)), 0), segmentIndex - minSegmentIndex
+	);
+	const adjustedDamage = Math.max(Math.floor(currentHp - segmentThreshold + segmentHp * segmentsBypassed), 1);
+	return [adjustedDamage, segmentIndex - segmentsBypassed];
+}
+
+/**
+ * Damage that goes past a boss's segments (PokéRogue's `ignoreSegments`):
+ * weather (Sandstorm, Hail), and some of what a boss does to itself: recoil,
+ * Mind Blown / Steel Beam / Chloroblast, Substitute and Shed Tail, Ghost-type
+ * Curse, Disguise breaking, and Life Orb (not in PokéRogue; treated as recoil).
+ * Afterwards, every segment it went past still breaks.
+ * Everything else stops at the next segment, as in PokéRogue: attacks, poison,
+ * burn, hazards, Leech Seed, confusion, crash damage (High Jump Kick...), and
+ * Belly Drum / Fillet Away / Clangorous Soul.
+ */
+const SELF_DAMAGE_PAST_SEGMENTS = [
+	'recoil', 'strugglerecoil', 'mindblown', 'steelbeam', 'chloroblast', 'substitute', 'shedtail', 'lifeorb',
+];
+export function bossIgnoresSegments(target: Pokemon, source: Pokemon | null, effect: Effect | null) {
+	if (!effect) return false;
+	if (effect.effectType === 'Weather') return true;
+	if (source !== target) return false;
+	// the HP the Curse move costs (not the curse put on it by a Ghost)
+	if (effect.id === 'curse') return effect.effectType === 'Move';
+	// Disguise breaking: Showdown passes the busted forme as the effect
+	if (effect.effectType === 'Pokemon') return effect.id.startsWith('mimikyubusted');
+	return SELF_DAMAGE_PAST_SEGMENTS.includes(effect.id);
+}
+
+/**
+ * Breaks a boss's segments down to `segmentIndex` (0: none left), raising a
+ * random stat for each (PokéRogue's handleBossSegmentCleared): +1, or +2 for
+ * the last segment of a boss with 3 or more, and the last two of one with 5 or
+ * more. The stat is picked weighted by its value, among those not at +6.
+ * Abilities don't change it (no Contrary or Simple), as in PokéRogue.
+ */
+export function breakBossSegments(battle: Battle, pokemon: Pokemon, segmentIndex: number) {
+	const stats = ['atk', 'def', 'spa', 'spd', 'spe'] as const;
+	const changes: {stat: typeof stats[number], stages: number}[] = [];
+	let doStatBoost = true;
+	while (pokemon.m.bossSegmentIndex > 0 && segmentIndex - 1 < pokemon.m.bossSegmentIndex) {
+		pokemon.m.bossSegmentIndex--;
+		if (!doStatBoost) continue;
+		const weights = stats.map(stat => {
+			const pending = changes.filter(c => c.stat === stat).reduce((total, c) => total + c.stages, 0);
+			return pokemon.boosts[stat] + pending < 6 ? pokemon.storedStats[stat] : 0;
+		});
+		const totalWeight = weights.reduce((a, b) => a + b, 0);
+		if (!totalWeight) {
+			doStatBoost = false;
+			continue;
+		}
+		let stages = 1;
+		if (pokemon.m.bossSegments >= 3 && pokemon.m.bossSegmentIndex === 0) stages++;
+		if (pokemon.m.bossSegments >= 5 && pokemon.m.bossSegmentIndex === 1) stages++;
+		const roll = battle.random(totalWeight);
+		let soFar = 0;
+		const stat = stats.find((s, i) => roll < (soFar += weights[i]))!;
+		changes.push({stat, stages});
+	}
+	for (const {stat, stages} of changes) {
+		const delta = pokemon.boostBy({[stat]: stages});
+		if (delta) battle.add('-boost', pokemon, stat, delta);
+	}
+	battle.add('-bossbar', pokemon, pokemon.m.bossSegments, pokemon.m.bossSegmentIndex);
+}
+
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
 	pokerogueallmoves: {
 		effectType: 'ValidatorRule',
@@ -257,6 +354,63 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				`All your Pokémon have to be from the same generation (PokéRogue's Mono Gen challenge). Yours are:`,
 				...[...byGen].sort(([a], [b]) => a - b).map(([gen, names]) => `- Gen ${gen}: ${names.join(', ')}`),
 			];
+		},
+	},
+	pokeroguebossbattlemod: {
+		effectType: 'Rule',
+		name: 'PokeRogue Boss Battle Mod',
+		desc: "One player's team is a single boss Pok&eacute;mon with Pok&eacute;Rogue's boss bars (shields), and it " +
+			"always has its passive; the other player's team is the challenger.",
+		onBegin() {
+			const bossSides = this.sides.filter(side => side.pokemon.length === 1);
+			if (bossSides.length !== 1) {
+				this.add('message', bossSides.length ?
+					"Both teams are bosses (a single Pokémon each)." : "Neither team is a boss (a single Pokémon).");
+				this.add('message', "A Boss Battle needs one Boss team and one Challenger team, so it ends in a tie.");
+				this.tie();
+				return;
+			}
+			const boss = bossSides[0].pokemon[0];
+			boss.m.bossSegments = bossSegmentsFor(boss.level, boss.species);
+			boss.m.bossSegmentIndex = boss.m.bossSegments - 1;
+			// Bosses always have their passive in PokéRogue.
+			const passive = passiveOf(boss.species);
+			if (passive) {
+				boss.m.passiveOn = true;
+				boss.m.passive = this.toID(passive);
+				boss.m.innates = boss.m.passive !== boss.ability ? [boss.m.passive] : [];
+			}
+			this.add('message', `${boss.name} is the boss, with ${boss.m.bossSegments} bars on its HP bar.`);
+		},
+		onSwitchIn(pokemon) {
+			if (pokemon.m.bossSegments) {
+				this.add('-bossbar', pokemon, pokemon.m.bossSegments, pokemon.m.bossSegmentIndex);
+			}
+		},
+		// The boss's move changes in PokéRogue: Pain Split and Endeavor fail against
+		// it, Perish Song doesn't count it down (and fails if the boss uses it, since
+		// PokéRogue checks the move against the user first), Destiny Bond doesn't take
+		// it down (moves.ts), OHKO moves hit it as ordinary 250-power attacks
+		// (scripts.ts), and HP it gives up to its own Pain Split breaks bars (moves.ts).
+		onTryMove(source, target, move) {
+			if (move.id === 'perishsong' && source.m.bossSegments) {
+				this.add('-fail', source);
+				this.attrLastMove('[still]');
+				return null;
+			}
+		},
+		onTryHit(target, source, move) {
+			if (target === source || !target.m.bossSegments) return;
+			// (Perish Song skips it without a word, so nothing counts down on it)
+			if (move.id === 'perishsong') return null;
+			if (['painsplit', 'endeavor'].includes(move.id)) {
+				this.add('-fail', source);
+				this.attrLastMove('[still]');
+				return null;
+			}
+		},
+		onTryAddVolatile(status, target) {
+			if (status.id === 'perishsong' && target.m.bossSegments) return null;
 		},
 	},
 	pokeroguestarterpoints: {

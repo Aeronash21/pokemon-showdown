@@ -42,7 +42,9 @@ import {AllGameMoves} from './all-game-moves';
 import {PokeRogueTiers} from './tiers';
 import {applyChampionsChanges, championsCalculatePP, CHAMPIONS_ACTIONS, CHAMPIONS_POKEMON} from './champions-changes';
 import {applyPokeRogueMoveLists} from './move-lists';
-import {RANDOMIZER_KEPT_ABILITIES, randomizerAbility} from './rulesets';
+import {
+	RANDOMIZER_KEPT_ABILITIES, randomizerAbility, bossIgnoresSegments, bossSegmentDamage, breakBossSegments,
+} from './rulesets';
 
 /** In the PokéRogue dex but impossible to get in these formats. */
 const EXCLUDED_SPECIES = new Set<string>([
@@ -503,9 +505,65 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 			return BattleActions.prototype.canMegaEvo.call(this, pokemon);
 		},
+		// PokéRogue bosses (Boss Battle) aren't knocked out by OHKO moves: those hit
+		// them as ordinary 250-power attacks (still with OHKO accuracy, and Sturdy
+		// still blocks them, both checked before this). It stays an ordinary hit for
+		// the rest of the move, so no "It's a one-hit KO!" if it takes the last bar.
+		getDamage(source, target, move, suppressMessages) {
+			if (typeof move === 'object' && move.ohko && target.m.bossSegments) {
+				move.ohko = false;
+				move.basePower = 250;
+			}
+			return BattleActions.prototype.getDamage.call(this, source, target, move, suppressMessages);
+		},
+	},
+
+	// Boss Battle: a boss's segments (see the PokeRogue Boss Battle Mod rule).
+	// Pokemon.damage holds a hit at the end of the current segment; the
+	// segments it cleared break (with their stat boosts) right after the damage
+	// shows, as in PokéRogue.
+	spreadDamage(damage, targetArray, source, effect, instafaint) {
+		const result = Object.getPrototypeOf(this).spreadDamage.call(this, damage, targetArray, source, effect, instafaint);
+		for (const target of targetArray || []) {
+			if (target && typeof target === 'object' && target.m.bossBreakTo !== undefined) {
+				const to = target.m.bossBreakTo;
+				delete target.m.bossBreakTo;
+				if (target.hp > 0) breakBossSegments(this, target, to);
+			}
+		}
+		return result;
+	},
+	directDamage(damage, target, source, effect) {
+		const result = Object.getPrototypeOf(this).directDamage.call(this, damage, target, source, effect);
+		const pokemon = target || this.event?.target;
+		if (pokemon && pokemon.m.bossBreakTo !== undefined) {
+			const to = pokemon.m.bossBreakTo;
+			delete pokemon.m.bossBreakTo;
+			if (pokemon.hp > 0) breakBossSegments(this, pokemon, to);
+		}
+		return result;
 	},
 
 	pokemon: {
+		// Boss Battle: PokéRogue's EnemyPokemon.damage for bosses
+		damage(d, source, effect) {
+			if (!this.m.bossSegments || !this.hp || isNaN(d) || d <= 0) {
+				return Pokemon.prototype.damage.call(this, d, source, effect);
+			}
+			d = Math.max(1, this.battle.trunc(d));
+			const segmentSize = this.maxhp / this.m.bossSegments;
+			const ignoreSegments = bossIgnoresSegments(this, source ?? null, effect ?? null);
+			let cleared = this.m.bossSegmentIndex + 1;
+			if (!ignoreSegments) {
+				[d, cleared] = bossSegmentDamage(d, this.hp, segmentSize, 0, this.m.bossSegmentIndex);
+			}
+			const dealt = Pokemon.prototype.damage.call(this, d, source, effect);
+			if (ignoreSegments) cleared = Math.ceil(this.hp / segmentSize);
+			if (cleared <= this.m.bossSegmentIndex) {
+				this.m.bossBreakTo = Math.min(cleared, this.m.bossBreakTo ?? cleared);
+			}
+			return dealt;
+		},
 		ignoringAbility() {
 			if (this.battle.gen >= 5 && !this.isActive) return true;
 			// Certain Abilities won't activate while Transformed, even if they ordinarily couldn't be suppressed (e.g. Disguise)

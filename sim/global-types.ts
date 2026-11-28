@@ -278,6 +278,7 @@ interface ModdedBattlePokemon {
 	boostBy?: (this: Pokemon, boost: SparseBoostsTable) => boolean | number;
 	clearBoosts?: (this: Pokemon) => void;
 	clearVolatile?: (this: Pokemon, includeSwitchFlags?: boolean) => void;
+	damage?: (this: Pokemon, d: number, source?: Pokemon | null, effect?: Effect | null) => number;
 	calculateStat?: (
 		this: Pokemon, statName: StatIDExceptHP, boost: number, modifier?: number, statUser?: Pokemon
 	) => number;
@@ -377,6 +378,9 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 		effect?: Effect | null, isSecondary?: boolean, isSelf?: boolean
 	) => boolean | null | 0;
 	debug?: (this: Battle, activity: string) => void;
+	directDamage?: (
+		this: Battle, damage: number, target?: Pokemon, source?: Pokemon | null, effect?: Effect | null
+	) => number;
 	getActionSpeed?: (this: Battle, action: AnyObject) => void;
 	init?: (this: ModdedDex) => void;
 	maybeTriggerEndlessBattleClause?: (
@@ -384,6 +388,10 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	) => boolean | undefined;
 	endTurn?: (this: Battle) => void;
 	runAction?: (this: Battle, action: Action) => void;
+	spreadDamage?: (
+		this: Battle, damage: SpreadMoveDamage, targetArray?: (false | Pokemon | null)[] | null,
+		source?: Pokemon | null, effect?: 'drain' | 'recoil' | Effect | null, instafaint?: boolean
+	) => SpreadMoveDamage;
 	statModify?: (this: Battle, baseStats: StatsTable, set: PokemonSet, statName: StatID) => number;
 	start?: (this: Battle) => void;
 	runPickTeam?: () => void;
