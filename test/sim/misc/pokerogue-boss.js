@@ -120,7 +120,7 @@ describe('PokeRogue Boss Battle', () => {
 		assert.equal(boss.m.bossSegmentIndex, 1);
 	});
 
-	it("lets the boss's Substitute go past the bars, but not Belly Drum or crash damage", () => {
+	it("lets the boss's Substitute and Belly Drum go past the bars, but not crash damage", () => {
 		let battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['substitute']));
 		let boss = battle.p2.active[0];
 		boss.sethp(330);
@@ -128,11 +128,19 @@ describe('PokeRogue Boss Battle', () => {
 		assert.equal(boss.hp, 226);
 		assert.equal(boss.m.bossSegmentIndex, 2);
 
+		// Belly Drum takes its full half (in PokéRogue it would stop at the bar)
 		battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['bellydrum']));
 		boss = battle.p2.active[0];
 		battle.makeChoices('move splash', 'move bellydrum');
-		assert.equal(boss.hp, 312, 'Belly Drum stops at the bar');
+		assert.equal(boss.hp, 208);
+		assert.equal(boss.m.bossSegmentIndex, 1, 'both bars it went past break');
 		assert.equal(boss.boosts.atk, 6);
+
+		// Fillet Away still stops at the bar
+		battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['filletaway']));
+		boss = battle.p2.active[0];
+		battle.makeChoices('move splash', 'move filletaway');
+		assert.equal(boss.hp, 312);
 
 		battle = bossBattle(mon('Gengar', ['splash'], { ability: 'Cursed Body' }), mon('Mewtwo', ['highjumpkick']));
 		boss = battle.p2.active[0];

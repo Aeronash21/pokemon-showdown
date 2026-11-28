@@ -264,13 +264,15 @@ export function bossSegmentDamage(
  * weather (Sandstorm, Hail), and some of what a boss does to itself: recoil,
  * Mind Blown / Steel Beam / Chloroblast, Substitute and Shed Tail, Ghost-type
  * Curse, Disguise breaking, and Life Orb (not in PokéRogue; treated as recoil).
+ * Belly Drum goes past them too here (in PokéRogue it stops at the next one).
  * Afterwards, every segment it went past still breaks.
  * Everything else stops at the next segment, as in PokéRogue: attacks, poison,
  * burn, hazards, Leech Seed, confusion, crash damage (High Jump Kick...), and
- * Belly Drum / Fillet Away / Clangorous Soul.
+ * Fillet Away / Clangorous Soul.
  */
 const SELF_DAMAGE_PAST_SEGMENTS = [
 	'recoil', 'strugglerecoil', 'mindblown', 'steelbeam', 'chloroblast', 'substitute', 'shedtail', 'lifeorb',
+	'bellydrum',
 ];
 export function bossIgnoresSegments(target: Pokemon, source: Pokemon | null, effect: Effect | null) {
 	if (!effect) return false;
