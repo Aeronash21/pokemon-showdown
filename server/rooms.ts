@@ -41,6 +41,7 @@ import { BestOfGame } from './room-battle-bestof';
 import { RoomGame, SimpleRoomGame, RoomGamePlayer } from './room-game';
 import { MinorActivity, type MinorActivityData } from './room-minor-activity';
 import { Roomlogs, type Roomlog } from './roomlogs';
+import { saveStaticReplay } from './static-replays';
 import { RoomAuth } from './user-groups';
 import { type PartialModlogEntry, mainModlog } from './modlog';
 import { Replays } from './replays';
@@ -2156,6 +2157,33 @@ export class GameRoom extends BasicRoom {
 			battle.replaySaved = 'auto';
 		} else {
 			battle.replaySaved = true;
+		}
+
+		// Replays kept as web pages on this server (Config.replaysdir: see
+		// server/static-replays.ts)
+		if (Config.replaysdir) {
+			try {
+				const fullid = await saveStaticReplay(Config.replaysdir, {
+					id,
+					log,
+					players: battle.players.map(p => p.name),
+					format: format.name,
+					rating: Math.round(rating || 0) || null,
+					hidden,
+					password,
+					uploadtime: Math.trunc(Date.now() / 1000),
+				}, Config.routes.client);
+				const url = `https://${Config.routes.replays}/${fullid}`;
+				connection?.popup(
+					`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
+					`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a> ` +
+					`<copytext value="${url}">Copy</copytext>`
+				);
+			} catch (e) {
+				connection?.popup(`Your replay could not be saved: ${e}`);
+				throw e;
+			}
+			return;
 		}
 
 		// If we have a direct connection to a Replays database, just upload the replay

@@ -110,7 +110,7 @@ UNDO=$(printf '%s\n' "$UNDO" | sed -n 's,^Backed up to .*/\(showdown-backup-[^ ]
 step "Stopping the servers and putting the backup in place"
 systemctl stop showdown showdown-login
 # (not domain or the login server's config.cjs: install.sh writes those for this VM's web address)
-for path in server/config server/logs data keys; do
+for path in server/config server/logs data keys replays; do
 	[[ -d "$FILES/$path" ]] || continue
 	mkdir -p "$BASE/$path"
 	cp -a "$FILES/$path/." "$BASE/$path/"

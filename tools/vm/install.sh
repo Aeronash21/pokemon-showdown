@@ -31,6 +31,8 @@ SERVER_DIR="$BASE/server"
 CLIENT_DIR="$BASE/client"
 LOGIN_DIR="$BASE/loginserver"
 DATA_DIR="$BASE/data"
+# replays, saved as pages by the game server and served by Caddy at /replays/
+REPLAYS_DIR="$BASE/replays"
 KEY_DIR="$BASE/keys"
 LOGIN_DB="$DATA_DIR/login.sqlite"
 LOGIN_DB_TOOL="$SERVER_DIR/tools/vm/login-db.cjs"
@@ -148,6 +150,9 @@ echo "$DOMAIN" > "$BASE/domain" # (for update.sh)
 chown "$RUN_USER:$RUN_USER" "$BASE" "$DATA_DIR" "$KEY_DIR" "$BASE/domain"
 chmod 755 "$BASE" # Caddy needs to read the client's files
 chmod 700 "$DATA_DIR" "$KEY_DIR"
+mkdir -p "$REPLAYS_DIR"
+chown "$RUN_USER:$RUN_USER" "$REPLAYS_DIR"
+chmod 755 "$REPLAYS_DIR" # Caddy serves them
 
 # ---------------------------------------------------------------------------
 step "Login keys (they let the game server trust logins from your login server)"
@@ -232,6 +237,17 @@ exports.loginserverpublickey = fs.readFileSync('$KEY_DIR/login-public.pem', 'utf
 EOF
 	chown "$RUN_USER:$RUN_USER" "$SERVER_DIR/config/config.js"
 fi
+# Replays: written every time (between the markers), so configs from before
+# replays get them too, and a new web address is picked up.
+sed -i '/^\/\/ >>> replays (install.sh)/,/^\/\/ <<< replays/d' "$SERVER_DIR/config/config.js"
+cat >> "$SERVER_DIR/config/config.js" <<EOF
+// >>> replays (install.sh)
+// Replays are saved as pages on this site, https://$DOMAIN/replays/ (Caddy
+// serves the folder), and play back with this site's client.
+exports.replaysdir = '$REPLAYS_DIR';
+exports.routes = { client: '$DOMAIN', replays: '$DOMAIN/replays' };
+// <<< replays
+EOF
 # Built a few files at a time and without source maps: building everything at
 # once needs ~1.5GB of memory, which on a small VM means hours of swapping.
 # (build-nd-shared-sets only writes JSON, so after it only the data is copied.)
@@ -406,6 +422,16 @@ $DOMAIN {
 	@login path_regexp ^/(~~[^/]*/)?action\.php$
 	handle @login {
 		reverse_proxy 127.0.0.1:8080
+	}
+
+	# replays, saved as pages by the game server: /replays/ lists them
+	redir /replays /replays/ 308
+	handle_path /replays/* {
+		root * $REPLAYS_DIR
+		encode zstd gzip
+		header /index.json Cache-Control no-cache
+		try_files {path} {path}.html
+		file_server
 	}
 
 	# the client

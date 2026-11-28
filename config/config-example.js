@@ -222,6 +222,17 @@ exports.routes = {
 };
 
 /**
+ * replaysdir - save replays as web pages in this folder instead of uploading
+ *   them (for a server without a replays database or a loginserver that keeps
+ *   replays). Each is FOLDER/ID.html; FOLDER/index.html lists the public ones.
+ *   Serve the folder at routes.replays (tools/vm/install.sh does this, at
+ *   https://YOUR-SITE/replays/). The pages play back with the client at
+ *   routes.client.
+ * @type {string | null}
+ */
+exports.replaysdir = null;
+
+/**
  * crashguardemail - if the server has been running for more than an hour
  *   and crashes, send an email using these settings, rather than locking down
  *   the server. Uncomment this definition if you want to use this feature;

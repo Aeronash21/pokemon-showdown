@@ -27,6 +27,8 @@ html = html.replace(
 	`${marker} Config.ownLoginServer = true; ` +
 	`Config.server = { id: location.hostname, host: location.hostname, port: 443 };`
 );
+// the menu's Replays link: this site's replays (the game server's replaysdir)
+html = html.replace('href="//replay.pokemonshowdown.com/"', 'href="/replays/"');
 // (only for the test client run on your own computer)
 html = html.replace('<script src="../config/testclient-key.js"></script>', '');
 html = html.replace(

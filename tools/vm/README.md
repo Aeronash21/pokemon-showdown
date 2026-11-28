@@ -48,6 +48,7 @@ version; the VM's own changes stay in `git stash list` in `/opt/showdown/server`
 | `/opt/showdown/client` | client; players get `play.pokemonshowdown.com/index.html` |
 | `/opt/showdown/loginserver` | login server; settings in `config/config.cjs` |
 | `/opt/showdown/data/login.sqlite` | accounts |
+| `/opt/showdown/replays` | replays, one page each (`https://YOUR-SITE/replays/`) |
 | `/opt/showdown/backups` | backups; settings in `/etc/showdown-backup.conf` |
 | `/opt/showdown/keys` | the key pair the login server signs logins with |
 | `/etc/caddy/Caddyfile` | web address and routing |
@@ -58,12 +59,24 @@ Services: `showdown`, `showdown-login`, `caddy`.
     sudo journalctl -u showdown -n 100       # its recent log
     sudo journalctl -u showdown-login -n 100 # the login server's log
 
+## Replays
+
+When a battle ends, players can click **Upload and share replay**. The replay
+is saved on the VM as a page, `https://YOUR-SITE/replays/BATTLE-ID`, and
+plays back with this site's client (so PokéRogue formats, sprites and boss
+bars show as they do in battles). `https://YOUR-SITE/replays/` lists them,
+newest first, with a search box. Replays of private battles get a password in
+their address and aren't listed.
+
+They're files in `/opt/showdown/replays`. To take one down, delete its `.html`
+file and its entry in `index.json` (the list). They're in the nightly backups.
+
 ## Backups
 
 Every night (between 4 and 5am, the VM's time) the VM backs up everything that
 isn't on GitHub: accounts (the login database and keys), ranks, ladders, chat
-rooms, punishments, custom avatars and CSS, settings, the game server's
-databases and its logs. Each backup is one file in `/opt/showdown/backups`, and
+rooms, punishments, custom avatars and CSS, replays, settings, the game
+server's databases and its logs. Each backup is one file in `/opt/showdown/backups`, and
 the newest 7 are kept. Updates make one first too.
 
     sudo bash /opt/showdown/server/tools/vm/backup.sh        # back up now

@@ -2,7 +2,7 @@
 #
 # Backs up everything this VM keeps that isn't on GitHub: accounts (the login
 # server's database and keys), ranks, ladders, chat rooms, punishments, custom
-# avatars and CSS, the game server's settings and databases and, unless LOGS=no,
+# avatars and CSS, replays, the game server's settings and databases and, unless LOGS=no,
 # its logs (battles, chat, modlog).
 #
 # install.sh sets this to run every night (the showdown-backup timer) and runs it
@@ -67,7 +67,7 @@ trap 'rm -rf "$WORK" "$DB_WORK" "$FILE.partial"' EXIT
 
 # What goes in, as paths under /opt/showdown.
 PATHS=()
-for path in domain server/config data keys loginserver/config/config.cjs; do
+for path in domain server/config data keys replays loginserver/config/config.cjs; do
 	[[ -e "$BASE/$path" ]] && PATHS+=("$path")
 done
 [[ "$LOGS" == yes && -d "$SERVER_DIR/logs" ]] && PATHS+=(server/logs)
