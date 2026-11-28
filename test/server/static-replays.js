@@ -9,11 +9,15 @@ const path = require('path');
 const { saveStaticReplay } = require('../../dist/server/static-replays');
 
 describe('Replays saved as pages', () => {
-	let dir;
+	let dir, nofswriting;
 	beforeEach(() => {
 		dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-replays-'));
+		// (the test setup turns file writing off; these need it, in a temporary folder)
+		nofswriting = global.Config?.nofswriting;
+		if (global.Config) Config.nofswriting = false;
 	});
 	afterEach(() => {
+		if (global.Config) Config.nofswriting = nofswriting;
 		fs.rmSync(dir, { recursive: true, force: true });
 	});
 

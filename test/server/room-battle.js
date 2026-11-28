@@ -37,6 +37,38 @@ describe('Simulator abstraction layer features', () => {
 		});
 	});
 
+	describe('2v1 Boss Battle', () => {
+		const users = [];
+		let room;
+		afterEach(() => {
+			for (const user of users.splice(0)) {
+				user.disconnectAll();
+				user.destroy();
+			}
+			if (room) room.destroy();
+		});
+
+		it("leaves the boss's ally's seat empty, and starts when the second challenger joins", () => {
+			const challenger = 'Garchomp||||earthquake|||||||]Chansey||||seismictoss|||||||';
+			const boss = 'Mewtwo||||psystrike|||||||';
+			const [ash, giovanni, misty, brock] = ['Ash', 'Giovanni', 'Misty', 'Brock'].map(name => makeUser(name));
+			users.push(ash, giovanni, misty, brock);
+			room = Rooms.createBattle({
+				format: 'gen9pokeroguebossbattle2v1',
+				players: [{ user: ash, team: challenger }, { user: giovanni, team: boss }],
+				delayedStart: 'multi',
+			});
+			const battle = room.battle;
+			assert(battle.p4.emptySeat);
+			assert(!battle.p3.emptySeat);
+			assert(!battle.started);
+			assert(!battle.joinGame(brock, 'p4', { team: challenger }), "no one can join the empty seat");
+			battle.p3.invite = misty.id;
+			assert(battle.joinGame(misty, 'p3', { team: challenger }));
+			assert(battle.started);
+		});
+	});
+
 	describe('BattleStream', () => {
 		it('should work (slow)', async () => {
 			Config.simulatorprocesses = 1;

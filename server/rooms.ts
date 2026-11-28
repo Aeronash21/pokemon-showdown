@@ -2166,7 +2166,7 @@ export class GameRoom extends BasicRoom {
 				const fullid = await saveStaticReplay(Config.replaysdir, {
 					id,
 					log,
-					players: battle.players.map(p => p.name),
+					players: battle.players.filter(p => !p.emptySeat).map(p => p.name),
 					format: format.name,
 					rating: Math.round(rating || 0) || null,
 					hidden,
@@ -2195,7 +2195,7 @@ export class GameRoom extends BasicRoom {
 				const fullid = await Replays.add({
 					id: idWithServer,
 					log,
-					players: battle.players.map(p => p.name),
+					players: battle.players.filter(p => !p.emptySeat).map(p => p.name),
 					format: format.name,
 					rating: Math.round(rating || 0) || null,
 					private: hidden,
@@ -2221,7 +2221,7 @@ export class GameRoom extends BasicRoom {
 		const [result] = await LoginServer.request('addreplay', {
 			id,
 			log,
-			players: battle.players.map(p => p.name).join(','),
+			players: battle.players.filter(p => !p.emptySeat).map(p => p.name).join(','),
 			format: format.name,
 			rating, // will probably do nothing
 			hidden: hidden === 0 ? '' : hidden,

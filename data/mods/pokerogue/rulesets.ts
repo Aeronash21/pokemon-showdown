@@ -323,7 +323,78 @@ export function breakBossSegments(battle: Battle, pokemon: Pokemon, segmentIndex
 	battle.add('-bossbar', pokemon, pokemon.m.bossSegments, pokemon.m.bossSegmentIndex);
 }
 
+/**
+ * What a boss gets on top of its bars, as PokéRogue strengthens its bosses:
+ * - vitamins (HP Up, Protein, Iron, Calcium, Zinc, Carbos): +10% to that base
+ *   stat each, but no more of one than the stat's IV (BaseStatModifier);
+ * - enemy tokens: a Damage Token multiplies the damage it deals by 1.05, a
+ *   Protection Token the damage it takes by 0.975, and a Recovery Token heals
+ *   2% of its max HP at the end of every turn, never to full.
+ * A 2v1 boss faces two attackers a turn, so it gets much more. (Measured with
+ * both sides picking their most damaging moves, random sets at level 100 and
+ * 600+ base stat bosses: the 1v1 boss went from winning 31% to 73%, the 2v1
+ * boss from 0% to 61%.)
+ */
+export const BOSS_BUFFS = {
+	singles: { vitamins: 3, damageTokens: 2, protectionTokens: 2, recoveryTokens: 1, extraBars: 0 },
+	multi: { vitamins: 3, damageTokens: 12, protectionTokens: 5, recoveryTokens: 6, extraBars: 3 },
+};
+
+/**
+ * [Gen 9] PokeRogue Boss Battle 2v1 is a multi battle in which the boss fights
+ * without an ally: the server puts this stand-in in the boss's ally's seat.
+ * MissingNo. (which no team can have) never comes out, picks nothing at Team
+ * Preview and isn't shown; that side starts with nothing left.
+ */
+export const BOSS_EMPTY_SEAT_TEAM = 'MissingNo.|||No Ability|splash|||||||';
+export const BOSS_EMPTY_SEAT_NAME = 'Empty seat';
+export function isBossEmptySeat(side: Side | null | undefined) {
+	return !!side && side.pokemon.length === 1 && side.pokemon[0].species.id === 'missingno';
+}
+/**
+ * For the server, when a 2v1 Boss Battle is made: the seats left empty, from
+ * the first two players' (packed) teams. The one with a single Pokémon is the
+ * boss, and its ally's seat is empty (p1's ally is p3, p2's is p4). Without
+ * exactly one boss, both other seats are left empty, and the battle ends in a
+ * tie right away, saying why.
+ */
+export function bossBattleEmptySeats(teams: (string | null | undefined)[]): SideID[] {
+	const sizes = [teams[0], teams[1]].map(team => (team ? team.split(']').length : 0));
+	if (sizes[0] === 1 && sizes[1] !== 1) return ['p3'];
+	if (sizes[1] === 1 && sizes[0] !== 1) return ['p4'];
+	return ['p3', 'p4'];
+}
+
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
+	// (a 2v1 Boss Battle's empty seat isn't shown)
+	teampreview: {
+		inherit: true,
+		onTeamPreview() {
+			this.add('clearpoke');
+			for (const pokemon of this.getAllPokemon()) {
+				if (!pokemon.side.pokemonLeft) continue;
+				let details = pokemon.details.replace(', shiny', '')
+					.replace(/(Zacian|Zamazenta)(?!-Crowned)/g, '$1-*'); // Hacked-in Crowned formes will be revealed
+				if (!this.ruleTable.has('speciesrevealclause')) {
+					details = details
+						.replace(/(Greninja|Gourgeist|Pumpkaboo|Xerneas|Silvally|Urshifu|Dudunsparce)(-[a-zA-Z?-]+)?/g, '$1-*');
+				}
+				this.add('poke', pokemon.side.id, details, '');
+			}
+			if (this.ruleTable.has(`teratypepreview`)) {
+				for (const side of this.sides) {
+					if (!side.pokemonLeft) continue;
+					let buf = ``;
+					for (const pokemon of side.pokemon) {
+						buf += buf ? ` / ` : `raw|${side.name}'s Tera Types:<br />`;
+						buf += `<psicon pokemon="${pokemon.species.id}" /><psicon type="${pokemon.teraType}" />`;
+					}
+					this.add(`${buf}`);
+				}
+			}
+			this.makeRequest('teampreview');
+		},
+	},
 	pokerogueallmoves: {
 		effectType: 'ValidatorRule',
 		name: 'PokeRogue All Moves',
@@ -362,19 +433,46 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		effectType: 'Rule',
 		name: 'PokeRogue Boss Battle Mod',
 		desc: "One player's team is a single boss Pok&eacute;mon with Pok&eacute;Rogue's boss bars (shields), and it " +
-			"always has its passive; the other player's team is the challenger.",
+			"always has its passive; the other player's team is the challenger. In a multi battle (2v1), two " +
+			"challengers face the boss, whose ally's seat is empty.",
 		onBegin() {
-			const bossSides = this.sides.filter(side => side.pokemon.length === 1);
-			if (bossSides.length !== 1) {
-				this.add('message', bossSides.length ?
-					"Both teams are bosses (a single Pokémon each)." : "Neither team is a boss (a single Pokémon).");
-				this.add('message', "A Boss Battle needs one Boss team and one Challenger team, so it ends in a tie.");
-				this.tie();
-				return;
+			let bossSide: Side | undefined;
+			if (this.gameType === 'multi') {
+				const emptySeats = this.sides.filter(isBossEmptySeat);
+				for (const side of emptySeats) side.pokemonLeft = 0;
+				const ally = emptySeats.length === 1 ? emptySeats[0].allySide : null;
+				if (ally?.pokemon.length === 1 && !isBossEmptySeat(ally)) {
+					bossSide = ally;
+				} else {
+					this.add('message', "A 2v1 Boss Battle needs one Boss team (a single Pokémon) to challenge, or be " +
+						"challenged by, a Challenger team, so it ends in a tie.");
+					this.tie();
+					return;
+				}
+			} else {
+				const bossSides = this.sides.filter(side => side.pokemon.length === 1);
+				if (bossSides.length !== 1) {
+					this.add('message', bossSides.length ?
+						"Both teams are bosses (a single Pokémon each)." : "Neither team is a boss (a single Pokémon).");
+					this.add('message', "A Boss Battle needs one Boss team and one Challenger team, so it ends in a tie.");
+					this.tie();
+					return;
+				}
+				bossSide = bossSides[0];
 			}
-			const boss = bossSides[0].pokemon[0];
-			boss.m.bossSegments = bossSegmentsFor(boss.level, boss.species);
+			const boss = bossSide.pokemon[0];
+			const buffs = BOSS_BUFFS[this.gameType === 'multi' ? 'multi' : 'singles'];
+			boss.m.bossSegments = bossSegmentsFor(boss.level, boss.species) + buffs.extraBars;
 			boss.m.bossSegmentIndex = boss.m.bossSegments - 1;
+			// vitamins: its stats, and HP, worked out again from the higher base stats
+			boss.m.bossVitamins = buffs.vitamins;
+			if (buffs.vitamins) {
+				boss.maxhp = 0;
+				boss.setSpecies(boss.species);
+			}
+			boss.m.bossDamageTokens = buffs.damageTokens;
+			boss.m.bossProtectionTokens = buffs.protectionTokens;
+			boss.m.bossRecoveryTokens = buffs.recoveryTokens;
 			// Bosses always have their passive in PokéRogue.
 			const passive = passiveOf(boss.species);
 			if (passive) {
@@ -383,6 +481,55 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				boss.m.innates = boss.m.passive !== boss.ability ? [boss.m.passive] : [];
 			}
 			this.add('message', `${boss.name} is the boss, with ${boss.m.bossSegments} bars on its HP bar.`);
+			const extras = [];
+			if (buffs.vitamins) extras.push(`${buffs.vitamins} of each vitamin (+${buffs.vitamins * 10}% base stats)`);
+			const tokens: [number, string, string][] = [
+				[buffs.damageTokens, 'Damage Token', `+${Math.round((1.05 ** buffs.damageTokens - 1) * 100)}% damage dealt`],
+				[buffs.protectionTokens, 'Protection Token',
+					`-${Math.round((1 - 0.975 ** buffs.protectionTokens) * 100)}% damage taken`],
+				[buffs.recoveryTokens, 'Recovery Token', `heals ${buffs.recoveryTokens * 2}% a turn`],
+			];
+			for (const [count, name, effect] of tokens) {
+				if (count) extras.push(`${count} ${name}${count === 1 ? '' : 's'} (${effect})`);
+			}
+			if (extras.length) this.add('message', `It has ${extras.join(', ')}.`);
+		},
+		// (the boss's vitamins)
+		onModifySpeciesPriority: -1,
+		onModifySpecies(species, target) {
+			const vitamins = target?.m.bossVitamins;
+			if (!vitamins) return;
+			const boosted = this.dex.deepClone(species);
+			for (const stat of Object.keys(boosted.baseStats) as StatID[]) {
+				const count = Math.min(vitamins, target.set.ivs[stat] ?? 31);
+				boosted.baseStats[stat] = Math.floor(boosted.baseStats[stat] * (1 + count * 0.1));
+			}
+			return boosted;
+		},
+		// (its Damage and Protection Tokens)
+		onModifyDamage(damage, source, target) {
+			let modifier = 1;
+			if (source?.m.bossDamageTokens) modifier *= 1.05 ** source.m.bossDamageTokens;
+			if (target?.m.bossProtectionTokens) modifier *= 0.975 ** target.m.bossProtectionTokens;
+			if (modifier !== 1) return this.chainModify(modifier);
+		},
+		// (its Recovery Tokens: as in PokéRogue, they never heal it to full)
+		onResidualOrder: 5,
+		onResidualSubOrder: 3,
+		onResidual(pokemon) {
+			const tokens = pokemon.m.bossRecoveryTokens;
+			if (!tokens || !pokemon.hp || pokemon.hp >= pokemon.maxhp - 1 || pokemon.volatiles['healblock']) return;
+			const amount = Math.min(Math.max(1, Math.floor(pokemon.maxhp * tokens * 2 / 100)), pokemon.maxhp - 1 - pokemon.hp);
+			pokemon.heal(amount);
+			this.add('-heal', pokemon, pokemon.getHealth, '[from] item: Recovery Token');
+		},
+		onBattleStart() {
+			// the empty seat shows no Poké Balls
+			for (const side of this.sides) {
+				if (!isBossEmptySeat(side)) continue;
+				const i = this.log.lastIndexOf(`|teamsize|${side.id}|1`);
+				if (i >= 0) this.log[i] = `|teamsize|${side.id}|0`;
+			}
 		},
 		onSwitchIn(pokemon) {
 			if (pokemon.m.bossSegments) {

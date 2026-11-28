@@ -20,6 +20,9 @@ import type { Tournament } from './tournaments/index';
 import type { RoomSettings } from './rooms';
 import type { BestOfGame } from './room-battle-bestof';
 import type { GameTimerSettings } from '../sim/dex-formats';
+import {
+	bossBattleEmptySeats, BOSS_EMPTY_SEAT_NAME, BOSS_EMPTY_SEAT_TEAM,
+} from '../data/mods/pokerogue/rulesets';
 
 type ChannelIndex = 0 | 1 | 2 | 3 | 4;
 export type PlayerIndex = 1 | 2 | 3 | 4;
@@ -114,6 +117,11 @@ export class RoomBattlePlayer extends RoomGamePlayer<RoomBattle> {
 	 * in which case players will need to bring their own team.
 	 */
 	hasTeam: boolean;
+	/**
+	 * A seat no one fills: in a 2v1 Boss Battle, the boss's ally's
+	 * (data/mods/pokerogue/rulesets.ts). Nobody can join or be invited to it.
+	 */
+	emptySeat = false;
 	constructor(user: User | string | null, game: RoomBattle, num: PlayerIndex) {
 		super(user, game, num);
 		if (typeof user === 'string') user = null;
@@ -602,9 +610,38 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				player.hasTeam = true;
 			}
 		}
+		if (this.gameType === 'multi' && Dex.formats.getRuleTable(format).has('pokeroguebossbattlemod')) {
+			if (options.inputLog) {
+				for (const player of this.players) {
+					if (player.name === BOSS_EMPTY_SEAT_NAME) this.setEmptySeat(player, false);
+				}
+			} else {
+				for (const slot of bossBattleEmptySeats(options.players.map(p => p?.team))) {
+					this.setEmptySeat(this[slot]!);
+				}
+			}
+		}
 		this.timer = new RoomBattleTimer(this);
 		if (Config.forcetimer || this.format.includes('blitz')) this.timer.start();
 		this.start();
+	}
+
+	/**
+	 * Fills a seat with no one: the stand-in a 2v1 Boss Battle's simulator
+	 * expects there, which never comes out. It counts as present, and never has
+	 * anything to choose, so it never holds up the battle or its timer.
+	 */
+	setEmptySeat(player: RoomBattlePlayer, sendToSim = true) {
+		player.emptySeat = true;
+		player.name = BOSS_EMPTY_SEAT_NAME;
+		player.hasTeam = true;
+		player.active = true;
+		player.knownActive = true;
+		if (sendToSim) {
+			void this.stream.write(`>player ${player.slot} ` + JSON.stringify({
+				name: BOSS_EMPTY_SEAT_NAME, team: BOSS_EMPTY_SEAT_TEAM,
+			}));
+		}
 	}
 
 	checkActive() {
@@ -664,7 +701,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			return false;
 		}
 
-		const validSlots = this.players.filter(player => !player.id).map(player => player.slot);
+		const validSlots = this.players.filter(player => !player.id && !player.emptySeat).map(player => player.slot);
 
 		if (slot && !validSlots.includes(slot)) {
 			user.popup(`This battle already has a user in slot ${slot}.`);
@@ -1211,16 +1248,19 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			}
 			return user;
 		});
-		if (!delayStart) {
-			Rooms.global.onCreateBattleRoom(users as User[], this.room, { rated: this.rated });
+		const seatsToFill = this.players.some(player => !player.id && !player.emptySeat);
+		if (!delayStart || (delayStart === 'multi' && !seatsToFill)) {
+			Rooms.global.onCreateBattleRoom(users.filter(Boolean) as User[], this.room, { rated: this.rated });
 			this.started = true;
+		} else if (delayStart === 'multi' && this.players.some(player => player.emptySeat)) {
+			this.room.add(`|uhtml|invites|<div class="broadcast broadcast-blue"><strong>This is a 2v1 Boss Battle</strong><br />The challenger needs to add the second challenger before the battle can start.</div>`);
 		} else if (delayStart === 'multi') {
 			this.room.add(`|uhtml|invites|<div class="broadcast broadcast-blue"><strong>This is a 4-player challenge battle</strong><br />The players will need to add more players before the battle can start.</div>`);
 		}
 	}
 
 	invitesFull() {
-		return this.players.every(player => player.id || player.invite);
+		return this.players.every(player => player.id || player.invite || player.emptySeat);
 	}
 	/** true = send to every player; falsy = send to no one */
 	sendInviteForm(connection: Connection | User | null | boolean) {
@@ -1231,7 +1271,9 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		if (!connection) return;
 
 		const playerForms = this.players.map(player => (
-			player.id ? (
+			player.emptySeat ? (
+				`<form><label>Player ${player.num}: <em>no one (the boss fights without an ally)</em></label></form>`
+			) : player.id ? (
 				`<form><label>Player ${player.num}: <strong>${player.name}</strong></label></form>`
 			) : player.invite ? (
 				`<form data-submitsend="/msgroom ${this.roomid},/uninvitebattle ${player.invite}"><label>Player ${player.num}: <strong>${player.invite}</strong> (invited) <button type="submit">Uninvite</button></label></form>`

@@ -169,10 +169,26 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		name: '[Gen 9] PokeRogue Boss Battle',
 		desc: `${POKEROGUE_BUILDER_DESC} One player is the boss: a team of a single Pok&eacute;mon, which battles ` +
 			`with Pok&eacute;Rogue's boss bars (2, plus 1 at level 100 and 1 with 670+ base stats; a hit stops at the ` +
-			`next bar, and each broken bar raises a stat) and always has its passive. The other player is the ` +
-			`challenger: a team of up to 6, of which they pick 3 at Team Preview. Challenge only: make a Boss team or a ` +
-			`Challenger team in the teambuilder.`,
+			`next bar, and each broken bar raises a stat) and always has its passive. It's also stronger: 3 of each ` +
+			`vitamin (+30% base stats), 2 Damage Tokens, 2 Protection Tokens and a Recovery Token. The other player is ` +
+			`the challenger: a team of up to 6, of which they pick 3 at Team Preview. Challenge only: make a Boss team ` +
+			`or a Challenger team in the teambuilder.`,
 		mod: 'pokerogue',
+		searchShow: false,
+		tournamentShow: false,
+		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod'],
+	},
+	{
+		name: '[Gen 9] PokeRogue Boss Battle 2v1',
+		desc: `${POKEROGUE_BUILDER_DESC} Two challengers against one boss, in a multi battle: each challenger brings ` +
+			`a team of up to 6 and picks 3 at Team Preview, and controls one Pok&eacute;mon at a time. The boss is a ` +
+			`team of a single Pok&eacute;mon with Pok&eacute;Rogue's boss bars, fighting with no ally: 3 more bars than ` +
+			`in a 1v1, 3 of each vitamin (+30% base stats), 12 Damage Tokens (+80% damage), 5 Protection Tokens ` +
+			`(-12% damage taken) and 6 Recovery Tokens (heals 12% a turn). Challenge ` +
+			`only: the boss and one challenger challenge each other, then that challenger adds the second one to the ` +
+			`battle.`,
+		mod: 'pokerogue',
+		gameType: 'multi',
 		searchShow: false,
 		tournamentShow: false,
 		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod'],

@@ -378,6 +378,9 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 		effect?: Effect | null, isSecondary?: boolean, isSelf?: boolean
 	) => boolean | null | 0;
 	debug?: (this: Battle, activity: string) => void;
+	getRequests?: (
+		this: Battle, type: import('./battle').RequestState
+	) => import('./side').ChoiceRequest[];
 	directDamage?: (
 		this: Battle, damage: number, target?: Pokemon, source?: Pokemon | null, effect?: Effect | null
 	) => number;

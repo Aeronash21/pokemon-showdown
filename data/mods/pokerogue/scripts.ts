@@ -43,7 +43,8 @@ import {PokeRogueTiers} from './tiers';
 import {applyChampionsChanges, championsCalculatePP, CHAMPIONS_ACTIONS, CHAMPIONS_POKEMON} from './champions-changes';
 import {applyPokeRogueMoveLists} from './move-lists';
 import {
-	RANDOMIZER_KEPT_ABILITIES, randomizerAbility, bossIgnoresSegments, bossSegmentDamage, breakBossSegments,
+	RANDOMIZER_KEPT_ABILITIES, randomizerAbility,
+	bossIgnoresSegments, bossSegmentDamage, breakBossSegments, isBossEmptySeat,
 } from './rulesets';
 
 /** In the PokéRogue dex but impossible to get in these formats. */
@@ -522,6 +523,35 @@ export const Scripts: ModdedBattleScriptsData = {
 	// Pokemon.damage holds a hit at the end of the current segment; the
 	// segments it cleared break (with their stat boosts) right after the damage
 	// shows, as in PokéRogue.
+	// A 2v1 Boss Battle's empty seat (rulesets.ts) has nothing left from the
+	// start, so it has nothing to pick at Team Preview either.
+	getRequests(type) {
+		const requests: import('../../../sim/side').ChoiceRequest[] =
+			Object.getPrototypeOf(this).getRequests.call(this, type);
+		if (type === 'teampreview') {
+			for (const [i, side] of this.sides.entries()) {
+				if (!side.pokemonLeft) requests[i] = { wait: true, side: side.getRequestData() };
+			}
+		}
+		return requests;
+	},
+	// ...and the boss wins alone (a challenger forfeiting makes the empty seat,
+	// the challenger's opposite, the winner: that's the boss too).
+	win(side) {
+		let winner = typeof side === 'string' ? (side ? this.getSide(side) : null) : side;
+		if (winner && isBossEmptySeat(winner)) winner = winner.allySide;
+		if (!winner?.allySide || !isBossEmptySeat(winner.allySide)) {
+			return Object.getPrototypeOf(this).win.call(this, winner);
+		}
+		if (this.ended) return false;
+		this.winner = winner.name;
+		this.add('');
+		this.add('win', winner.name);
+		this.ended = true;
+		this.requestState = '';
+		for (const s of this.sides) s.activeRequest = null;
+		return true;
+	},
 	spreadDamage(damage, targetArray, source, effect, instafaint) {
 		const result = Object.getPrototypeOf(this).spreadDamage.call(this, damage, targetArray, source, effect, instafaint);
 		for (const target of targetArray || []) {

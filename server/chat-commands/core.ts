@@ -1213,6 +1213,10 @@ export const commands: Chat.ChatCommands = {
 		if (!player) {
 			throw new Chat.ErrorMessage(`This battle does not support having players in ${slot}`);
 		}
+		if (player.emptySeat) {
+			battle.sendInviteForm(connection);
+			throw new Chat.ErrorMessage(`No one can join as ${slot}: the boss fights without an ally.`);
+		}
 		if (!targetUser) {
 			battle.sendInviteForm(connection);
 			throw new Chat.ErrorMessage(this.TL`User ${name} not found.`);
