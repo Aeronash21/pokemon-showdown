@@ -47,6 +47,21 @@ function describe2(pokemon) {
 describe('PokéRogue random battle sets', function () {
 	this.timeout(0);
 
+	it('Gigantamax sets hold Max Mushrooms, and can Gigantamax', () => {
+		let gmax = 0;
+		for (const formatid of FORMATS) {
+			for (const { pokemon } of pokemonOf(formatid)) {
+				const name = describe2(pokemon);
+				assert.notEqual(pokemon.set.item, 'Galarica Wreath', name);
+				if (pokemon.set.item !== 'Max Mushrooms') continue;
+				gmax++;
+				const forme = pokemon.battle.actions.canMegaEvo(pokemon);
+				assert(forme && pokemon.battle.dex.species.get(forme).battleOnly, `${name}: can't Gigantamax`);
+			}
+		}
+		assert(gmax > 0, "no Gigantamax sets came up");
+	});
+
 	for (const formatid of FORMATS) {
 		it(`${formatid}: every set works as built`, () => {
 			for (const { pokemon, team } of pokemonOf(formatid)) {
