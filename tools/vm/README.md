@@ -59,6 +59,36 @@ Services: `showdown`, `showdown-login`, `caddy`.
     sudo journalctl -u showdown -n 100       # its recent log
     sudo journalctl -u showdown-login -n 100 # the login server's log
 
+## Automod (chat filter)
+
+The server filters chat, usernames, Pokémon nicknames and statuses from the
+start:
+
+- **Slurs:** blocked. Disguising one (n 1 g... with spaces, numbers or look-alike
+  letters) locks the user automatically, so staff can review it.
+- **Hate speech, telling people to kill themselves, rape jokes:** blocked.
+- **Explicit sexual content:** blocked in public rooms and PMs, allowed in
+  private rooms.
+- **Swearing:** the message goes through with the word replaced by `****`.
+- **Link shorteners and IP loggers:** blocked (except for trusted users), as
+  they hide where a link goes.
+
+Users see why their message wasn't sent. Global staff (% and up) aren't
+blocked: their messages go through, marked with what would have been filtered
+(swearing is censored for everyone). Administrators manage the lists in chat:
+
+| Command | Does |
+|---|---|
+| `/filter view` | shows every list and how often each word was caught |
+| `/filter add warn, word, reason` | blocks a word (a regex; other lists: `/help filter`) |
+| `/filter remove warn, word` | stops filtering it |
+| `/filter test some message` | shows what the filter would do to a message |
+| `/filter adddefaults` | adds any default words the lists are missing |
+| `/allowname name` | lets someone use a name the filter refuses |
+
+The lists are saved in `/opt/showdown/server/config/chat-plugins/chat-filter.json`
+(in the nightly backups) as soon as anything changes.
+
 ## Replays
 
 When a battle ends, players can click **Upload and share replay**. The replay
