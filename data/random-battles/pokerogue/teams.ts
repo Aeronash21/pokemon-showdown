@@ -270,8 +270,6 @@ export class PokeRogueTeams extends RandomTeams {
 		this.fillMoves(set, template);
 		if (typeof template.level === 'number' && !this.adjustLevel) set.level = template.level;
 		if (template.item) set.item = template.item;
-		// Gigantamax with Galarica Wreath (an item every client knows)
-		if (set.item === 'Max Mushrooms') set.item = 'Galarica Wreath';
 		this.fitPassiveMoves(set, template, species);
 		this.fixChoiceItem(set);
 		this.fitPassiveItem(set, species);
