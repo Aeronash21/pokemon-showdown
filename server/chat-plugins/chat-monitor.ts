@@ -1,5 +1,6 @@
 import { FS, Utils } from '../../lib';
 import type { FilterWord } from '../chat';
+import { defaultFilterWords } from '../chat-filter-defaults';
 
 const LEGACY_MONITOR_FILE = 'config/chat-plugins/chat-monitor.tsv';
 const MONITOR_FILE = 'config/chat-plugins/chat-filter.json';
@@ -125,7 +126,11 @@ export const Filters = new class {
 			});
 		}
 
-		const data = JSON.parse(FS(MONITOR_FILE).readIfExistsSync() || "{}");
+		// A server with no filter file yet starts with the default lists (the
+		// automod: server/chat-filter-defaults.ts); they're saved once anything
+		// changes, and staff edit them like any others.
+		const saved = FS(MONITOR_FILE).readIfExistsSync();
+		const data: { [k: string]: AnyObject[] } = saved ? JSON.parse(saved) : defaultFilterWords();
 		for (const k in data) {
 			filterWords[k] = [];
 			// previously, this checked to be sure the monitor existed in Chat.monitors and that there was
@@ -137,6 +142,7 @@ export const Filters = new class {
 			// or b) the monitor doesn't exist anymore,
 			// in which case it can either be deleted manually or the data will be fine if the monitor is re-added later
 			for (const entry of data[k]) {
+				entry.hits ||= 0;
 				if (k === 'evasion') {
 					entry.regex = this.constructEvasionRegex(entry.word);
 				} else {
@@ -145,9 +151,30 @@ export const Filters = new class {
 						entry.replacement ? 'igu' : 'iu'
 					);
 				}
-				filterWords[k].push(entry);
+				filterWords[k].push(entry as FilterWord);
 			}
 		}
+	}
+
+	/** Adds the default lists' words that the lists don't have; returns how many went to each list. */
+	addDefaults() {
+		const added: { [list: string]: number } = {};
+		const defaults = defaultFilterWords();
+		for (const list in defaults) {
+			if (!Chat.monitors[list]) continue;
+			if (!filterWords[list]) filterWords[list] = [];
+			const punishment = Chat.monitors[list].punishment;
+			for (const entry of defaults[list]) {
+				const regex = this.generateRegex(
+					entry.word, punishment === 'EVASION', punishment === 'SHORTENER', !!entry.replacement
+				);
+				if (filterWords[list].some(existing => String(existing.regex) === String(regex))) continue;
+				filterWords[list].push({ ...entry, regex, hits: 0 });
+				added[list] = (added[list] || 0) + 1;
+			}
+		}
+		if (Object.keys(added).length) this.save(true);
+		return added;
 	}
 
 	loadLegacy() {
@@ -447,7 +474,8 @@ export const namefilter: Chat.NameFilter = (name, user) => {
 		.replace(/\u0435/g, 'e')
 		.replace(/\u039d/g, 'e');
 	// Remove false positives.
-	lcName = lcName.replace('herapist', '').replace('grape', '').replace('scrape', '');
+	lcName = lcName.replace('herapist', '').replace('grape', '').replace('scrape', '')
+		.replace('snigger', '').replace('niggard', '');
 
 	for (const list in filterWords) {
 		if (!Chat.monitors[list] || Chat.monitors[list].location === 'BATTLES') continue;
@@ -495,7 +523,8 @@ export const nicknamefilter: Chat.NicknameFilter = (name, user) => {
 		.replace(/\u0435/g, 'e')
 		.replace(/\u039d/g, 'e');
 	// Remove false positives.
-	lcName = lcName.replace('herapist', '').replace('grape', '').replace('scrape', '');
+	lcName = lcName.replace('herapist', '').replace('grape', '').replace('scrape', '')
+		.replace('snigger', '').replace('niggard', '');
 
 	for (const list in filterWords) {
 		if (!Chat.monitors[list]) continue;
@@ -542,7 +571,8 @@ export const statusfilter: Chat.StatusFilter = (status, user) => {
 		.replace(/\u0435/g, 'e')
 		.replace(/\u039d/g, 'e');
 	// Remove false positives.
-	lcStatus = lcStatus.replace('herapist', '').replace('grape', '').replace('scrape', '');
+	lcStatus = lcStatus.replace('herapist', '').replace('grape', '').replace('scrape', '')
+		.replace('snigger', '').replace('niggard', '');
 	// Check for blatant staff impersonation attempts. Ideally this could be completely generated from Config.grouplist
 	// for better support for side servers, but not all ranks are staff ranks or should necessarily be filtered.
 	const impersonationRegex = /\b(?:global|room|upper|senior)?\s*(?:staff|admin|administrator|leader|owner|founder|mod|moderator|driver|voice|operator|sysop|creator)\b/gi;
@@ -685,6 +715,16 @@ export const commands: Chat.ChatCommands = {
 			Rooms.get('upperstaff')?.add(output).update();
 			if (room?.roomid !== 'upperstaff') this.sendReply(output);
 		},
+		adddefaults(target, room, user) {
+			this.checkCan('rangeban');
+			const added = Filters.addDefaults();
+			const counts = Object.entries(added).map(([list, count]) => `${count} to ${list}`);
+			if (!counts.length) return this.sendReply(`The filter lists already have all of the default words.`);
+			this.globalModlog(`ADDFILTER`, null, `the default words: ${counts.join(', ')}`);
+			const output = `The default filter words were added: ${counts.join(', ')}.`;
+			Rooms.get('upperstaff')?.add(output).update();
+			if (room?.roomid !== 'upperstaff') this.sendReply(output);
+		},
 		'': 'view',
 		list: 'view',
 		view(target, room, user) {
@@ -744,6 +784,7 @@ export const commands: Chat.ChatCommands = {
 	filterhelp: [
 		`/filter add list, word, reason[, optional public reason] - Adds a word to the given filter list. Requires: ~`,
 		`/filter remove list, words - Removes words from the given filter list. Requires: ~`,
+		`/filter adddefaults - Adds the default filter words (slurs, hate speech, explicit content, swearing, link shorteners) that the lists are missing. Requires: ~`,
 		`/filter view - Opens the list of filtered words. Requires: % @ ~`,
 		`/filter test [test string] - Tests whether or not the provided test string would trigger any of the chat monitors. Requires: % @ ~`,
 		`You may use / instead of , in /filter add if you want to specify a reason that includes commas.`,
