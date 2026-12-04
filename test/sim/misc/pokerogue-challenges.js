@@ -233,15 +233,18 @@ describe('PokéRogue challenge formats', () => {
 			assert.equal(charizard.ability, charizard.baseAbility);
 			assert.equal(charizard.m.passive, passive, 'the random passive should stay');
 			if (charizard.ability !== 'drought') {
-				checked++;
 				// (Mega Charizard Y's own Drought never started)
 				if (charizard.m.passive !== 'drought' && charizard.ability !== 'drought') {
 					assert.notEqual(b.field.weather, 'sunnyday');
 				}
 				const ability = charizard.ability;
 				b.makeChoices('switch 2', 'move splash');
-				b.makeChoices('switch 2', 'move splash');
-				assert.equal(b.p1.active[0].ability, ability, 'it keeps its random ability after switching');
+				// (unless the foe's random ability or passive traps Blissey: Arena Trap, Shadow Tag...)
+				if (!b.p1.active[0].trapped) {
+					checked++;
+					b.makeChoices('switch 2', 'move splash');
+					assert.equal(b.p1.active[0].ability, ability, 'it keeps its random ability after switching');
+				}
 			}
 			b.destroy();
 		}

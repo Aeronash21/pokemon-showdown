@@ -6,7 +6,7 @@ const assert = require('./../../assert');
 const common = require('./../../common');
 
 const Sim = require('./../../../dist/sim');
-const {Dex} = Sim;
+const {Dex, TeamValidator} = Sim;
 // Battles in the real [Gen 9] PokeRogue AG format (no Team Preview), with
 // passives switched off so they don't get in the way; doubles on request.
 const pr = {
@@ -288,5 +288,83 @@ describe('PokéRogue mod mechanics', () => {
 		assert.equal(mew.terastallized, 'Stellar');
 		assert(mew.transformed, 'Mew should transform');
 		assert.equal(mew.species.name, 'Snorlax');
+	});
+});
+
+describe('PokéRogue mod mechanics: biomes, berries and the rest', () => {
+	afterEach(() => {
+		battle?.destroy();
+		battle = null;
+	});
+
+	it('each battle takes place in a random biome, which decides Nature Power', () => {
+		battle = pr.createBattle([[
+			{species: 'Shuckle', ability: 'sturdy', moves: ['naturepower']},
+		], [
+			{species: 'Blissey', ability: 'naturalcure', moves: ['splash']},
+		]]);
+		const biome = battle.formatData.pokeRogueBiome;
+		assert(biome, 'the battle should have a biome');
+		assert(battle.log.some(line => line.startsWith(`|rule|Biome: ${biome.name} - `)));
+		battle.makeChoices('move naturepower', 'move splash');
+		const moveName = Dex.moves.get(biome.naturePower).name;
+		assert(battle.log.some(line => line.startsWith(`|move|p1a: Shuckle|${moveName}|`)),
+			`Nature Power should become ${moveName}`);
+	});
+
+	it('Thief steals the target\'s item only some of the time (30%)', () => {
+		let stolen = 0;
+		for (let i = 1; i <= 20; i++) {
+			const b = pr.createBattle({seed: `gen5,${(i * 13).toString(16).padStart(16, '0')}`}, [[
+				{species: 'Sneasel', ability: 'innerfocus', moves: ['thief'], level: 5},
+			], [
+				{species: 'Blissey', ability: 'naturalcure', item: 'leftovers', moves: ['splash']},
+			]]);
+			b.makeChoices('move thief', 'move splash');
+			if (b.p1.active[0].item === 'leftovers') stolen++;
+			b.destroy();
+		}
+		assert(stolen > 0 && stolen < 20, `stole ${stolen} times out of 20`);
+	});
+
+	it('Acrobatics: 110 power with no item it could lose, 99 with one', () => {
+		battle = pr.createBattle([[
+			{species: 'Hawlucha', ability: 'limber', moves: ['acrobatics']},
+			{species: 'Talonflame', ability: 'galewings', item: 'leftovers', moves: ['acrobatics']},
+			{species: 'Charizard', ability: 'blaze', item: 'charizarditex', moves: ['acrobatics']},
+		], [
+			{species: 'Blissey', ability: 'naturalcure', moves: ['splash']},
+		]]);
+		const move = battle.dex.getActiveMove('acrobatics');
+		const target = battle.p2.active[0];
+		const power = pokemon => move.basePowerCallback.call(battle, pokemon, target, move);
+		assert.equal(power(battle.p1.pokemon[0]), 110);
+		assert.equal(power(battle.p1.pokemon[1]), 99);
+		assert.equal(power(battle.p1.pokemon[2]), 110, "Charizard's own Mega Stone can't be taken");
+	});
+
+	it('berries are eaten at the end of the turn, not when HP drops', () => {
+		battle = pr.createBattle([[
+			{species: 'Jolteon', ability: 'voltabsorb', moves: ['superfang']},
+		], [
+			{species: 'Snorlax', ability: 'thickfat', item: 'sitrusberry', moves: ['splash']},
+		]]);
+		const snorlax = battle.p2.active[0];
+		snorlax.sethp(snorlax.maxhp - (snorlax.maxhp % 2));
+		battle.makeChoices('move superfang', 'move splash');
+		const log = battle.log;
+		const splash = log.findIndex(line => line.startsWith('|move|p2a: Snorlax|Splash'));
+		const eaten = log.findIndex(line => line.startsWith('|-enditem|p2a: Snorlax|Sitrus Berry|[eat]'));
+		assert(splash > 0, 'Snorlax should use Splash');
+		assert(eaten > splash, 'the Sitrus Berry should be eaten after Snorlax moves, at the end of the turn');
+		assert.equal(snorlax.item, '');
+	});
+
+	it('Shedinja\'s Tera Type is always Bug', () => {
+		const shedinja = {species: 'Shedinja', ability: 'wonderguard', moves: ['shadowsneak'], evs: {hp: 4}};
+		assert(TeamValidator.get('gen9pokerogueag').validateTeam([{...shedinja, teraType: 'Fire'}]),
+			'a Fire Tera Type should be rejected');
+		battle = pr.createBattle([[shedinja], [{species: 'Blissey', ability: 'naturalcure', moves: ['splash']}]]);
+		assert.equal(battle.p1.active[0].teraType, 'Bug');
 	});
 });
