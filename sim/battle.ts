@@ -3202,6 +3202,8 @@ export class Battle {
 				if (this.gen === 9 && !this.ruleTable.has('terastalclause')) newSet.teraType = set.teraType;
 				// PokeRogue formats: show whether the passive is switched off
 				if (set.passive === false) newSet.passive = false;
+				// (and its chosen passive, in formats that let you choose one)
+				if (set.passiveAbility) newSet.passiveAbility = set.passiveAbility;
 				// PokeRogue Fusion: the second Pokémon
 				if (set.fusion) newSet.fusion = set.fusion;
 				// Only display Hidden Power type if the Pokemon has Hidden Power

@@ -88,12 +88,17 @@ function pokeRogueOUSetChecks(this: import('../sim/team-validator').TeamValidato
 	// Psycho Cut / Leaf Blade). Gallade can still have Sharpness as its ability before
 	// Mega Evolving; it's gone once it Mega Evolves (Inner Focus, no passive).
 	if (species.baseSpecies === 'Gallade' && this.dex.toID(set.item) === 'galladite') set.passive = false;
-	// Bitter Blade: Ceruledge only (Garchomp, Kingambit, Kartana... get it as an egg move).
+	return bitterBladeCheck.call(this, set);
+}
+
+/** Bitter Blade: Ceruledge only (Garchomp, Kingambit, Kartana... get it as an egg move). */
+function bitterBladeCheck(this: import('../sim/team-validator').TeamValidator, set: PokemonSet) {
+	const species = this.dex.species.get(set.species);
 	// In PokeRogue Fusion, a Pokémon fused with Ceruledge can use it too.
 	const ceruledge = species.baseSpecies === 'Ceruledge' ||
 		(!!set.fusion && this.dex.species.get(set.fusion).baseSpecies === 'Ceruledge');
 	if (!ceruledge && set.moves.some(move => this.dex.toID(move) === 'bitterblade')) {
-		return [`${set.name || set.species} can't use Bitter Blade: only Ceruledge can in PokéRogue OU.`];
+		return [`${set.name || set.species} can't use Bitter Blade: only Ceruledge can in this format.`];
 	}
 }
 
@@ -163,6 +168,52 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		desc: POKEROGUE_BUILDER_DESC,
 		mod: 'pokerogue',
 		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves'],
+	},
+	{
+		name: '[Gen 9] PokeRogue AAA',
+		desc: `Almost Any Ability with Pok&eacute;Rogue passives: each Pok&eacute;mon's ability <em>and</em> its ` +
+			`passive can be almost any ability, both chosen in the teambuilder (an empty Passive box keeps the ` +
+			`Pok&eacute;mon's own passive). The passive can't be the same as the ability, a chosen passive stays the ` +
+			`same through Mega Evolution and other form changes, and passives count toward Ability Clause (2 of each ` +
+			`ability per team). Smogon's National Dex AAA banlist, plus PokeRogue OU's Pok&eacute;Rogue bans. No ` +
+			`Terastallization. ${POKEROGUE_BUILDER_DESC}`,
+		mod: 'pokerogue',
+		ruleset: [
+			'Standard NatDex', 'PokeRogue Mod', 'PokeRogue All Moves', '!Obtainable Abilities', 'PokeRogue Custom Passives',
+			'Ability Clause = 2', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Terastal Clause', 'Z-Move Clause',
+		],
+		onValidateSet(set) {
+			return bitterBladeCheck.call(this, set);
+		},
+		banlistNotes: [
+			`Each Pokémon's passive can be any ability that isn't banned, chosen in the teambuilder, but not the same ` +
+			`as its ability. A banned ability is banned as a passive too.`,
+			`Ability Clause counts passives: at most 2 of each ability across the team's abilities and passives.`,
+			`Bitter Blade: only Ceruledge can use it.`,
+		],
+		banlist: [
+			// Smogon National Dex AAA
+			'Annihilape', 'Arceus', 'Archeops', 'Baxcalibur', 'Bisharp', 'Blacephalon', 'Blastoise-Mega', 'Blaziken-Mega',
+			'Calyrex-Ice', 'Calyrex-Shadow', 'Ceruledge', 'Darkrai', 'Deoxys-Attack', 'Deoxys-Normal', 'Dialga',
+			'Dialga-Origin', 'Dracovish', 'Dragapult', 'Enamorus-Incarnate', 'Eternatus', 'Flutter Mane', 'Genesect',
+			'Gengar-Mega', 'Giratina', 'Giratina-Origin', 'Gouging Fire', 'Groudon', 'Ho-Oh', 'Hoopa-Unbound',
+			'Iron Bundle', 'Iron Valiant', 'Kangaskhan-Mega', 'Kartana', 'Keldeo', 'Kingambit', 'Koraidon', 'Kyogre',
+			'Kyurem', 'Kyurem-Black', 'Kyurem-White', 'Lucario-Mega', 'Lugia', 'Lunala', 'Magearna', 'Marshadow',
+			'Melmetal', 'Mewtwo', 'Miraidon', 'Naganadel', 'Necrozma-Dawn-Wings', 'Necrozma-Dusk-Mane', 'Noivern',
+			'Palkia', 'Palkia-Origin', 'Pheromosa', 'Rayquaza', 'Regigigas', 'Reshiram', 'Salamence-Mega', 'Shaymin-Sky',
+			'Shedinja', 'Slaking', 'Sneasler', 'Solgaleo', 'Spectrier', 'Urshifu', 'Urshifu-Rapid-Strike', 'Weavile',
+			'Xerneas', 'Xurkitree', 'Yveltal', 'Zacian', 'Zacian-Crowned', 'Zekrom', 'Zygarde-50%',
+			'Arena Trap', 'Comatose', 'Contrary', 'Fur Coat', 'Good as Gold', 'Gorilla Tactics', 'Hadron Engine',
+			'Huge Power', 'Ice Scales', 'Illusion', 'Imposter', 'Innards Out', 'Intrepid Sword', 'Magic Bounce',
+			'Magnet Pull', 'Moody', 'Neutralizing Gas', 'Orichalcum Pulse', 'Parental Bond', 'Poison Heal', 'Pure Power',
+			'Shadow Tag', 'Simple', 'Speed Boost', 'Stakeout', 'Triage', 'Unburden', 'Water Bubble', 'Wonder Guard',
+			"King's Rock", 'Light Clay', 'Assist', 'Baton Pass', 'Electrify', 'Last Respects', 'Shed Tail',
+			// Anything Goes-tier forms (Eternamax Eternatus, Mega Rayquaza...)
+			'ND AG',
+			// PokeRogue OU's PokéRogue bans (egg moves and stats)
+			'Revival Blessing', 'Regieleki', 'Garchomp-Mega', 'Garchomp-Mega-Z', 'Jirachi', 'Melmetal-Gmax', 'Overqwil',
+			'Zapdos-Galar', 'Pikachu-Starter + Light Ball',
+		],
 	},
 
 	{

@@ -43,7 +43,7 @@ import {PokeRogueTiers} from './tiers';
 import {applyChampionsChanges, championsCalculatePP, CHAMPIONS_ACTIONS, CHAMPIONS_POKEMON} from './champions-changes';
 import {applyPokeRogueMoveLists} from './move-lists';
 import {
-	RANDOMIZER_KEPT_ABILITIES, randomizerAbility,
+	RANDOMIZER_KEPT_ABILITIES, randomizerAbility, currentPassiveOf,
 	bossIgnoresSegments, bossSegmentDamage, breakBossSegments, isBossEmptySeat,
 } from './rulesets';
 
@@ -170,7 +170,8 @@ export function updatePassive(pokemon: Pokemon, announce = true) {
 	// A transformed Ditto keeps Adaptability whatever form it takes.
 	if (pokemon.transformed && pokemon.baseSpecies.baseSpecies === 'Ditto') return;
 	// (the Ability Randomizer's random passive stays through form changes)
-	const passiveName = pokemon.m.randomPassive || passiveOf(pokemon.species);
+	// (and a passive chosen in the teambuilder)
+	const passiveName = currentPassiveOf(pokemon);
 	// Forms without their own PokéRogue entry keep their current passive.
 	const passive = passiveName ? battle.toID(passiveName) : (pokemon.m.passive as ID | undefined);
 	if (!passive) return;
@@ -713,7 +714,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (this.m.passiveOn) {
 				(entry as AnyObject).passive = this.battle.dex.abilities.get(this.m.passive || '').name || '';
 			} else {
-				(entry as AnyObject).passive = passiveOf(this.species) ? 'Off' : '';
+				(entry as AnyObject).passive = (this.m.chosenPassive || passiveOf(this.species)) ? 'Off' : '';
 			}
 			// PokeRogue Fusion: the second Pokémon
 			if (this.m.fusion) (entry as AnyObject).fusion = this.m.fusion;

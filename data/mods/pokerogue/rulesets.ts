@@ -9,6 +9,26 @@ export function passiveOf(species: Species): string | null {
 }
 
 /**
+ * The passive a Pokémon in battle has now: the Ability Randomizer's random one,
+ * the one chosen in the teambuilder ('PokeRogue Custom Passives'), or else its
+ * current form's own. (The first two stay the same through form changes.)
+ */
+export function currentPassiveOf(pokemon: Pokemon): string | null {
+	return pokemon.m.randomPassive || pokemon.m.chosenPassive || passiveOf(pokemon.species);
+}
+
+/**
+ * The passive a set starts the battle with (null if it's switched off or the
+ * Pokémon has none): the chosen one where the format has 'PokeRogue Custom
+ * Passives', otherwise its species' own.
+ */
+export function setPassiveOf(dex: ModdedDex, set: PokemonSet, customPassives: boolean): string | null {
+	if (set.passive === false) return null;
+	if (customPassives && set.passiveAbility) return set.passiveAbility;
+	return passiveOf(dex.species.get(set.species));
+}
+
+/**
  * A number scripts.ts init() put on a species (starterCost, pokeRogueGen).
  * Battle-only and cosmetic forms without their own use their base form's.
  */
@@ -602,6 +622,33 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		},
 		// (PokeRogue Mod's onBegin leaves every passive off)
 	},
+	pokeroguecustompassives: {
+		effectType: 'Rule',
+		name: 'PokeRogue Custom Passives',
+		desc: "Each Pok&eacute;mon's passive can be any ability the format allows, chosen in the teambuilder's " +
+			"Passive box (left empty, it's the Pok&eacute;mon's own passive). A chosen passive stays the same " +
+			"through form changes and can't be the same as the Pok&eacute;mon's ability. Passives count toward " +
+			"Ability Clause.",
+		// (PokeRogue Mod checks each chosen passive and gives it to the Pokémon in battle)
+		onBegin() {
+			this.add('rule', 'PokeRogue Custom Passives: Each Pokémon\'s passive was chosen in the teambuilder');
+		},
+		onValidateTeam(team, format, teamHas) {
+			// Ability Clause counts the passives too (each set's ability and passive, once
+			// if they're the same). The clause itself reports a team that breaks it without them.
+			if (!this.ruleTable.has('abilityclause')) return;
+			const clause = this.dex.data.Rulesets.abilityclause;
+			if (clause.onValidateTeam!.call(this, team, format, teamHas)) return;
+			const slots: PokemonSet[] = [];
+			for (const set of team) {
+				slots.push(set);
+				const passive = setPassiveOf(this.dex, set, true);
+				if (passive && this.toID(passive) !== this.toID(set.ability)) slots.push({...set, ability: passive});
+			}
+			const problems = clause.onValidateTeam!.call(this, slots, format, teamHas);
+			if (problems) return [...problems, `(Passives count toward Ability Clause in this format.)`];
+		},
+	},
 	pokeroguemovesetrandomizer: {
 		effectType: 'Rule',
 		name: 'PokeRogue Moveset Randomizer',
@@ -706,20 +753,51 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				problems.push(`${name} has no Gigantamax form, so it can't use Max Mushrooms.`);
 			}
 
+			const passiveBan = (forme: {species: Species, ability: string}, passiveID: string) => {
+				if (this.ruleTable.check(passiveID)) return true;
+				// "Pokemon + Ability" bans apply to the passive too.
+				return this.ruleTable.complexBans.some(([, , limit, bans]) => !limit && bans.includes(passiveID) &&
+					bans.every(ban => ban === passiveID ||
+						ban === 'pokemon:' + forme.species.id ||
+						ban === 'basepokemon:' + dex.toID(forme.species.baseSpecies) ||
+						(!ban.startsWith('pokemon:') && !ban.startsWith('basepokemon:') && !ban.startsWith('ability:') &&
+							setHas[ban])));
+			};
+
+			// A passive chosen in the teambuilder: only with 'PokeRogue Custom Passives'
+			// (PokeRogue AAA). Elsewhere the Pokémon has its own passive.
+			if (set.passiveAbility && !this.ruleTable.has('pokeroguecustompassives')) delete set.passiveAbility;
+			if (set.passiveAbility) {
+				const passive = dex.abilities.get(set.passiveAbility);
+				if (!passive.exists || passive.id === 'noability') {
+					problems.push(`${name}'s passive "${set.passiveAbility}" isn't an ability.`);
+				} else if (set.passive !== false) {
+					set.passiveAbility = passive.name;
+					if (passive.id === dex.toID(set.ability)) {
+						problems.push(`${name}'s passive is the same as its ability (${passive.name}): choose a ` +
+							`different passive.`);
+					}
+					// (does it exist here; tag bans) without counting it as the ability for other checks
+					const unusable = this.checkAbility({...set, name}, passive, {...setHas});
+					if (unusable) {
+						problems.push(unusable.replace(`'s ability `, `'s passive `));
+					} else {
+						// The chosen passive stays through form changes: check it against every form.
+						const {tierSpecies} = this.getValidationSpecies(set);
+						for (const forme of reachableFormes.call(this, set, species, tierSpecies)) {
+							if (passiveBan(forme, 'ability:' + passive.id)) {
+								problems.push(`${forme.species.name}'s Passive ${passive.name} is banned`);
+								break;
+							}
+						}
+					}
+				}
+			}
+
 			// A passive the format bans (as an ability, or as "Pokemon + Ability") has
 			// to be switched off in the teambuilder.
-			if (set.passive !== false) {
+			if (set.passive !== false && !set.passiveAbility) {
 				const {tierSpecies} = this.getValidationSpecies(set);
-				const passiveBan = (forme: {species: Species, ability: string}, passiveID: string) => {
-					if (this.ruleTable.check(passiveID)) return true;
-					// "Pokemon + Ability" bans apply to the passive too.
-					return this.ruleTable.complexBans.some(([, , limit, bans]) => !limit && bans.includes(passiveID) &&
-						bans.every(ban => ban === passiveID ||
-							ban === 'pokemon:' + forme.species.id ||
-							ban === 'basepokemon:' + dex.toID(forme.species.baseSpecies) ||
-							(!ban.startsWith('pokemon:') && !ban.startsWith('basepokemon:') && !ban.startsWith('ability:') &&
-								setHas[ban])));
-				};
 				for (const forme of reachableFormes.call(this, set, species, tierSpecies)) {
 					const passive = passiveOf(forme.species);
 					if (!passive || dex.toID(passive) === dex.toID(forme.ability)) continue;
@@ -788,8 +866,12 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 
 				pokemon.m.passiveOn = pokemon.set.passive !== false && !this.ruleTable.has('pokeroguenopassives');
 				pokemon.m.innates = [];
+				// PokeRogue Custom Passives: the passive chosen in the teambuilder, whatever form it's in
+				if (pokemon.set.passiveAbility && this.ruleTable.has('pokeroguecustompassives')) {
+					pokemon.m.chosenPassive = this.toID(pokemon.set.passiveAbility);
+				}
 				if (!pokemon.m.passiveOn) continue;
-				const passive = passiveOf(pokemon.species);
+				const passive = currentPassiveOf(pokemon);
 				if (!passive) continue;
 				pokemon.m.passive = this.toID(passive);
 				if (pokemon.m.passive !== pokemon.ability) pokemon.m.innates = [pokemon.m.passive];
@@ -802,9 +884,9 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				return;
 			}
 			// The passive follows the current form (it may have changed while
-			// switched out, e.g. Mega Evolution is permanent), unless the Ability
-			// Randomizer gave it a random one.
-			const passive = pokemon.m.randomPassive || passiveOf(pokemon.species);
+			// switched out, e.g. Mega Evolution is permanent), unless it was chosen
+			// in the teambuilder or the Ability Randomizer gave it a random one.
+			const passive = currentPassiveOf(pokemon);
 			if (passive) pokemon.m.passive = this.toID(passive);
 			pokemon.m.innates = pokemon.m.passive && pokemon.m.passive !== pokemon.ability ? [pokemon.m.passive] : [];
 			const gassed = neutralizedByFoe(pokemon);
