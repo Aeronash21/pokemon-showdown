@@ -202,62 +202,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "User uses the target's last move.",
 	},
 
-	// Thief and Covet steal the target's item only 30% of the time.
-	thief: {
-		inherit: true,
-		onAfterHit(target, source, move) {
-			if (source.item || source.volatiles['gem'] || !target.item) return;
-			if (!this.randomChance(3, 10)) return;
-			const yourItem = target.takeItem(source);
-			if (!yourItem) return;
-			if (!this.singleEvent('TakeItem', yourItem, target.itemState, source, target, move, yourItem) ||
-				!source.setItem(yourItem)) {
-				target.item = yourItem.id; // bypass setItem so we don't break choicelock or anything
-				return;
-			}
-			this.add('-enditem', target, yourItem, '[silent]', '[from] move: Thief', `[of] ${source}`);
-			this.add('-item', source, yourItem, '[from] move: Thief', `[of] ${target}`);
-		},
-		desc: "Has a 30% chance to take the target's held item, if the user has none. Items lost to this move " +
-			"cannot be regained with Recycle or Harvest.",
-		shortDesc: "30% chance to steal the target's item if the user has none.",
-	},
-	covet: {
-		inherit: true,
-		onAfterHit(target, source, move) {
-			if (source.item || source.volatiles['gem'] || !target.item) return;
-			if (!this.randomChance(3, 10)) return;
-			const yourItem = target.takeItem(source);
-			if (!yourItem) return;
-			if (!this.singleEvent('TakeItem', yourItem, target.itemState, source, target, move, yourItem) ||
-				!source.setItem(yourItem)) {
-				target.item = yourItem.id; // bypass setItem so we don't break choicelock or anything
-				return;
-			}
-			this.add('-item', source, yourItem, '[from] move: Covet', `[of] ${target}`);
-		},
-		desc: "Has a 30% chance to take the target's held item, if the user has none. Items lost to this move " +
-			"cannot be regained with Recycle or Harvest.",
-		shortDesc: "30% chance to steal the target's item if the user has none.",
-	},
-	// Acrobatics: 110 power with no item it could lose (no item at all, or one
-	// that can't be taken from it, like its Mega Stone), 99 with one. (PokéRogue:
-	// 20% less per transferable item, down to 55; Showdown has one item at most.)
-	acrobatics: {
-		inherit: true,
-		basePowerCallback(pokemon, target, move) {
-			const item = pokemon.getItem();
-			if (!pokemon.item ||
-				this.singleEvent('TakeItem', item, pokemon.itemState, pokemon, pokemon, move, item) === false) {
-				this.debug("BP doubled for no transferable item");
-				return move.basePower * 2;
-			}
-			return Math.round(move.basePower * 1.8);
-		},
-		desc: "Power is 110 if the user has no held item, or only one that can't be removed from it (like its own " +
-			"Mega Stone). Otherwise, power is 99.",
-		shortDesc: "110 power with no (removable) item, 99 otherwise.",
-	},
 	// Thousand Waves' trapping is a secondary effect (like Spirit Shackle), so
 	// Sheer Force boosts it (and removes the trapping).
 	thousandwaves: {

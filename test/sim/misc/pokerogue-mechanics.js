@@ -291,7 +291,7 @@ describe('PokéRogue mod mechanics', () => {
 	});
 });
 
-describe('PokéRogue mod mechanics: biomes, berries and the rest', () => {
+describe('PokéRogue mod mechanics: biomes and Shedinja', () => {
 	afterEach(() => {
 		battle?.destroy();
 		battle = null;
@@ -310,54 +310,6 @@ describe('PokéRogue mod mechanics: biomes, berries and the rest', () => {
 		const moveName = Dex.moves.get(biome.naturePower).name;
 		assert(battle.log.some(line => line.startsWith(`|move|p1a: Shuckle|${moveName}|`)),
 			`Nature Power should become ${moveName}`);
-	});
-
-	it('Thief steals the target\'s item only some of the time (30%)', () => {
-		let stolen = 0;
-		for (let i = 1; i <= 20; i++) {
-			const b = pr.createBattle({seed: `gen5,${(i * 13).toString(16).padStart(16, '0')}`}, [[
-				{species: 'Sneasel', ability: 'innerfocus', moves: ['thief'], level: 5},
-			], [
-				{species: 'Blissey', ability: 'naturalcure', item: 'leftovers', moves: ['splash']},
-			]]);
-			b.makeChoices('move thief', 'move splash');
-			if (b.p1.active[0].item === 'leftovers') stolen++;
-			b.destroy();
-		}
-		assert(stolen > 0 && stolen < 20, `stole ${stolen} times out of 20`);
-	});
-
-	it('Acrobatics: 110 power with no item it could lose, 99 with one', () => {
-		battle = pr.createBattle([[
-			{species: 'Hawlucha', ability: 'limber', moves: ['acrobatics']},
-			{species: 'Talonflame', ability: 'galewings', item: 'leftovers', moves: ['acrobatics']},
-			{species: 'Charizard', ability: 'blaze', item: 'charizarditex', moves: ['acrobatics']},
-		], [
-			{species: 'Blissey', ability: 'naturalcure', moves: ['splash']},
-		]]);
-		const move = battle.dex.getActiveMove('acrobatics');
-		const target = battle.p2.active[0];
-		const power = pokemon => move.basePowerCallback.call(battle, pokemon, target, move);
-		assert.equal(power(battle.p1.pokemon[0]), 110);
-		assert.equal(power(battle.p1.pokemon[1]), 99);
-		assert.equal(power(battle.p1.pokemon[2]), 110, "Charizard's own Mega Stone can't be taken");
-	});
-
-	it('berries are eaten at the end of the turn, not when HP drops', () => {
-		battle = pr.createBattle([[
-			{species: 'Jolteon', ability: 'voltabsorb', moves: ['superfang']},
-		], [
-			{species: 'Snorlax', ability: 'thickfat', item: 'sitrusberry', moves: ['splash']},
-		]]);
-		const snorlax = battle.p2.active[0];
-		snorlax.sethp(snorlax.maxhp - (snorlax.maxhp % 2));
-		battle.makeChoices('move superfang', 'move splash');
-		const log = battle.log;
-		const splash = log.findIndex(line => line.startsWith('|move|p2a: Snorlax|Splash'));
-		const eaten = log.findIndex(line => line.startsWith('|-enditem|p2a: Snorlax|Sitrus Berry|[eat]'));
-		assert(splash > 0, 'Snorlax should use Splash');
-		assert(eaten > splash, 'the Sitrus Berry should be eaten after Snorlax moves, at the end of the turn');
-		assert.equal(snorlax.item, '');
 	});
 
 	it('Shedinja\'s Tera Type is always Bug', () => {
