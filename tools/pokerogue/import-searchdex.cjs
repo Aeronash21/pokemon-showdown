@@ -66,17 +66,6 @@ function loadSearchDex(dir) {
  * Charizard", "Gigantamax Charizard"). Cosmetic variants (Unown
  * letters, Vivillon patterns...) map to the base species.
  */
-/*
- * -----------------------------------------------------------
- * The fork's own passives (instead of PokeRogue's)
- * -----------------------------------------------------------
- * A Gigantamax form has to hold Max Mushrooms, so an item-based
- * passive does nothing on it.
- */
-const PASSIVE_OVERRIDES = {
-	appletungmax: 'Well-Baked Body', // PokeRogue 1.12.3.0: Harvest
-};
-
 const NAME_OVERRIDES = {
 	'Partner Pikachu': 'Pikachu-Starter',
 	'Own Tempo Rockruff': 'Rockruff-Dusk',
@@ -375,7 +364,7 @@ function writeData({species, version, date}) {
 	const newFormes = {};
 
 	for (const [id, data] of Object.entries(species)) {
-		if (data.passive) passives[id] = PASSIVE_OVERRIDES[id] || data.passive;
+		if (data.passive) passives[id] = data.passive;
 		if (data.eggMoves.length) eggMoves[id] = data.eggMoves;
 		if (Object.keys(data.learnset).length) learnsets[id] = {learnset: data.learnset};
 

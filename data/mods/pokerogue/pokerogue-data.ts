@@ -1152,7 +1152,7 @@ export const PokeRogueData: {
 	"flapple": "No Guard",
 	"flapplegmax": "No Guard",
 	"appletun": "Harvest",
-	"appletungmax": "Well-Baked Body",
+	"appletungmax": "Harvest",
 	"silicobra": "Sand Rush",
 	"sandaconda": "Sand Rush",
 	"sandacondagmax": "Sand Rush",

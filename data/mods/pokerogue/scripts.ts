@@ -78,6 +78,8 @@ const PASSIVE_CHANGES: {[speciesid: string]: string} = {
 	// their Mega Stone or Max Mushrooms.
 	alakazammega: 'Magic Guard',
 	kinglergmax: 'Anger Shell',
+	// (PokéRogue 1.12.3.0: Harvest, which needs a Berry)
+	appletungmax: 'Well-Baked Body',
 	eelektrossmega: 'Electromorphosis',
 	delphoxmega: 'Magic Guard',
 	// PokéRogue balances these around stacks of held items (see ABILITY_CHANGES).
