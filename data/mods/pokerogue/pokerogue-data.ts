@@ -14,8 +14,8 @@ export const PokeRogueData: {
 	/** species ids that are in PokeRogue */
 	species: string[],
 } = {
-	version: "1.12.2.8",
-	date: "2026-11-19",
+	version: "1.12.3.0",
+	date: "2026-12-12",
 	passives: {
 	"bulbasaur": "Grassy Surge",
 	"ivysaur": "Grassy Surge",
@@ -54,7 +54,7 @@ export const PokeRogueData: {
 	"pikachu": "Transistor",
 	"pikachustarter": "Sturdy",
 	"pikachucosplay": "Costar",
-	"pikachurockstar": "Iron Fist",
+	"pikachurockstar": "Steely Spirit",
 	"pikachubelle": "Queenly Majesty",
 	"pikachupopstar": "Misty Surge",
 	"pikachuphd": "Tinted Lens",
@@ -133,7 +133,7 @@ export const PokeRogueData: {
 	"grimer": "Water Absorb",
 	"muk": "Water Absorb",
 	"shellder": "Sturdy",
-	"cloyster": "Ice Scales",
+	"cloyster": "Sturdy",
 	"gastly": "Prankster",
 	"haunter": "Prankster",
 	"gengar": "Levitate",
@@ -197,7 +197,7 @@ export const PokeRogueData: {
 	"aerodactyl": "Intimidate",
 	"aerodactylmega": "Rocky Payload",
 	"snorlax": "Cheek Pouch",
-	"snorlaxgmax": "Ripen",
+	"snorlaxgmax": "Gluttony",
 	"articuno": "Snow Warning",
 	"zapdos": "Drizzle",
 	"moltres": "Drought",
@@ -314,8 +314,8 @@ export const PokeRogueData: {
 	"swinub": "Unaware",
 	"piloswine": "Unaware",
 	"corsola": "Storm Drain",
-	"remoraid": "Simple",
-	"octillery": "Simple",
+	"remoraid": "Special Order",
+	"octillery": "Special Order",
 	"delibird": "Huge Power",
 	"mantine": "Unaware",
 	"skarmory": "Tough Claws",
@@ -596,8 +596,8 @@ export const PokeRogueData: {
 	"finneon": "Water Bubble",
 	"lumineon": "Water Bubble",
 	"mantyke": "Unaware",
-	"snover": "Slush Rush",
-	"abomasnow": "Slush Rush",
+	"snover": "Snow Cloak",
+	"abomasnow": "Snow Cloak",
 	"abomasnowmega": "Grassy Surge",
 	"weavile": "Tough Claws",
 	"magnezone": "Levitate",
@@ -610,7 +610,7 @@ export const PokeRogueData: {
 	"yanmega": "Sheer Force",
 	"leafeon": "Grassy Surge",
 	"glaceon": "Snow Warning",
-	"gliscor": "Toxic Boost",
+	"gliscor": "Tough Claws",
 	"mamoswine": "Slush Rush",
 	"porygonz": "Protean",
 	"gallade": "Neuroforce",
@@ -818,8 +818,8 @@ export const PokeRogueData: {
 	"mandibuzz": "Thick Fat",
 	"heatmor": "Spicy Spray",
 	"durant": "Compound Eyes",
-	"deino": "No Guard",
-	"zweilous": "No Guard",
+	"deino": "Sheer Force",
+	"zweilous": "Sheer Force",
 	"hydreigon": "Parental Bond",
 	"larvesta": "Flash Fire",
 	"volcarona": "Flash Fire",
@@ -835,8 +835,8 @@ export const PokeRogueData: {
 	"landorus": "Storm Drain",
 	"landorustherian": "Storm Drain",
 	"kyurem": "Snow Warning",
-	"kyuremblack": "Hadron Engine",
-	"kyuremwhite": "Orichalcum Pulse",
+	"kyuremblack": "Snow Warning",
+	"kyuremwhite": "Snow Warning",
 	"keldeo": "Grim Neigh",
 	"keldeoresolute": "Grim Neigh",
 	"meloetta": "Punk Rock",
@@ -932,9 +932,9 @@ export const PokeRogueData: {
 	"inkay": "Gooey",
 	"malamar": "Psychic Surge",
 	"malamarmega": "Psychic Surge",
-	"binacle": "Sap Sipper",
-	"barbaracle": "Sap Sipper",
-	"barbaraclemega": "No Guard",
+	"binacle": "Compound Eyes",
+	"barbaracle": "Compound Eyes",
+	"barbaraclemega": "Compound Eyes",
 	"skrelp": "Water Bubble",
 	"dragalge": "Toxic Chain",
 	"dragalgemega": "Adaptability",
@@ -1151,8 +1151,8 @@ export const PokeRogueData: {
 	"applin": "Sturdy",
 	"flapple": "No Guard",
 	"flapplegmax": "No Guard",
-	"appletun": "Well-Baked Body",
-	"appletungmax": "Well-Baked Body",
+	"appletun": "Harvest",
+	"appletungmax": "Harvest",
 	"silicobra": "Sand Rush",
 	"sandaconda": "Sand Rush",
 	"sandacondagmax": "Sand Rush",
@@ -1170,9 +1170,9 @@ export const PokeRogueData: {
 	"centiskorchgmax": "Hustle",
 	"clobbopus": "Water Bubble",
 	"grapploct": "Water Bubble",
-	"sinistea": "Water Absorb",
+	"sinistea": "Sturdy",
 	"sinisteaantique": "Sturdy",
-	"polteageist": "Water Absorb",
+	"polteageist": "Sturdy",
 	"polteageistantique": "Sturdy",
 	"hatenna": "Fairy Aura",
 	"hattrem": "Fairy Aura",
@@ -1240,7 +1240,7 @@ export const PokeRogueData: {
 	"regidrago": "Multiscale",
 	"glastrier": "Filter",
 	"spectrier": "Dazzling",
-	"calyrex": "Harvest",
+	"calyrex": "Battle Bond",
 	"calyrexice": "Filter",
 	"calyrexshadow": "Dazzling",
 	"wyrdeer": "Speed Boost",
@@ -1337,9 +1337,9 @@ export const PokeRogueData: {
 	"tatsugiri": "Friend Guard",
 	"tatsugiridroopy": "Friend Guard",
 	"tatsugiristretchy": "Friend Guard",
-	"tatsugiricurlymega": "Parental Bond",
-	"tatsugiridroopymega": "Parental Bond",
-	"tatsugiristretchymega": "Parental Bond",
+	"tatsugiricurlymega": "Supreme Overlord",
+	"tatsugiridroopymega": "Supreme Overlord",
+	"tatsugiristretchymega": "Supreme Overlord",
 	"annihilape": "Iron Fist",
 	"clodsire": "Thick Fat",
 	"farigiraf": "Parental Bond",
@@ -1426,7 +1426,7 @@ export const PokeRogueData: {
 	"meowthgalar": "Unburden",
 	"ponytagalar": "Chilling Neigh",
 	"rapidashgalar": "Chilling Neigh",
-	"slowpokegalar": "Oblivious",
+	"slowpokegalar": "Lingering Aroma",
 	"slowbrogalar": "Neuroforce",
 	"farfetchdgalar": "Stakeout",
 	"weezinggalar": "Parental Bond",
@@ -2330,13 +2330,13 @@ export const PokeRogueData: {
 		"Power-Up Punch",
 		"Trailblaze",
 		"Covet",
-		"Seismic Toss"
+		"Storm Throw"
 	],
 	"kangaskhanmega": [
 		"Power-Up Punch",
 		"Trailblaze",
 		"Covet",
-		"Seismic Toss"
+		"Storm Throw"
 	],
 	"horsea": [
 		"Snipe Shot",
@@ -3252,13 +3252,13 @@ export const PokeRogueData: {
 	],
 	"remoraid": [
 		"Water Shuriken",
-		"Take Heart",
+		"Electro Shot",
 		"Shell Side Arm",
 		"Bouncy Bubble"
 	],
 	"octillery": [
 		"Water Shuriken",
-		"Take Heart",
+		"Electro Shot",
 		"Shell Side Arm",
 		"Bouncy Bubble"
 	],
@@ -3337,7 +3337,7 @@ export const PokeRogueData: {
 	"smeargle": [
 		"Conversion",
 		"Burning Bulwark",
-		"Salt Cure",
+		"Nature's Madness",
 		"Dark Void"
 	],
 	"tyrogue": [
@@ -4014,9 +4014,9 @@ export const PokeRogueData: {
 	],
 	"zangoose": [
 		"Fake Out",
-		"Headlong Rush",
+		"U-turn",
 		"Dire Claw",
-		"Extreme Speed"
+		"Headlong Rush"
 	],
 	"seviper": [
 		"Ice Beam",
@@ -4710,15 +4710,15 @@ export const PokeRogueData: {
 	],
 	"drifloon": [
 		"Psycho Shift",
-		"Mind Blown",
+		"Aeroblast",
 		"Calm Mind",
-		"Oblivion Wing"
+		"Mind Blown"
 	],
 	"drifblim": [
 		"Psycho Shift",
-		"Mind Blown",
+		"Aeroblast",
 		"Calm Mind",
-		"Oblivion Wing"
+		"Mind Blown"
 	],
 	"buneary": [
 		"Lovely Kiss",
@@ -4910,13 +4910,13 @@ export const PokeRogueData: {
 		"Dire Claw",
 		"Triple Axel",
 		"Thunderous Kick",
-		"Victory Dance"
+		"Surging Strikes"
 	],
 	"toxicroak": [
 		"Dire Claw",
 		"Triple Axel",
 		"Thunderous Kick",
-		"Victory Dance"
+		"Surging Strikes"
 	],
 	"carnivine": [
 		"Strength Sap",
@@ -5117,7 +5117,7 @@ export const PokeRogueData: {
 		"Electro Drift"
 	],
 	"uxie": [
-		"Lumina Crash",
+		"Sparkly Swirl",
 		"Aura Sphere",
 		"Recover",
 		"Tail Glow"
@@ -5730,19 +5730,19 @@ export const PokeRogueData: {
 	],
 	"darumaka": [
 		"Drain Punch",
-		"Zippy Zap",
+		"Thunder Punch",
 		"Headlong Rush",
 		"Pyro Ball"
 	],
 	"darmanitan": [
 		"Drain Punch",
-		"Zippy Zap",
+		"Thunder Punch",
 		"Headlong Rush",
 		"Pyro Ball"
 	],
 	"darmanitanzen": [
 		"Drain Punch",
-		"Zippy Zap",
+		"Thunder Punch",
 		"Headlong Rush",
 		"Pyro Ball"
 	],
@@ -5843,15 +5843,15 @@ export const PokeRogueData: {
 		"Gigaton Hammer"
 	],
 	"zorua": [
-		"Malignant Chain",
+		"Sludge Wave",
 		"Moonblast",
-		"Secret Sword",
+		"Aura Sphere",
 		"Fiery Wrath"
 	],
 	"zoroark": [
-		"Malignant Chain",
+		"Sludge Wave",
 		"Moonblast",
-		"Secret Sword",
+		"Aura Sphere",
 		"Fiery Wrath"
 	],
 	"minccino": [
@@ -5885,21 +5885,21 @@ export const PokeRogueData: {
 		"Lumina Crash"
 	],
 	"solosis": [
-		"Mist Ball",
+		"Luster Purge",
 		"Speed Swap",
-		"Flamethrower",
+		"Aura Sphere",
 		"Light of Ruin"
 	],
 	"duosion": [
-		"Mist Ball",
+		"Luster Purge",
 		"Speed Swap",
-		"Flamethrower",
+		"Aura Sphere",
 		"Light of Ruin"
 	],
 	"reuniclus": [
-		"Mist Ball",
+		"Luster Purge",
 		"Speed Swap",
-		"Flamethrower",
+		"Aura Sphere",
 		"Light of Ruin"
 	],
 	"ducklett": [
@@ -6001,13 +6001,13 @@ export const PokeRogueData: {
 	"foongus": [
 		"Pollen Puff",
 		"Parting Shot",
-		"Foul Play",
+		"Acid Spray",
 		"Sappy Seed"
 	],
 	"amoonguss": [
 		"Pollen Puff",
 		"Parting Shot",
-		"Foul Play",
+		"Acid Spray",
 		"Sappy Seed"
 	],
 	"frillish": [
@@ -6023,7 +6023,7 @@ export const PokeRogueData: {
 		"Steam Eruption"
 	],
 	"alomomola": [
-		"Flip Turn",
+		"Scald",
 		"Lovely Kiss",
 		"Freezy Frost",
 		"Revival Blessing"
@@ -6527,21 +6527,21 @@ export const PokeRogueData: {
 		"Extreme Speed"
 	],
 	"fletchling": [
-		"Drill Run",
+		"Bulk Up",
 		"Burning Bulwark",
-		"Head Smash",
+		"High Jump Kick",
 		"Volt Tackle"
 	],
 	"fletchinder": [
-		"Drill Run",
+		"Bulk Up",
 		"Burning Bulwark",
-		"Head Smash",
+		"High Jump Kick",
 		"Volt Tackle"
 	],
 	"talonflame": [
-		"Drill Run",
+		"Bulk Up",
 		"Burning Bulwark",
-		"Head Smash",
+		"High Jump Kick",
 		"Volt Tackle"
 	],
 	"scatterbug": [
@@ -7885,7 +7885,7 @@ export const PokeRogueData: {
 	"nihilego": [
 		"Strength Sap",
 		"Malignant Chain",
-		"Earth Power",
+		"Giga Drain",
 		"Quiver Dance"
 	],
 	"buzzwole": [
@@ -8966,13 +8966,13 @@ export const PokeRogueData: {
 		"Knock Off",
 		"Fell Stinger",
 		"Attack Order",
-		"Wicked Blow"
+		"Shift Gear"
 	],
 	"lokix": [
 		"Knock Off",
 		"Fell Stinger",
 		"Attack Order",
-		"Wicked Blow"
+		"Shift Gear"
 	],
 	"pawmi": [
 		"Drain Punch",
@@ -9373,38 +9373,38 @@ export const PokeRogueData: {
 	"tatsugiri": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"tatsugiridroopy": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"tatsugiristretchy": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"tatsugiricurlymega": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"tatsugiridroopymega": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"tatsugiristretchymega": [
 		"Sludge Bomb",
 		"Decorate",
-		"Core Enforcer",
-		"Fillet Away"
+		"Scald",
+		"Core Enforcer"
 	],
 	"annihilape": [
 		"Drain Punch",
@@ -9498,7 +9498,7 @@ export const PokeRogueData: {
 	],
 	"ironjugulis": [
 		"Fiery Wrath",
-		"Roost",
+		"Thunderbolt",
 		"Nasty Plot",
 		"Oblivion Wing"
 	],
@@ -9734,7 +9734,7 @@ export const PokeRogueData: {
 		"Nasty Plot",
 		"Flamethrower",
 		"Morning Sun",
-		"Electro Drift"
+		"Wildbolt Storm"
 	],
 	"ironboulder": [
 		"Psyblade",
@@ -10086,13 +10086,13 @@ export const PokeRogueData: {
 	],
 	"zoruahisui": [
 		"Moonblast",
-		"Secret Sword",
+		"Aura Sphere",
 		"Parting Shot",
 		"Blood Moon"
 	],
 	"zoroarkhisui": [
 		"Moonblast",
-		"Secret Sword",
+		"Aura Sphere",
 		"Parting Shot",
 		"Blood Moon"
 	],
@@ -10153,8 +10153,8 @@ export const PokeRogueData: {
 	"ursalunabloodmoon": [
 		"Nasty Plot",
 		"Rock Polish",
-		"Sandsear Storm",
-		"Boomburst"
+		"Moongeist Beam",
+		"Sandsear Storm"
 	]
 },
 	species: [

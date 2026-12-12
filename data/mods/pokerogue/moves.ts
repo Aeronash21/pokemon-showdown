@@ -1,4 +1,32 @@
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
+	// Pokémon Champions Regulation M-D (PokéRogue 1.12.3.0)
+	screech: {
+		inherit: true,
+		accuracy: 100,
+	},
+	rockslide: {
+		inherit: true,
+		accuracy: 95,
+		secondary: {
+			chance: 20,
+			volatileStatus: 'flinch',
+		},
+		desc: "Has a 20% chance to make the target flinch.",
+		shortDesc: "20% chance to make the foe(s) flinch.",
+	},
+	steelwing: {
+		inherit: true,
+		accuracy: 100,
+	},
+	metalsound: {
+		inherit: true,
+		accuracy: 100,
+	},
+	frostbreath: {
+		inherit: true,
+		accuracy: 100,
+	},
+
 	// Pre-nerf (Gen 4-6) Dark Void: 80% accurate (Gen 7+: 50%), and any Pokémon
 	// that has it can use it (Gengar, Hypno, Meowstic...), not just Darkrai.
 	darkvoid: {

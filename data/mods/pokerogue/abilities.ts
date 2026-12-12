@@ -154,6 +154,36 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		isNonstandard: null,
 	},
 
+	// Pokémon Champions Regulation M-D (PokéRogue 1.12.3.0):
+	// Special Order: Mega Tatsugiri's ability (and Remoraid's and Octillery's passive).
+	specialorder: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	// Toxic Boost: physical attacks 2x while poisoned (not 1.5x).
+	toxicboost: {
+		inherit: true,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+				return this.chainModify(2);
+			}
+		},
+		desc: "While this Pokemon is poisoned, the power of its physical attacks is doubled.",
+		shortDesc: "While this Pokemon is poisoned, its physical attacks have 2x power.",
+	},
+	// Stalwart: its moves also bypass the target's Substitute.
+	stalwart: {
+		inherit: true,
+		onModifyMove(move) {
+			// most of the implementation is in Battle#getTarget
+			move.tracksTarget = move.target !== 'scripted';
+			move.flags = {...move.flags, bypasssub: 1};
+		},
+		desc: "This Pokemon's moves cannot be redirected to a different target by any effect, and they bypass " +
+			"the target's substitute.",
+		shortDesc: "This Pokemon's moves cannot be redirected, and bypass Substitute.",
+	},
+
 	// PokéRogue's own changes:
 
 	// Comatose counts as a status condition for Guts, Marvel Scale and Quick

@@ -301,6 +301,7 @@
 					"Trick",
 					"Will-O-Wisp",
 					"Aura Sphere",
+					"Frost Breath",
 					"Parting Shot",
 					"Protect"
 				],
@@ -312,9 +313,10 @@
 					"Poison"
 				],
 				"required": [
-					"Aura Sphere"
+					"Aura Sphere",
+					"Frost Breath"
 				],
-				"level": 77
+				"level": 76
 			},
 			{
 				"role": "Setup Sweeper",
@@ -325,6 +327,7 @@
 					"Substitute",
 					"Will-O-Wisp",
 					"Aura Sphere",
+					"Frost Breath",
 					"Protect"
 				],
 				"abilities": [
@@ -336,7 +339,8 @@
 				],
 				"required": [
 					"Protect",
-					"Aura Sphere"
+					"Aura Sphere",
+					"Frost Breath"
 				],
 				"level": 77
 			}
@@ -1453,7 +1457,7 @@
 		]
 	},
 	"appletungmax": {
-		"level": 90,
+		"level": 91,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1477,7 +1481,7 @@
 				"required": [
 					"Core Enforcer"
 				],
-				"level": 90
+				"level": 91
 			}
 		]
 	},
@@ -2021,15 +2025,37 @@
 		]
 	},
 	"tatsugiricurlymega": {
-		"level": 79,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Offensive Protect",
 				"movepool": [
 					"Icy Wind",
+					"Muddy Water",
 					"Protect",
 					"Core Enforcer",
-					"Hydro Pump",
+					"Sludge Bomb"
+				],
+				"abilities": [
+					"Commander",
+					"Storm Drain"
+				],
+				"teraTypes": [
+					"Dragon",
+					"Water"
+				],
+				"required": [
+					"Core Enforcer"
+				],
+				"level": 81
+			},
+			{
+				"role": "Doubles Setup Sweeper",
+				"movepool": [
+					"Muddy Water",
+					"Nasty Plot",
+					"Protect",
+					"Core Enforcer",
 					"Sludge Bomb"
 				],
 				"abilities": [
@@ -2042,46 +2068,44 @@
 				],
 				"required": [
 					"Core Enforcer",
-					"Hydro Pump"
+					"Protect"
 				],
-				"level": 79
-			},
-			{
-				"role": "Doubles Setup Sweeper",
-				"movepool": [
-					"Protect",
-					"Core Enforcer",
-					"Hydro Pump",
-					"Sludge Bomb",
-					"Fillet Away"
-				],
-				"abilities": [
-					"Commander",
-					"Storm Drain"
-				],
-				"teraTypes": [
-					"Dragon",
-					"Water"
-				],
-				"required": [
-					"Fillet Away",
-					"Core Enforcer",
-					"Hydro Pump"
-				],
-				"level": 78
+				"level": 80
 			}
 		]
 	},
 	"tatsugiridroopymega": {
-		"level": 79,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Offensive Protect",
 				"movepool": [
 					"Icy Wind",
+					"Muddy Water",
 					"Protect",
 					"Core Enforcer",
-					"Hydro Pump",
+					"Sludge Bomb"
+				],
+				"abilities": [
+					"Commander",
+					"Storm Drain"
+				],
+				"teraTypes": [
+					"Dragon",
+					"Water"
+				],
+				"required": [
+					"Core Enforcer"
+				],
+				"level": 81
+			},
+			{
+				"role": "Doubles Setup Sweeper",
+				"movepool": [
+					"Muddy Water",
+					"Nasty Plot",
+					"Protect",
+					"Core Enforcer",
 					"Sludge Bomb"
 				],
 				"abilities": [
@@ -2094,46 +2118,44 @@
 				],
 				"required": [
 					"Core Enforcer",
-					"Hydro Pump"
+					"Protect"
 				],
-				"level": 79
-			},
-			{
-				"role": "Doubles Setup Sweeper",
-				"movepool": [
-					"Protect",
-					"Core Enforcer",
-					"Hydro Pump",
-					"Sludge Bomb",
-					"Fillet Away"
-				],
-				"abilities": [
-					"Commander",
-					"Storm Drain"
-				],
-				"teraTypes": [
-					"Dragon",
-					"Water"
-				],
-				"required": [
-					"Fillet Away",
-					"Core Enforcer",
-					"Hydro Pump"
-				],
-				"level": 78
+				"level": 80
 			}
 		]
 	},
 	"tatsugiristretchymega": {
-		"level": 79,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Offensive Protect",
 				"movepool": [
 					"Icy Wind",
+					"Muddy Water",
 					"Protect",
 					"Core Enforcer",
-					"Hydro Pump",
+					"Sludge Bomb"
+				],
+				"abilities": [
+					"Commander",
+					"Storm Drain"
+				],
+				"teraTypes": [
+					"Dragon",
+					"Water"
+				],
+				"required": [
+					"Core Enforcer"
+				],
+				"level": 81
+			},
+			{
+				"role": "Doubles Setup Sweeper",
+				"movepool": [
+					"Muddy Water",
+					"Nasty Plot",
+					"Protect",
+					"Core Enforcer",
 					"Sludge Bomb"
 				],
 				"abilities": [
@@ -2146,33 +2168,59 @@
 				],
 				"required": [
 					"Core Enforcer",
-					"Hydro Pump"
+					"Protect"
 				],
-				"level": 79
-			},
+				"level": 80
+			}
+		]
+	},
+	"revavroom": {
+		"level": 82,
+		"sets": [
 			{
-				"role": "Doubles Setup Sweeper",
+				"role": "Offensive Protect",
 				"movepool": [
+					"Iron Head",
 					"Protect",
-					"Core Enforcer",
-					"Hydro Pump",
-					"Sludge Bomb",
-					"Fillet Away"
+					"Noxious Torque",
+					"Combat Torque",
+					"U-turn"
 				],
 				"abilities": [
-					"Commander",
-					"Storm Drain"
+					"Filter"
 				],
 				"teraTypes": [
-					"Dragon",
+					"Flying",
 					"Water"
 				],
 				"required": [
-					"Fillet Away",
-					"Core Enforcer",
-					"Hydro Pump"
+					"Noxious Torque",
+					"Combat Torque"
 				],
-				"level": 78
+				"level": 82
+			},
+			{
+				"role": "Doubles Fast Attacker",
+				"movepool": [
+					"High Horsepower",
+					"Iron Head",
+					"Protect",
+					"Shift Gear",
+					"Noxious Torque",
+					"Combat Torque",
+					"U-turn"
+				],
+				"abilities": [
+					"Filter"
+				],
+				"teraTypes": [
+					"Ground"
+				],
+				"required": [
+					"Noxious Torque",
+					"Combat Torque"
+				],
+				"level": 82
 			}
 		]
 	},
@@ -3926,9 +3974,9 @@
 					"Encore",
 					"Grass Knot",
 					"Hydro Pump",
-					"Ice Beam",
 					"Icy Wind",
 					"Protect",
+					"Frost Breath",
 					"Mystical Power",
 					"Surf"
 				],
@@ -3941,6 +3989,7 @@
 					"Water"
 				],
 				"required": [
+					"Frost Breath",
 					"Mystical Power"
 				],
 				"level": 90
@@ -4667,11 +4716,11 @@
 				"role": "Doubles Wallbreaker",
 				"movepool": [
 					"Fire Blast",
-					"Ice Beam",
 					"Psychic",
 					"Scald",
 					"Trick Room",
 					"Splishy Splash",
+					"Frost Breath",
 					"Shed Tail",
 					"Protect"
 				],
@@ -4685,7 +4734,8 @@
 				],
 				"required": [
 					"Splishy Splash",
-					"Shed Tail"
+					"Shed Tail",
+					"Frost Breath"
 				],
 				"level": 84
 			}
@@ -4948,7 +4998,7 @@
 		]
 	},
 	"cloyster": {
-		"level": 85,
+		"level": 86,
 		"sets": [
 			{
 				"role": "Doubles Setup Sweeper",
@@ -4974,7 +5024,7 @@
 					"Rock Blast",
 					"Bullet Seed"
 				],
-				"level": 85
+				"level": 86
 			}
 		]
 	},
@@ -5692,7 +5742,6 @@
 				"movepool": [
 					"Body Slam",
 					"Fake Out",
-					"Seismic Toss",
 					"Sucker Punch",
 					"Bite",
 					"Protect",
@@ -5717,7 +5766,7 @@
 					"Return",
 					"Sucker Punch",
 					"Bite",
-					"Brick Break",
+					"Storm Throw",
 					"Trailblaze",
 					"Protect"
 				],
@@ -5731,9 +5780,9 @@
 				],
 				"required": [
 					"Protect",
-					"Trailblaze"
+					"Storm Throw"
 				],
-				"level": 71
+				"level": 68
 			}
 		]
 	},
@@ -8894,11 +8943,11 @@
 				"role": "Doubles Wallbreaker",
 				"movepool": [
 					"Fire Blast",
-					"Ice Beam",
 					"Psychic",
 					"Scald",
 					"Trick Room",
 					"Splishy Splash",
+					"Frost Breath",
 					"Shed Tail",
 					"Protect"
 				],
@@ -8911,7 +8960,8 @@
 				],
 				"required": [
 					"Splishy Splash",
-					"Shed Tail"
+					"Shed Tail",
+					"Frost Breath"
 				],
 				"level": 84
 			}
@@ -9839,7 +9889,7 @@
 		]
 	},
 	"octillery": {
-		"level": 89,
+		"level": 88,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -9862,7 +9912,7 @@
 				"required": [
 					"Water Shuriken"
 				],
-				"level": 89
+				"level": 88
 			},
 			{
 				"role": "Bulky Attacker",
@@ -9885,32 +9935,7 @@
 				"required": [
 					"Water Shuriken"
 				],
-				"level": 89
-			},
-			{
-				"role": "Doubles Setup Sweeper",
-				"movepool": [
-					"Fire Blast",
-					"Gunk Shot",
-					"Hydro Pump",
-					"Ice Beam",
-					"Take Heart",
-					"Water Shuriken",
-					"Protect",
-					"Surf"
-				],
-				"abilities": [
-					"Sniper"
-				],
-				"teraTypes": [
-					"Poison"
-				],
-				"required": [
-					"Take Heart",
-					"Protect",
-					"Water Shuriken"
-				],
-				"level": 86
+				"level": 88
 			}
 		]
 	},
@@ -10464,8 +10489,7 @@
 					"No Retreat",
 					"Population Bomb",
 					"Spiky Shield",
-					"Burning Bulwark",
-					"Salt Cure"
+					"Burning Bulwark"
 				],
 				"abilities": [
 					"Technician"
@@ -10475,8 +10499,7 @@
 				],
 				"required": [
 					"Burning Bulwark",
-					"Spiky Shield",
-					"Salt Cure"
+					"Spiky Shield"
 				],
 				"level": 98
 			},
@@ -10655,6 +10678,7 @@
 					"Shadow Ball",
 					"Volt Switch",
 					"Electro Drift",
+					"Frost Breath",
 					"Discharge"
 				],
 				"abilities": [
@@ -10664,7 +10688,8 @@
 					"Water"
 				],
 				"required": [
-					"Electro Drift"
+					"Electro Drift",
+					"Frost Breath"
 				],
 				"level": 78
 			},
@@ -10697,6 +10722,7 @@
 					"Volt Switch",
 					"Nasty Plot",
 					"Electro Drift",
+					"Frost Breath",
 					"Discharge"
 				],
 				"abilities": [
@@ -12487,8 +12513,8 @@
 					"Volt Switch",
 					"Heat Wave",
 					"Electro Drift",
-					"Protect",
-					"Frost Breath"
+					"Frost Breath",
+					"Protect"
 				],
 				"abilities": [
 					"Lightning Rod"
@@ -12498,7 +12524,8 @@
 				],
 				"required": [
 					"Electro Drift",
-					"Heat Wave"
+					"Heat Wave",
+					"Frost Breath"
 				],
 				"level": 84
 			},
@@ -12509,6 +12536,7 @@
 					"Nasty Plot",
 					"Heat Wave",
 					"Electro Drift",
+					"Frost Breath",
 					"Protect"
 				],
 				"abilities": [
@@ -12535,8 +12563,8 @@
 					"Volt Switch",
 					"Heat Wave",
 					"Electro Drift",
-					"Protect",
-					"Frost Breath"
+					"Frost Breath",
+					"Protect"
 				],
 				"abilities": [
 					"Static",
@@ -12548,7 +12576,8 @@
 				],
 				"required": [
 					"Electro Drift",
-					"Heat Wave"
+					"Heat Wave",
+					"Frost Breath"
 				],
 				"level": 76
 			},
@@ -12559,6 +12588,7 @@
 					"Nasty Plot",
 					"Heat Wave",
 					"Electro Drift",
+					"Frost Breath",
 					"Protect"
 				],
 				"abilities": [
@@ -13291,8 +13321,9 @@
 					"Feint",
 					"Knock Off",
 					"Protect",
-					"Headlong Rush",
+					"U-turn",
 					"Dire Claw",
+					"Headlong Rush",
 					"Fake Out"
 				],
 				"abilities": [
@@ -13315,8 +13346,9 @@
 					"Knock Off",
 					"Protect",
 					"Fake Out",
-					"Headlong Rush",
-					"Dire Claw"
+					"U-turn",
+					"Dire Claw",
+					"Headlong Rush"
 				],
 				"abilities": [
 					"Toxic Boost"
@@ -13326,10 +13358,10 @@
 					"Normal"
 				],
 				"required": [
-					"Fake Out",
-					"Headlong Rush"
+					"Headlong Rush",
+					"Fake Out"
 				],
-				"level": 84
+				"level": 83
 			}
 		]
 	},
@@ -16356,7 +16388,7 @@
 					"Shadow Ball",
 					"Strength Sap",
 					"Calm Mind",
-					"Oblivion Wing",
+					"Aeroblast",
 					"Mind Blown",
 					"Protect"
 				],
@@ -16370,7 +16402,7 @@
 				],
 				"required": [
 					"Calm Mind",
-					"Oblivion Wing",
+					"Aeroblast",
 					"Protect"
 				],
 				"level": 81
@@ -16386,7 +16418,7 @@
 					"Close Combat",
 					"Healing Wish",
 					"Triple Axel",
-					"Return",
+					"Frustration",
 					"Fake Out",
 					"Wicked Blow",
 					"Protect"
@@ -16398,7 +16430,7 @@
 					"Normal"
 				],
 				"required": [
-					"Return",
+					"Frustration",
 					"Wicked Blow",
 					"Fake Out"
 				],
@@ -16410,7 +16442,7 @@
 					"Close Combat",
 					"Triple Axel",
 					"U-turn",
-					"Return",
+					"Frustration",
 					"Fake Out",
 					"Wicked Blow",
 					"Protect"
@@ -16422,7 +16454,7 @@
 					"Normal"
 				],
 				"required": [
-					"Return",
+					"Frustration",
 					"Wicked Blow",
 					"Fake Out"
 				],
@@ -16455,7 +16487,7 @@
 					"Close Combat",
 					"Triple Axel",
 					"Swords Dance",
-					"Return",
+					"Frustration",
 					"Fake Out",
 					"Wicked Blow",
 					"Protect"
@@ -16468,7 +16500,7 @@
 				],
 				"required": [
 					"Swords Dance",
-					"Return",
+					"Frustration",
 					"Protect"
 				],
 				"level": 90
@@ -17297,7 +17329,8 @@
 					"Gunk Shot",
 					"Protect",
 					"Sucker Punch",
-					"Triple Axel"
+					"Triple Axel",
+					"Surging Strikes"
 				],
 				"abilities": [
 					"Dry Skin"
@@ -17319,8 +17352,9 @@
 					"Gunk Shot",
 					"Protect",
 					"Sucker Punch",
+					"Swords Dance",
 					"Triple Axel",
-					"Victory Dance"
+					"Surging Strikes"
 				],
 				"abilities": [
 					"Dry Skin"
@@ -17331,7 +17365,6 @@
 					"Poison"
 				],
 				"required": [
-					"Victory Dance",
 					"Protect",
 					"Triple Axel"
 				],
@@ -17700,7 +17733,7 @@
 					"Shore Up",
 					"Earthquake"
 				],
-				"level": 78
+				"level": 79
 			},
 			{
 				"role": "Doubles Wallbreaker",
@@ -18090,17 +18123,18 @@
 		]
 	},
 	"gliscor": {
-		"level": 80,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Bulky Protect",
 				"movepool": [
 					"Dual Wingbeat",
+					"High Horsepower",
 					"Knock Off",
 					"Tailwind",
 					"Toxic",
 					"Toxic Spikes",
-					"Earthquake",
+					"Leech Life",
 					"Baneful Bunker",
 					"Mighty Cleave"
 				],
@@ -18111,18 +18145,19 @@
 					"Water"
 				],
 				"required": [
-					"Earthquake",
-					"Baneful Bunker"
+					"Baneful Bunker",
+					"Mighty Cleave"
 				],
-				"level": 80
+				"level": 78
 			},
 			{
 				"role": "Doubles Bulky Setup",
 				"movepool": [
 					"Earthquake",
-					"Facade",
 					"Swords Dance",
+					"Double-Edge",
 					"Dual Wingbeat",
+					"Leech Life",
 					"Baneful Bunker",
 					"Mighty Cleave"
 				],
@@ -18137,7 +18172,7 @@
 					"Baneful Bunker",
 					"Mighty Cleave"
 				],
-				"level": 80
+				"level": 78
 			}
 		]
 	},
@@ -18756,6 +18791,7 @@
 					"Knock Off",
 					"Tail Glow",
 					"Psychic",
+					"Sparkly Swirl",
 					"Aura Sphere",
 					"Recover",
 					"Protect"
@@ -19385,10 +19421,10 @@
 			{
 				"role": "Bulky Protect",
 				"movepool": [
-					"Ice Beam",
 					"Protect",
 					"Scald",
 					"Tail Glow",
+					"Frost Breath",
 					"Helping Hand",
 					"Icy Wind"
 				],
@@ -19405,11 +19441,11 @@
 				"role": "Doubles Bulky Setup",
 				"movepool": [
 					"Energy Ball",
-					"Ice Beam",
 					"Protect",
 					"Scald",
 					"Tail Glow",
-					"Splishy Splash"
+					"Splishy Splash",
+					"Frost Breath"
 				],
 				"abilities": [
 					"Hydration"
@@ -19419,7 +19455,8 @@
 				],
 				"required": [
 					"Splishy Splash",
-					"Protect"
+					"Protect",
+					"Frost Breath"
 				],
 				"level": 74
 			}
@@ -22019,7 +22056,6 @@
 					"U-turn",
 					"Headlong Rush",
 					"Pyro Ball",
-					"Zippy Zap",
 					"Protect"
 				],
 				"abilities": [
@@ -22472,8 +22508,8 @@
 					"Flamethrower",
 					"Protect",
 					"Fiery Wrath",
-					"Secret Sword",
-					"Malignant Chain"
+					"Aura Sphere",
+					"Sludge Wave"
 				],
 				"abilities": [
 					"Illusion"
@@ -22483,8 +22519,8 @@
 				],
 				"required": [
 					"Fiery Wrath",
-					"Secret Sword",
-					"Malignant Chain"
+					"Aura Sphere",
+					"Sludge Wave"
 				],
 				"level": 78
 			},
@@ -22494,10 +22530,9 @@
 					"Flamethrower",
 					"Knock Off",
 					"Protect",
-					"Secret Sword",
-					"Malignant Chain",
-					"Moonblast",
-					"Fiery Wrath"
+					"Aura Sphere",
+					"Sludge Wave",
+					"Moonblast"
 				],
 				"abilities": [
 					"Illusion"
@@ -22506,8 +22541,8 @@
 					"Poison"
 				],
 				"required": [
-					"Secret Sword",
-					"Malignant Chain",
+					"Aura Sphere",
+					"Sludge Wave",
 					"Moonblast"
 				],
 				"level": 80
@@ -22524,7 +22559,7 @@
 					"Flamethrower",
 					"Nasty Plot",
 					"Protect",
-					"Secret Sword",
+					"Aura Sphere",
 					"Blood Moon",
 					"Parting Shot",
 					"Hyper Voice"
@@ -22537,7 +22572,7 @@
 				],
 				"required": [
 					"Blood Moon",
-					"Secret Sword"
+					"Aura Sphere"
 				],
 				"level": 77
 			},
@@ -22645,13 +22680,12 @@
 			{
 				"role": "Doubles Wallbreaker",
 				"movepool": [
-					"Focus Blast",
 					"Protect",
 					"Shadow Ball",
 					"Trick Room",
+					"Aura Sphere",
 					"Expanding Force",
-					"Mist Ball",
-					"Flamethrower",
+					"Luster Purge",
 					"Light of Ruin"
 				],
 				"abilities": [
@@ -22662,7 +22696,8 @@
 				],
 				"required": [
 					"Expanding Force",
-					"Mist Ball"
+					"Aura Sphere",
+					"Luster Purge"
 				],
 				"level": 81
 			}
@@ -24930,7 +24965,7 @@
 		]
 	},
 	"kyuremblack": {
-		"level": 71,
+		"level": 70,
 		"sets": [
 			{
 				"role": "Offensive Protect",
@@ -24951,7 +24986,7 @@
 					"Glacial Lance",
 					"Dragon Darts"
 				],
-				"level": 71
+				"level": 70
 			},
 			{
 				"role": "Doubles Setup Sweeper",
@@ -24973,7 +25008,7 @@
 					"Glacial Lance",
 					"Dragon Darts"
 				],
-				"level": 71
+				"level": 70
 			}
 		]
 	},
@@ -24985,9 +25020,9 @@
 				"movepool": [
 					"Earth Power",
 					"Fusion Flare",
-					"Ice Beam",
 					"Protect",
-					"Dragon Energy"
+					"Dragon Energy",
+					"Blizzard"
 				],
 				"abilities": [
 					"Turboblaze"
@@ -24996,7 +25031,8 @@
 					"Fire"
 				],
 				"required": [
-					"Dragon Energy"
+					"Dragon Energy",
+					"Blizzard"
 				],
 				"level": 69
 			},
@@ -25027,10 +25063,10 @@
 				"movepool": [
 					"Earth Power",
 					"Fusion Flare",
-					"Ice Beam",
 					"Protect",
 					"No Retreat",
-					"Dragon Energy"
+					"Dragon Energy",
+					"Blizzard"
 				],
 				"abilities": [
 					"Turboblaze"
@@ -25041,7 +25077,7 @@
 				"required": [
 					"No Retreat",
 					"Dragon Energy",
-					"Protect"
+					"Blizzard"
 				],
 				"level": 69
 			}
@@ -25690,7 +25726,7 @@
 					"Will-O-Wisp",
 					"Flare Blitz",
 					"Burning Bulwark",
-					"Head Smash",
+					"High Jump Kick",
 					"Volt Tackle"
 				],
 				"abilities": [
@@ -25703,7 +25739,7 @@
 				"required": [
 					"Flare Blitz",
 					"Burning Bulwark",
-					"Head Smash"
+					"Volt Tackle"
 				],
 				"level": 79
 			}
@@ -26603,14 +26639,14 @@
 		]
 	},
 	"barbaracle": {
-		"level": 77,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
 				"movepool": [
+					"Cross Chop",
 					"Earthquake",
 					"Shell Smash",
-					"Close Combat",
 					"Crabhammer",
 					"Mighty Cleave",
 					"Meteor Mash",
@@ -26628,7 +26664,7 @@
 					"Mighty Cleave",
 					"Protect"
 				],
-				"level": 77
+				"level": 78
 			}
 		]
 	},
@@ -31581,7 +31617,7 @@
 		]
 	},
 	"nihilego": {
-		"level": 73,
+		"level": 74,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -31589,9 +31625,9 @@
 					"Power Gem",
 					"Stealth Rock",
 					"Toxic Spikes",
+					"Giga Drain",
 					"Malignant Chain",
 					"Strength Sap",
-					"Earth Power",
 					"Protect",
 					"Sludge Wave"
 				],
@@ -31604,18 +31640,18 @@
 				"required": [
 					"Malignant Chain",
 					"Strength Sap",
-					"Earth Power"
+					"Giga Drain"
 				],
-				"level": 73
+				"level": 74
 			},
 			{
 				"role": "Setup Sweeper",
 				"movepool": [
 					"Thunderbolt",
+					"Giga Drain",
 					"Power Gem",
 					"Malignant Chain",
 					"Strength Sap",
-					"Earth Power",
 					"Quiver Dance",
 					"Protect",
 					"Sludge Wave"
@@ -31632,7 +31668,7 @@
 					"Malignant Chain",
 					"Strength Sap"
 				],
-				"level": 71
+				"level": 72
 			}
 		]
 	},
@@ -33003,9 +33039,9 @@
 			{
 				"role": "Choice Item user",
 				"movepool": [
-					"Ice Beam",
 					"Scald",
 					"Snipe Shot",
+					"Frost Breath",
 					"Aeroblast",
 					"Surf"
 				],
@@ -33017,6 +33053,7 @@
 				],
 				"required": [
 					"Snipe Shot",
+					"Frost Breath",
 					"Aeroblast"
 				],
 				"level": 77
@@ -33024,10 +33061,10 @@
 			{
 				"role": "Doubles Setup Sweeper",
 				"movepool": [
-					"Ice Beam",
 					"Scald",
 					"Nasty Plot",
 					"Snipe Shot",
+					"Frost Breath",
 					"Aeroblast",
 					"Protect",
 					"Surf"
@@ -33481,7 +33518,7 @@
 		]
 	},
 	"appletun": {
-		"level": 89,
+		"level": 90,
 		"sets": [
 			{
 				"role": "Doubles Bulky Attacker",
@@ -33502,7 +33539,7 @@
 				"required": [
 					"Core Enforcer"
 				],
-				"level": 89
+				"level": 90
 			}
 		]
 	},
@@ -35503,7 +35540,7 @@
 		]
 	},
 	"calyrex": {
-		"level": 92,
+		"level": 91,
 		"sets": [
 			{
 				"role": "Doubles Support",
@@ -35529,7 +35566,7 @@
 					"Recover",
 					"Secret Sword"
 				],
-				"level": 92
+				"level": 91
 			}
 		]
 	},
@@ -35707,8 +35744,9 @@
 			{
 				"role": "Bulky Protect",
 				"movepool": [
+					"Blood Moon",
+					"Hyper Voice",
 					"Protect",
-					"Boomburst",
 					"Sandsear Storm",
 					"Fake Out",
 					"Helping Hand",
@@ -35721,7 +35759,6 @@
 					"Normal"
 				],
 				"required": [
-					"Boomburst",
 					"Sandsear Storm"
 				],
 				"level": 77
@@ -35729,8 +35766,9 @@
 			{
 				"role": "Doubles Bulky Attacker",
 				"movepool": [
+					"Blood Moon",
+					"Hyper Voice",
 					"Vacuum Wave",
-					"Boomburst",
 					"Sandsear Storm",
 					"Protect",
 					"Fake Out",
@@ -35743,7 +35781,6 @@
 					"Normal"
 				],
 				"required": [
-					"Boomburst",
 					"Sandsear Storm"
 				],
 				"level": 77
@@ -35751,9 +35788,10 @@
 			{
 				"role": "Doubles Setup Sweeper",
 				"movepool": [
+					"Blood Moon",
+					"Hyper Voice",
 					"Vacuum Wave",
 					"Nasty Plot",
-					"Boomburst",
 					"Sandsear Storm",
 					"Protect"
 				],
@@ -35765,8 +35803,8 @@
 				],
 				"required": [
 					"Nasty Plot",
-					"Boomburst",
-					"Sandsear Storm"
+					"Sandsear Storm",
+					"Protect"
 				],
 				"level": 77
 			}
@@ -36367,7 +36405,7 @@
 					"Protect",
 					"Sucker Punch",
 					"U-turn",
-					"Wicked Blow"
+					"Throat Chop"
 				],
 				"abilities": [
 					"Tinted Lens"
@@ -36376,9 +36414,9 @@
 					"Bug"
 				],
 				"required": [
-					"Wicked Blow"
+					"Throat Chop"
 				],
-				"level": 86
+				"level": 87
 			},
 			{
 				"role": "Doubles Wallbreaker",
@@ -36419,6 +36457,29 @@
 				],
 				"required": [
 					"Knock Off"
+				],
+				"level": 87
+			},
+			{
+				"role": "Doubles Setup Sweeper",
+				"movepool": [
+					"First Impression",
+					"Protect",
+					"Sucker Punch",
+					"U-turn",
+					"Shift Gear",
+					"Throat Chop"
+				],
+				"abilities": [
+					"Tinted Lens"
+				],
+				"teraTypes": [
+					"Bug"
+				],
+				"required": [
+					"Shift Gear",
+					"Throat Chop",
+					"Protect"
 				],
 				"level": 87
 			}
@@ -37444,7 +37505,7 @@
 					"Mighty Cleave",
 					"Sucker Punch"
 				],
-				"level": 82
+				"level": 83
 			},
 			{
 				"role": "Doubles Setup Sweeper",
@@ -37519,56 +37580,6 @@
 					"Drain Punch"
 				],
 				"level": 78
-			}
-		]
-	},
-	"revavroom": {
-		"level": 82,
-		"sets": [
-			{
-				"role": "Offensive Protect",
-				"movepool": [
-					"Iron Head",
-					"Protect",
-					"Noxious Torque",
-					"Combat Torque",
-					"U-turn"
-				],
-				"abilities": [
-					"Filter"
-				],
-				"teraTypes": [
-					"Flying",
-					"Water"
-				],
-				"required": [
-					"Noxious Torque",
-					"Combat Torque"
-				],
-				"level": 82
-			},
-			{
-				"role": "Doubles Fast Attacker",
-				"movepool": [
-					"High Horsepower",
-					"Iron Head",
-					"Protect",
-					"Shift Gear",
-					"Noxious Torque",
-					"Combat Torque",
-					"U-turn"
-				],
-				"abilities": [
-					"Filter"
-				],
-				"teraTypes": [
-					"Ground"
-				],
-				"required": [
-					"Noxious Torque",
-					"Combat Torque"
-				],
-				"level": 82
 			}
 		]
 	},
@@ -38012,9 +38023,9 @@
 				"role": "Doubles Setup Sweeper",
 				"movepool": [
 					"Muddy Water",
+					"Nasty Plot",
 					"Protect",
 					"Core Enforcer",
-					"Fillet Away",
 					"Sludge Bomb"
 				],
 				"abilities": [
@@ -38026,11 +38037,10 @@
 					"Water"
 				],
 				"required": [
-					"Fillet Away",
 					"Core Enforcer",
 					"Protect"
 				],
-				"level": 82
+				"level": 83
 			},
 			{
 				"role": "Choice Item user",
@@ -38524,7 +38534,7 @@
 		]
 	},
 	"slitherwing": {
-		"level": 82,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Doubles Wallbreaker",
@@ -38535,6 +38545,7 @@
 					"Protect",
 					"U-turn",
 					"Wild Charge",
+					"Rock Slide",
 					"Sunsteel Strike"
 				],
 				"abilities": [
@@ -38546,7 +38557,7 @@
 					"Fighting",
 					"Fire"
 				],
-				"level": 82
+				"level": 81
 			},
 			{
 				"role": "Doubles Setup Sweeper",
@@ -38556,8 +38567,8 @@
 					"Flare Blitz",
 					"Protect",
 					"U-turn",
-					"Wild Charge",
 					"Victory Dance",
+					"Rock Slide",
 					"Sunsteel Strike"
 				],
 				"abilities": [
@@ -38573,7 +38584,7 @@
 					"Victory Dance",
 					"Protect"
 				],
-				"level": 82
+				"level": 81
 			}
 		]
 	},
@@ -38881,7 +38892,7 @@
 					"Taunt",
 					"Fiery Wrath",
 					"Oblivion Wing",
-					"Roost"
+					"Thunderbolt"
 				],
 				"abilities": [
 					"Quark Drive"
@@ -38893,7 +38904,8 @@
 				],
 				"required": [
 					"Fiery Wrath",
-					"Oblivion Wing"
+					"Oblivion Wing",
+					"Thunderbolt"
 				],
 				"level": 76
 			},
@@ -38905,7 +38917,7 @@
 					"Nasty Plot",
 					"Fiery Wrath",
 					"Oblivion Wing",
-					"Roost"
+					"Thunderbolt"
 				],
 				"abilities": [
 					"Quark Drive"
@@ -38920,7 +38932,7 @@
 					"Fiery Wrath",
 					"Oblivion Wing"
 				],
-				"level": 75
+				"level": 76
 			}
 		]
 	},
@@ -38975,7 +38987,7 @@
 		]
 	},
 	"ironthorns": {
-		"level": 77,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Doubles Setup Sweeper",
@@ -38998,7 +39010,7 @@
 					"Diamond Storm",
 					"Plasma Fists"
 				],
-				"level": 77
+				"level": 78
 			}
 		]
 	},
@@ -40314,9 +40326,8 @@
 					"Draco Meteor",
 					"Protect",
 					"Thunderclap",
-					"Electro Drift",
-					"Flamethrower",
-					"Discharge"
+					"Wildbolt Storm",
+					"Flamethrower"
 				],
 				"abilities": [
 					"Protosynthesis"
@@ -40327,7 +40338,7 @@
 					"Grass"
 				],
 				"required": [
-					"Electro Drift",
+					"Wildbolt Storm",
 					"Flamethrower"
 				],
 				"level": 74
@@ -40339,7 +40350,7 @@
 					"Electroweb",
 					"Snarl",
 					"Thunderclap",
-					"Electro Drift",
+					"Wildbolt Storm",
 					"Flamethrower",
 					"Morning Sun",
 					"Protect"
@@ -40353,7 +40364,7 @@
 					"Grass"
 				],
 				"required": [
-					"Electro Drift",
+					"Wildbolt Storm",
 					"Morning Sun",
 					"Flamethrower"
 				],
@@ -40389,10 +40400,9 @@
 					"Protect",
 					"Thunderclap",
 					"Nasty Plot",
-					"Electro Drift",
+					"Wildbolt Storm",
 					"Flamethrower",
-					"Morning Sun",
-					"Discharge"
+					"Morning Sun"
 				],
 				"abilities": [
 					"Protosynthesis"
@@ -40404,7 +40414,7 @@
 				],
 				"required": [
 					"Nasty Plot",
-					"Electro Drift",
+					"Wildbolt Storm",
 					"Morning Sun"
 				],
 				"level": 73
