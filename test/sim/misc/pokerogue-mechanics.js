@@ -320,3 +320,65 @@ describe('PokéRogue mod mechanics: biomes and Shedinja', () => {
 		assert.equal(battle.p1.active[0].teraType, 'Bug');
 	});
 });
+
+describe('PokéRogue 1.12.3.0 balance changes', () => {
+	afterEach(() => {
+		battle?.destroy();
+		battle = null;
+	});
+
+	it('Toxic Boost doubles physical attacks while poisoned', () => {
+		const ability = Dex.mod('pokerogue').abilities.get('toxicboost');
+		battle = pr.createBattle([[
+			{species: 'Zangoose', ability: 'toxicboost', moves: ['facade']},
+		], [
+			{species: 'Blissey', ability: 'naturalcure', moves: ['splash']},
+		]]);
+		const zangoose = battle.p1.active[0];
+		zangoose.setStatus('psn');
+		const move = battle.dex.getActiveMove('tackle');
+		battle.event = {modifier: 1};
+		ability.onBasePower.call(battle, 40, zangoose, battle.p2.active[0], move);
+		assert.equal(battle.event.modifier, 2);
+	});
+
+	it('Stalwart\'s moves bypass Substitute', () => {
+		battle = pr.createBattle([[
+			{species: 'Duraludon', ability: 'stalwart', moves: ['flashcannon']},
+		], [
+			{species: 'Blissey', ability: 'naturalcure', moves: ['substitute']},
+		]]);
+		battle.makeChoices('move flashcannon', 'move substitute');
+		battle.makeChoices('move flashcannon', 'move substitute');
+		const blissey = battle.p2.active[0];
+		assert(blissey.volatiles['substitute'], 'Blissey should still have its Substitute');
+		assert(blissey.hp < blissey.maxhp * 3 / 4 - 1, 'Flash Cannon should hit Blissey through the Substitute');
+	});
+
+	it('Special Order raises Special Attack on switch-in (Mega Tatsugiri\'s ability, Octillery\'s passive)', () => {
+		battle = pr.createBattle([[
+			{species: 'Octillery', ability: 'sniper', moves: ['octazooka'], passive: true},
+		], [
+			{species: 'Blissey', ability: 'naturalcure', moves: ['splash']},
+		]]);
+		assert.statStage(battle.p1.active[0], 'spa', 1);
+		const dex = Dex.mod('pokerogue');
+		assert.equal(dex.species.get('Tatsugiri-Curly-Mega').abilities[0], 'Special Order');
+		assert.equal(dex.species.get('Heatran-Mega').abilities[0], 'Water Compaction');
+		assert.equal(Dex.abilities.get('specialorder').isNonstandard, 'Future', 'only PokéRogue formats have it');
+	});
+
+	it('Pokémon Champions Regulation M-D moves, G-Max stats and egg moves', () => {
+		const dex = Dex.mod('pokerogue');
+		const rockSlide = dex.moves.get('rockslide');
+		assert.equal(rockSlide.accuracy, 95);
+		assert.equal(rockSlide.secondary.chance, 20);
+		for (const move of ['screech', 'steelwing', 'metalsound', 'frostbreath']) assert.equal(dex.moves.get(move).accuracy, 100, move);
+		assert.deepEqual(dex.species.get('Snorlax-Gmax').baseStats, {hp: 210, atk: 120, def: 65, spa: 115, spd: 120, spe: 10});
+		const validator = Sim.TeamValidator.get('gen9pokerogueag');
+		const kangaskhan = moves => [{species: 'Kangaskhan', ability: 'scrappy', moves, evs: {hp: 4}}];
+		assert.equal(validator.validateTeam(kangaskhan(['stormthrow'])), null, 'Storm Throw is an egg move now');
+		assert.equal(validator.validateTeam([{species: 'Eternatus', ability: 'pressure', moves: ['sludgewave'], evs: {hp: 4}}]),
+			null, 'Eternatus learns Sludge Wave');
+	});
+});

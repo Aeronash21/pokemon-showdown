@@ -4452,6 +4452,16 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 2,
 		num: 43,
 	},
+	specialorder: {
+		onStart(pokemon) {
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Special Order",
+		rating: 3.5,
+		num: 320,
+		isNonstandard: "Future",
+	},
 	speedboost: {
 		onResidualOrder: 28,
 		onResidualSubOrder: 2,

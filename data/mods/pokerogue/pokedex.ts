@@ -255,12 +255,12 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	"kinglergmax": {
 		"inherit": true,
 		"baseStats": {
-			"hp": 92,
+			"hp": 90,
 			"atk": 145,
 			"def": 140,
 			"spa": 60,
-			"spd": 65,
-			"spe": 73
+			"spd": 70,
+			"spe": 70
 		},
 		"abilities": {
 			"0": "Tough Claws"
@@ -314,11 +314,11 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"inherit": true,
 		"baseStats": {
 			"hp": 210,
-			"atk": 130,
+			"atk": 120,
 			"def": 65,
-			"spa": 85,
+			"spa": 115,
 			"spd": 120,
-			"spe": 30
+			"spe": 10
 		},
 		"abilities": {
 			"0": "Harvest"
@@ -360,7 +360,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	"heatranmega": {
 		"inherit": true,
 		"abilities": {
-			"0": "Flash Fire"
+			"0": "Water Compaction"
 		}
 	},
 	"regigigas": {
@@ -678,10 +678,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"baseStats": {
 			"hp": 130,
 			"atk": 125,
-			"def": 75,
-			"spa": 94,
+			"def": 70,
+			"spa": 95,
 			"spd": 100,
-			"spe": 101
+			"spe": 105
 		},
 		"abilities": {
 			"0": "Flash Fire"
@@ -697,11 +697,11 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"inherit": true,
 		"baseStats": {
 			"hp": 87,
-			"atk": 100,
+			"atk": 110,
 			"def": 110,
 			"spa": 146,
 			"spd": 118,
-			"spe": 49
+			"spe": 39
 		},
 		"abilities": {
 			"0": "Magic Bounce"
@@ -717,11 +717,11 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		"inherit": true,
 		"baseStats": {
 			"hp": 130,
-			"atk": 138,
+			"atk": 140,
 			"def": 75,
-			"spa": 110,
-			"spd": 92,
-			"spe": 65
+			"spa": 105,
+			"spd": 90,
+			"spe": 70
 		},
 		"abilities": {
 			"0": "Prankster"
@@ -736,10 +736,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	"alcremiegmax": {
 		"inherit": true,
 		"baseStats": {
-			"hp": 105,
-			"atk": 70,
+			"hp": 110,
+			"atk": 60,
 			"def": 85,
-			"spa": 130,
+			"spa": 135,
 			"spd": 141,
 			"spe": 64
 		},
@@ -975,19 +975,19 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	"tatsugiricurlymega": {
 		"inherit": true,
 		"abilities": {
-			"0": "Storm Drain"
+			"0": "Special Order"
 		}
 	},
 	"tatsugiridroopymega": {
 		"inherit": true,
 		"abilities": {
-			"0": "Storm Drain"
+			"0": "Special Order"
 		}
 	},
 	"tatsugiristretchymega": {
 		"inherit": true,
 		"abilities": {
-			"0": "Storm Drain"
+			"0": "Special Order"
 		}
 	},
 	"darmanitangalarzen": {

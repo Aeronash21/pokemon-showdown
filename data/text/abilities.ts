@@ -1780,6 +1780,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: "This Pokemon is immune to sound-based moves, including Heal Bell.",
 		},
 	},
+	specialorder: {
+		name: "Special Order",
+		shortDesc: "On switch-in, this Pokemon's Special Attack is raised by 1 stage.",
+	},
 	speedboost: {
 		name: "Speed Boost",
 		desc: "This Pokemon's Speed is raised by 1 stage at the end of each full turn it has been on the field.",
