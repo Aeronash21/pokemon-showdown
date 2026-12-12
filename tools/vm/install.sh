@@ -438,6 +438,10 @@ $DOMAIN {
 	handle {
 		root * $CLIENT_DIR/play.pokemonshowdown.com
 		encode zstd gzip
+		# Browsers check for a newer copy of each file every time (just a quick "not modified"
+		# when it hasn't changed), so players get an update's new data and code straight away
+		# instead of their cached copy for up to days.
+		header Cache-Control "no-cache"
 		# sprites, sounds and anything else this client doesn't have: load them from Showdown
 		# (Caddy's file check counts the home page "/" as missing, so it's left out)
 		@missing {
