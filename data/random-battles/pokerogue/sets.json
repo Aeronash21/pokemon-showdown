@@ -1481,7 +1481,7 @@
 		]
 	},
 	"appletungmax": {
-		"level": 92,
+		"level": 91,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1503,7 +1503,7 @@
 				"required": [
 					"Core Enforcer"
 				],
-				"level": 92
+				"level": 91
 			}
 		]
 	},
