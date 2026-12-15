@@ -39,7 +39,8 @@ jobs:
       contents: read
       id-token: write
     # We only want to publish if the package.json version field has changed
-    if: needs.get-version.outputs.current_version != needs.get-version.outputs.last_version
+    # (and only from Showdown's own repo, not this fork)
+    if: github.repository == 'smogon/pokemon-showdown' && needs.get-version.outputs.current_version != needs.get-version.outputs.last_version
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

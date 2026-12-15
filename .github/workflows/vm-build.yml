@@ -1,0 +1,57 @@
+name: Build for the VM
+
+# Builds the game server and the client for the self-hosted VM and attaches them to
+# this repo's "vm-build" release, where `sudo showdown-update` on the VM gets them
+# instead of building them itself (~20 minutes on a small VM). See "Updating" in
+# tools/vm/README.md (in Aeronash21/pokemon-showdown).
+#
+# The same workflow is in both repos (Aeronash21/pokemon-showdown and
+# Aeronash21/pokemon-showdown-client), so a push to either one makes a new build
+# of the two repos' newest versions.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vm-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository_owner == 'Aeronash21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: Aeronash21/pokemon-showdown
+          ref: master
+          path: server
+      - uses: actions/checkout@v6
+        with:
+          repository: Aeronash21/pokemon-showdown-client
+          ref: master
+          path: client
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build
+        run: bash server/tools/vm/ci-build.sh server client out
+      - name: Attach it to the vm-build release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view vm-build >/dev/null 2>&1 ||
+            gh release create vm-build --prerelease --title "VM build" \
+              --notes "The game server and client, built for the self-hosted VM (sudo showdown-update downloads them). Made automatically by .github/workflows/vm-build.yml."
+          gh release upload vm-build out/build-*.tar.gz out/latest.txt --clobber
+          # keep the newest 5 builds
+          gh api "repos/$GH_REPO/releases/tags/vm-build" \
+            --jq '[.assets[] | select(.name | startswith("build-"))] | sort_by(.created_at) | reverse | .[5:] | .[].id' |
+            while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/assets/$id"; done
