@@ -30,14 +30,50 @@ is registered before the site goes up.
 
 ## Update
 
-Pulls the newest server and client from GitHub, rebuilds and restarts:
+Updates to the newest server and client on GitHub and restarts:
 
-    sudo bash /opt/showdown/server/tools/vm/update.sh
+    sudo showdown-update
 
-Restarting ends battles in progress, so update when it's quiet (or `/lockdown`
-first). Kept across updates: accounts, ranks (`config/usergroups.csv` on the VM),
+- **It runs by itself.** It's its own service, so closing the SSH window (or
+  Ctrl+C) doesn't stop it; the window just shows how it's going. Run the
+  command again to see it again, or look at its log:
+  `sudo journalctl -u showdown-update --since today`.
+- **GitHub builds it.** GitHub builds the server and client after every push
+  to master (see [Builds on GitHub](#builds-on-github)) and the VM downloads
+  that, so an update takes a few minutes instead of ~20, and the site stays up
+  until the restart. If GitHub is still building, it waits for it; if GitHub
+  has no build (Actions not turned on, or the build failed), the VM builds them
+  itself as before, with the game server stopped while it does.
+- **Battles finish first.** Before restarting it locks the server down:
+  players are told it's restarting soon, no new battles can start, and battle
+  timers are turned on. It waits up to 15 minutes for the battles in progress
+  to end.
+
+Options: `--now` restarts without waiting for battles, `--wait 30` waits up to
+30 minutes instead, `--build-here` builds on the VM instead of using GitHub's
+build.
+
+Kept across updates: accounts, ranks (`config/usergroups.csv` on the VM),
 ladders and logs. Other files the server changed in `config/` take GitHub's
 version; the VM's own changes stay in `git stash list` in `/opt/showdown/server`.
+
+On a VM installed before `showdown-update` existed, the first time:
+
+    curl -fsSLo /tmp/update.sh https://raw.githubusercontent.com/Aeronash21/pokemon-showdown/master/tools/vm/update.sh
+    sudo bash /tmp/update.sh
+
+### Builds on GitHub
+
+`.github/workflows/vm-build.yml` (the same file is in both repos) builds the
+server and client whenever either repo's master changes, and attaches the
+result to that repo's **VM build** release, keeping the newest 5. GitHub
+Actions is off in a fork until you turn it on, once per repo: open the repo's
+**Actions** tab on GitHub and click **I understand my workflows, go ahead and
+enable them**, for both
+[pokemon-showdown](https://github.com/Aeronash21/pokemon-showdown/actions) and
+[pokemon-showdown-client](https://github.com/Aeronash21/pokemon-showdown-client/actions).
+To build without pushing (say, the first time): Actions tab, **Build for the
+VM**, **Run workflow**. It's free for public repos.
 
 ## Where things are
 

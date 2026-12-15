@@ -13,7 +13,11 @@
 #   sudo bash install.sh your-name.duckdns.org
 #
 # Safe to run again: it updates everything and keeps your accounts, ranks,
-# ladders and logs. For later updates: sudo bash /opt/showdown/server/tools/vm/update.sh
+# ladders and logs. For later updates: sudo showdown-update (tools/vm/update.sh)
+#
+# tools/vm/update.sh runs this with SHOWDOWN_PREBUILT set to a build GitHub made
+# (.github/workflows/vm-build.yml, unpacked: build-info.txt, server/dist/,
+# client/...), which it uses instead of building the game server and client here.
 
 set -euo pipefail
 
@@ -49,6 +53,19 @@ is_registered() { # name (only once the login server is set up)
 }
 
 [[ $EUID -eq 0 ]] || fail "Run it with sudo:  sudo bash install.sh ${DOMAIN:-your-name.duckdns.org}"
+
+# A build from GitHub (see the top): used if it's for the versions that get downloaded.
+PREBUILT="${SHOWDOWN_PREBUILT:-}"
+PREBUILT_SERVER=""
+PREBUILT_CLIENT=""
+if [[ -n "$PREBUILT" ]]; then
+	PREBUILT_SERVER=$(sed -n 's/^server=//p' "$PREBUILT/build-info.txt" 2>/dev/null || true)
+	PREBUILT_CLIENT=$(sed -n 's/^client=//p' "$PREBUILT/build-info.txt" 2>/dev/null || true)
+	if [[ -z "$PREBUILT_SERVER" || -z "$PREBUILT_CLIENT" || ! -d "$PREBUILT/server/dist" || ! -d "$PREBUILT/client" ]]; then
+		echo "The build from GitHub in $PREBUILT is incomplete; building here instead."
+		PREBUILT=""
+	fi
+fi
 [[ -n "$DOMAIN" ]] || fail "Give your web address:  sudo bash install.sh your-name.duckdns.org"
 [[ "$DOMAIN" =~ ^[a-z0-9.-]+$ ]] || fail "\"$DOMAIN\" doesn't look like a web address (lowercase, no https://)."
 STARTED=$(date +%s)
@@ -163,7 +180,13 @@ if [[ -d "$SERVER_DIR/.git" ]]; then
 	cp "$SERVER_DIR/config/usergroups.csv" "$DATA_DIR/usergroups.csv.keep" 2>/dev/null || true
 	cp "$SERVER_DIR/config/avatars.json" "$DATA_DIR/avatars.json.keep" 2>/dev/null || true
 	as_user "cd '$SERVER_DIR' && { git stash push --quiet -m 'VM changes before update' -- config >/dev/null 2>&1 || true; }"
-	as_user "cd '$SERVER_DIR' && git pull --quiet --ff-only origin master"
+	if [[ -n "$PREBUILT" ]]; then
+		# exactly the version GitHub built (master may have moved on since)
+		as_user "cd '$SERVER_DIR' && git fetch --quiet origin master && git merge --quiet --ff-only '$PREBUILT_SERVER' 2>/dev/null" ||
+			as_user "cd '$SERVER_DIR' && git pull --quiet --ff-only origin master"
+	else
+		as_user "cd '$SERVER_DIR' && git pull --quiet --ff-only origin master"
+	fi
 	if [[ -f "$DATA_DIR/usergroups.csv.keep" ]]; then
 		install -o "$RUN_USER" -g "$RUN_USER" -m 644 "$DATA_DIR/usergroups.csv.keep" "$SERVER_DIR/config/usergroups.csv"
 	fi
@@ -225,12 +248,30 @@ exports.loginserverpublickey = fs.readFileSync('$KEY_DIR/login-public.pem', 'utf
 EOF
 	chown "$RUN_USER:$RUN_USER" "$SERVER_DIR/config/config.js"
 fi
-# Built a few files at a time and without source maps: building everything at
-# once needs ~1.5GB of memory, which on a small VM means hours of swapping.
-# (build-nd-shared-sets only writes JSON, so after it only the data is copied.)
-as_user "cd '$SERVER_DIR' && npm install --no-audit --no-fund --loglevel=error && \
-	PS_BUILD_BATCH=10 PS_BUILD_SOURCEMAPS=0 npm run build --silent && node tools/build-nd-shared-sets.cjs && \
-	node -e 'require(\"./tools/build-utils\").copyOverDataJSON()'"
+as_user "cd '$SERVER_DIR' && npm install --no-audit --no-fund --loglevel=error"
+if [[ -n "$PREBUILT" && "$(as_user "git -C '$SERVER_DIR' rev-parse HEAD")" != "$PREBUILT_SERVER" ]]; then
+	warn "The build from GitHub is for a different version of the game server; building it here instead."
+	PREBUILT=""
+fi
+if [[ -n "$PREBUILT" ]]; then
+	echo "Using GitHub's build of the game server"
+	chown -R "$RUN_USER:$RUN_USER" "$PREBUILT"
+	rm -rf "$SERVER_DIR/dist.old"
+	if [[ -d "$SERVER_DIR/dist" ]]; then mv "$SERVER_DIR/dist" "$SERVER_DIR/dist.old"; fi
+	mv "$PREBUILT/server/dist" "$SERVER_DIR/dist"
+	rm -rf "$SERVER_DIR/dist.old"
+	# (which build this is, for update.sh)
+	as_user "echo '$PREBUILT_SERVER' > '$SERVER_DIR/dist/.vm-build'"
+	# (and this VM's own TypeScript files, which GitHub doesn't have)
+	as_user "cd '$SERVER_DIR' && node tools/vm/build-vm-only.cjs"
+else
+	# Built a few files at a time and without source maps: building everything at
+	# once needs ~1.5GB of memory, which on a small VM means hours of swapping.
+	# (build-nd-shared-sets only writes JSON, so after it only the data is copied.)
+	# (Keep tools/vm/ci-build.sh, GitHub's build, in step with this.)
+	as_user "cd '$SERVER_DIR' && PS_BUILD_BATCH=10 PS_BUILD_SOURCEMAPS=0 npm run build --silent && \
+		node tools/build-nd-shared-sets.cjs && node -e 'require(\"./tools/build-utils\").copyOverDataJSON()'"
+fi
 
 # ---------------------------------------------------------------------------
 step "Login server: downloading and setting up"
@@ -292,8 +333,13 @@ fi
 unset OWNER_PASSWORD
 
 # ---------------------------------------------------------------------------
-step "Client: downloading and building (the longest step: 10-20 minutes on a small VM)"
-bash "$SERVER_DIR/tools/vm/build-client.sh" "$CLIENT_REPO" "$CLIENT_DIR" "$RUN_USER"
+if [[ -n "$PREBUILT" ]]; then
+	step "Client: downloading"
+else
+	step "Client: downloading and building (the longest step: 10-20 minutes on a small VM)"
+fi
+SHOWDOWN_PREBUILT="$PREBUILT" SHOWDOWN_PREBUILT_CLIENT="$PREBUILT_CLIENT" \
+	bash "$SERVER_DIR/tools/vm/build-client.sh" "$CLIENT_REPO" "$CLIENT_DIR" "$RUN_USER"
 
 # ---------------------------------------------------------------------------
 step "Services (they start on boot and restart if they crash)"
@@ -332,6 +378,19 @@ Environment=NODE_ENV=production
 [Install]
 WantedBy=multi-user.target
 EOF
+# the update command: sudo showdown-update (the newest tools/vm/update.sh on GitHub)
+cat > /usr/local/bin/showdown-update <<UPDATE_COMMAND
+#!/usr/bin/env bash
+# Updates this Pokémon Showdown server: sudo showdown-update [--now] [--build-here] [--wait MINUTES]
+# Written by tools/vm/install.sh; runs the newest tools/vm/update.sh on GitHub (or this VM's copy).
+[[ \$EUID -eq 0 ]] || exec sudo "\$0" "\$@"
+if curl -fsSL --max-time 30 -o /run/showdown-update-newest.sh '$SERVER_RAW/tools/vm/update.sh'; then
+	exec bash /run/showdown-update-newest.sh "\$@"
+fi
+echo "Couldn't download the newest update script; using this VM's copy."
+exec bash '$SERVER_DIR/tools/vm/update.sh' "\$@"
+UPDATE_COMMAND
+chmod 755 /usr/local/bin/showdown-update
 systemctl daemon-reload
 systemctl enable --quiet showdown-login showdown
 systemctl restart showdown-login showdown
@@ -405,4 +464,4 @@ fi
 
 MINUTES=$(( ($(date +%s) - STARTED) / 60 ))
 printf '\n\033[1;32mDone in %s minutes.\033[0m Your site: https://%s\n' "$MINUTES" "$DOMAIN"
-echo "Updates later:  sudo bash $SERVER_DIR/tools/vm/update.sh"
+echo "Updates later:  sudo showdown-update"
