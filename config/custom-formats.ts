@@ -194,9 +194,57 @@ function ndspApplyPool(
 		Array.from(desired);
 }
 
+/*
+ * Tells the players on a Pokémon's alliance which abilities it is stacking
+ * (the battle tooltip lists them), whenever that list changes:
+ * |-start|POKEMON|Shared Power|Intimidate, Levitate|[silent]
+ *
+ * Only to them (a split line): a shared ability stays hidden from the other
+ * side until it activates, as in Showdown's own Shared Power, so opponents,
+ * spectators and replays only list the ones they have seen.
+ */
+function ndspAnnounce(
+	battle: any,
+	pokemon: any
+) {
+	if (!pokemon.isActive || pokemon.fainted) return;
+	const memory = pokemon.m as any;
+
+	// (its own ability and passive are already in the tooltip)
+	const own = new Set<string>([pokemon.ability, pokemon.baseAbility]);
+	if (memory.passiveOn && memory.passive) own.add(memory.passive);
+
+	const names: string[] = [];
+	for (const effect of memory.ndspManagedAbilities || []) {
+		const id = String(effect).slice('ability:'.length);
+		if (own.has(id)) continue;
+		names.push(battle.dex.abilities.get(id).name);
+	}
+	const text = names.join(', ');
+
+	// The client forgets it when the Pokémon switches out, so a new
+	// switch-in starts from nothing.
+	const last = memory.ndspAnnounced;
+	const previous =
+		last && last.switchIn === pokemon.previouslySwitchedIn ? last.text : '';
+	if (text === previous) return;
+	memory.ndspAnnounced = {switchIn: pokemon.previouslySwitchedIn, text};
+
+	for (const side of ndspAlliance(pokemon.side)) {
+		battle.addSplit(side.id, text ?
+			['-start', pokemon, 'Shared Power', text, '[silent]'] :
+			['-end', pokemon, 'Shared Power', '[silent]']);
+	}
+}
+
+/**
+ * announce: false from onBeforeSwitchIn, where the incoming Pokémon's
+ * |switch| line hasn't been sent yet (onSwitchIn announces it).
+ */
 function ndspSyncAlliance(
 	battle: any,
-	side: any
+	side: any,
+	announce = true
 ) {
 	const pool = ndspPool(side);
 
@@ -209,13 +257,16 @@ function ndspSyncAlliance(
 				pokemon,
 				pool
 			);
+
+			if (announce) ndspAnnounce(battle, pokemon);
 		}
 	}
 }
 
 function ndspUnlock(
 	battle: any,
-	pokemon: any
+	pokemon: any,
+	announce = true
 ) {
 	const memory =
 		pokemon.m as any;
@@ -274,7 +325,8 @@ function ndspUnlock(
 
 	ndspSyncAlliance(
 		battle,
-		pokemon.side
+		pokemon.side,
+		announce
 	);
 }
 
@@ -349,7 +401,7 @@ function ndspBeforeSwitchIn(
 	this: any,
 	pokemon: any
 ) {
-	ndspUnlock(this, pokemon);
+	ndspUnlock(this, pokemon, false);
 }
 
 function ndspSwitchIn(
