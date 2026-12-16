@@ -62,7 +62,12 @@ done
 # ---------------------------------------------------------------------------
 # In the SSH window: start the update as its own service and show its log.
 if [[ "${SHOWDOWN_UPDATE_SERVICE:-}" != 1 ]]; then
-	if systemctl is-active --quiet "$UNIT"; then
+	# (Only lists it, as asking about it once it's gone makes systemd log "Failed to
+	# open /run/systemd/transient/showdown-update.service".)
+	update_running() {
+		[[ -n "$(systemctl list-units --no-legend --plain --state=active,activating,deactivating "$UNIT.service" 2>/dev/null)" ]]
+	}
+	if update_running; then
 		echo "An update is already running; here's how it's going."
 		SINCE="$(systemctl show -p ActiveEnterTimestamp --value "$UNIT" 2>/dev/null || true)"
 		[[ -n "$SINCE" ]] || SINCE="-1h"
@@ -79,7 +84,7 @@ if [[ "${SHOWDOWN_UPDATE_SERVICE:-}" != 1 ]]; then
 	LOG_PID=$!
 	trap 'kill "$LOG_PID" 2>/dev/null || true' EXIT
 	sleep 2
-	while systemctl is-active --quiet "$UNIT"; do sleep 2; done
+	while update_running; do sleep 2; done
 	sleep 2
 	if [[ "$(cat "$RESULT_FILE" 2>/dev/null)" == ok ]]; then exit 0; fi
 	echo
