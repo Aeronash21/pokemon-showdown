@@ -131,8 +131,8 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			`primary type, nature, IVs and passive; it takes the second Pok&eacute;mon's secondary type (or its ` +
 			`primary type, if it has only one) and ability; its base stats are the average of the two; and it can ` +
 			`use moves from either. All six Pok&eacute;mon have to be fused, each with a different Pok&eacute;mon ` +
-			`(not with itself or another form of itself). Anything Goes apart from that: only Eternamax Eternatus is ` +
-			`banned, and Terastallization is allowed.`,
+			`(not with itself or another form of itself), in any form but a Mega, Primal or Gigantamax one. ` +
+			`Anything Goes apart from that: only Eternamax Eternatus is banned, and Terastallization is allowed.`,
 		mod: 'pokerogue',
 		// Anything Goes, like PokeRogue AG, without Eternamax. (The ability comes
 		// from the second Pokémon: PokeRogue Fusion Mod checks it, not Obtainable
@@ -141,9 +141,10 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		banlistNotes: [
 			`Every Pokémon has to be fused, with a different Pokémon (not itself, or another form of itself like its ` +
 			`Mega Evolution).`,
-			`Fused Pokémon can't have form-changing abilities (Disguise, Stance Change, Zen Mode...), as in ` +
-			`PokéRogue.`,
-			`A form only reached in battle (a Mega, Primal or Gigantamax form...) can't be the second Pokémon.`,
+			`Form-changing abilities (Disguise, Stance Change, Zen Mode...) do nothing on a fused Pokémon, as in ` +
+			`PokéRogue: a fusion only has one when the second Pokémon has no other ability.`,
+			`The second Pokémon can be any form but a Mega, Primal or Gigantamax one, including forms only reached ` +
+			`in battle (Zacian-Crowned, Palafin-Hero, Aegislash-Blade...).`,
 			`Eternamax Eternatus is banned as either half of a fusion.`,
 		],
 		banlist: ['Eternatus-Eternamax'],
