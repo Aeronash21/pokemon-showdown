@@ -195,6 +195,17 @@ export const NO_FUSION_ABILITIES = new Set([
 ]);
 
 /**
+ * The forms that can't be a fusion's second Pokémon: Mega Evolutions, Primal
+ * forms and Gigantamax forms (the ones PokéRogue's Mega Bracelet and Dynamax
+ * Band unlock). Any other form can, including ones only reached in battle
+ * (Zacian-Crowned, Palafin-Hero, Aegislash-Blade...).
+ */
+export function isUnfusableForm(species: Species) {
+	return !!(species.isMega || species.isPrimal || species.forme.includes('Mega') ||
+		species.name.endsWith('-Gmax'));
+}
+
+/**
  * A fusion's types, as PokéRogue works them out: the first Pokémon's primary
  * type, then the second Pokémon's secondary type, or its primary type if it has
  * no secondary type or that one matches the first type. If neither is new, the
@@ -1097,11 +1108,14 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (!(partner as AnyObject).pokeRogue) {
 				problems.push(`${name} can't fuse with ${partner.name}: it isn't in PokéRogue.`);
 			}
-			if (partner.battleOnly || partner.isMega || partner.isPrimal || partner.name.endsWith('-Gmax')) {
+			// Any form but a Mega, Primal or Gigantamax one. (Eternamax Eternatus is
+			// banned in the format's banlist.)
+			if (isUnfusableForm(partner)) {
 				const from = partner.battleOnly;
 				const base = Array.isArray(from) ? from[0] : from || partner.baseSpecies;
-				problems.push(`${name} can't fuse with ${partner.name}, a form only reached in battle ` +
-					`(fuse with ${base}).`);
+				const kind = partner.name.endsWith('-Gmax') ? 'Gigantamax' : partner.isPrimal ? 'Primal' : 'Mega';
+				problems.push(`${name} can't fuse with ${partner.name}: a ${kind} form can't be the second ` +
+					`Pokémon of a fusion (fuse with ${base}).`);
 			}
 			// Banned Pokémon are banned as the second half of a fusion too.
 			const partnerSet = {...set, species: partner.name, item: '', ability: '', moves: [], gigantamax: false};
@@ -1116,7 +1130,14 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				problems.push(`${name} takes its ability from ${partner.name}, so it can't have ${ability.name} ` +
 					`(${partner.name}'s abilities: ${abilities.join(', ')}).`);
 			} else if (NO_FUSION_ABILITIES.has(ability.id)) {
-				problems.push(`${ability.name} doesn't work on a fused Pokémon, as in PokéRogue.`);
+				// A form-changing ability does nothing on a fused Pokémon, as in PokéRogue:
+				// fine if the second Pokémon has no other ability (Aegislash, Palafin-Hero,
+				// Arceus...), otherwise the other one.
+				const others = abilities.filter(a => !NO_FUSION_ABILITIES.has(dex.toID(a)));
+				if (others.length) {
+					problems.push(`${ability.name} doesn't do anything on a fused Pokémon, as in PokéRogue: ` +
+						`give ${name} ${others.join(' or ')} instead.`);
+				}
 			}
 			return problems;
 		},
