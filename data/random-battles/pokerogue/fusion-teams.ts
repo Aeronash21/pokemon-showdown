@@ -42,7 +42,7 @@
  */
 import {PokeRogueTeams, ALLY_ONLY_ABILITIES, MOVE_ABILITIES, PASSIVE_MOVE_BANS, ATE} from './teams';
 import type {PokeRogueTemplate} from './teams';
-import {fuseSpecies, isUnfusableForm, NO_FUSION_ABILITIES} from '../../mods/pokerogue/rulesets';
+import {fuseSpecies, NO_FUSION_ABILITIES} from '../../mods/pokerogue/rulesets';
 
 type Category = 'Physical' | 'Special';
 type Weather = 'sun' | 'rain' | 'sand' | 'snow';
@@ -266,9 +266,8 @@ export class PokeRogueFusionTeams extends PokeRogueTeams {
 		for (const id of Object.keys(this.randomSets)) {
 			const species = this.dex.species.get(id);
 			if (!species.exists || !(species as AnyObject).pokeRogue) continue;
-			// (as PokeRogue Fusion's validator: no Mega, Primal or Gigantamax form; other
-			// forms only reached in battle don't have random sets)
-			if (isUnfusableForm(species) || species.battleOnly) continue;
+			// (as PokeRogue Fusion's validator: no form only reached in battle)
+			if (species.battleOnly || species.isMega || species.isPrimal || species.name.endsWith('-Gmax')) continue;
 			if (this.isTransformation(species)) continue;
 			if (!this.fusionAbilities(species).length) continue;
 			(pool[species.baseSpecies] ||= []).push(species);
