@@ -264,6 +264,112 @@ const DITTO_POWDERS = {
 	},
 };
 
+/**
+ * The parts of the battle scripts passives need, for this mod and for mods
+ * built on other data that give Pokémon their PokéRogue passives with the
+ * PokeRogue Passives rule (championspokerogue).
+ */
+export const PASSIVE_FIELD: ModdedField = {
+	// Cloud Nine / Air Lock, as the ability or the passive. Like the core
+	// version, one that is ending (switching out) no longer counts.
+	suppressingWeather() {
+		for (const pokemon of this.battle.getAllActive()) {
+			if (!pokemon || pokemon.fainted || pokemon.ignoringAbility()) continue;
+			if (pokemon.getAbility().suppressWeather && !pokemon.abilityState.ending) return true;
+			for (const innate of pokemon.m.innates || []) {
+				const state = pokemon.volatiles['ability:' + innate];
+				if (state && !state.ending && this.battle.dex.abilities.get(innate).suppressWeather) return true;
+			}
+		}
+		return false;
+	},
+};
+
+export const PASSIVE_POKEMON: ModdedBattlePokemon = {
+	ignoringAbility() {
+		if (this.battle.gen >= 5 && !this.isActive) return true;
+		// Certain Abilities won't activate while Transformed, even if they ordinarily couldn't be suppressed (e.g. Disguise)
+		if (this.getAbility().flags['notransform'] && this.transformed) return true;
+		if (this.getAbility().flags['cantsuppress']) return false;
+		if (this.volatiles['gastroacid']) return true;
+		return neutralizedByFoe(this);
+	},
+	hasAbility: PokebilitiesScripts.pokemon!.hasAbility,
+	// Transform / Imposter copy the target's passive along with its ability,
+	// except for Ditto, which keeps only its own passive (Adaptability).
+	transformInto(pokemon, effect) {
+		// A Pokémon Terastallized into the Stellar type can Transform, as in
+		// PokéRogue (the core check refuses it; Ogerpon and Terapagos still can't).
+		const stellar = this.terastallized === 'Stellar' && !['Ogerpon', 'Terapagos'].includes(this.species.baseSpecies);
+		if (stellar) this.terastallized = undefined;
+		let transformed;
+		try {
+			transformed = Pokemon.prototype.transformInto.call(this, pokemon, effect || undefined);
+		} finally {
+			if (stellar) this.terastallized = 'Stellar';
+		}
+		if (transformed && stellar) {
+			this.knownType = true;
+			this.apparentType = 'Stellar';
+		}
+		if (transformed) {
+			const isDitto = this.baseSpecies.baseSpecies === 'Ditto';
+			// (none when it copied that same ability: then it's already its ability)
+			const keep = isDitto && this.m.passiveOn !== false && this.m.passive !== this.ability ? this.m.passive : null;
+			for (const innate of this.m.innates || []) {
+				if (innate === keep) continue;
+				this.removeVolatile('ability:' + innate);
+				this.battle.add('-end', this, this.battle.dex.abilities.get(innate).name, '[silent]');
+			}
+			if (isDitto) {
+				this.m.innates = keep ? [keep] : [];
+			} else {
+				this.m.innates = [...(pokemon.m.innates || [])];
+				this.m.passive = pokemon.m.passive;
+			}
+			for (const innate of this.m.innates) {
+				if (this.volatiles['ability:' + innate]) continue; // (Ditto's kept passive)
+				this.battle.add('-start', this, this.battle.dex.abilities.get(innate).name, '[silent]');
+				this.addVolatile('ability:' + innate, this);
+			}
+		}
+		return transformed;
+	},
+
+	// Tera Shell (Glimmora's passive) works for any Pokémon at full HP,
+	// not only Terastal Terapagos.
+	runEffectiveness(move) {
+		const typeMod = Pokemon.prototype.runEffectiveness.call(this, move);
+		if (this.species.name === 'Terapagos-Terastal' || !this.hasAbility('terashell') ||
+			this.battle.suppressingAbility(this)) {
+			return typeMod;
+		}
+		// Hazards and status moves are never affected.
+		if (move.category === 'Status' || move.id === 'struggle') return typeMod;
+		// Every hit of a multi-hit move is resisted once the first one was.
+		if (!move.hit || move.hit <= 1) delete this.m.teraShellResisted;
+		if (this.m.teraShellResisted) return -1;
+		if (!this.runImmunity(move) || typeMod < 0 || this.hp < this.maxhp) return typeMod;
+		this.battle.add('-activate', this, 'ability: Tera Shell');
+		this.m.teraShellResisted = true;
+		return -1;
+	},
+
+	// Let the client show the passive: its name, "Off", or nothing if the
+	// Pokémon has none. (And a PokeRogue Fusion's second Pokémon.)
+	getSwitchRequestData(this: Pokemon, forAlly?: boolean) {
+		const entry = Pokemon.prototype.getSwitchRequestData.call(this, forAlly);
+		if (this.m.passiveOn) {
+			(entry as AnyObject).passive = this.battle.dex.abilities.get(this.m.passive || '').name || '';
+		} else {
+			(entry as AnyObject).passive = (this.m.chosenPassive || passiveOf(this.species)) ? 'Off' : '';
+		}
+		// PokeRogue Fusion: the second Pokémon
+		if (this.m.fusion) (entry as AnyObject).fusion = this.m.fusion;
+		return entry;
+	},
+};
+
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 
@@ -486,21 +592,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		applyPokeRogueMoveLists(this);
 	},
 
-	field: {
-		// Cloud Nine / Air Lock, as the ability or the passive. Like the core
-		// version, one that is ending (switching out) no longer counts.
-		suppressingWeather() {
-			for (const pokemon of this.battle.getAllActive()) {
-				if (!pokemon || pokemon.fainted || pokemon.ignoringAbility()) continue;
-				if (pokemon.getAbility().suppressWeather && !pokemon.abilityState.ending) return true;
-				for (const innate of pokemon.m.innates || []) {
-					const state = pokemon.volatiles['ability:' + innate];
-					if (state && !state.ending && this.battle.dex.abilities.get(innate).suppressWeather) return true;
-				}
-			}
-			return false;
-		},
-	},
+	field: PASSIVE_FIELD,
 
 	actions: {
 		// Champions (see champions-changes.ts)
@@ -604,15 +696,8 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 			return dealt;
 		},
-		ignoringAbility() {
-			if (this.battle.gen >= 5 && !this.isActive) return true;
-			// Certain Abilities won't activate while Transformed, even if they ordinarily couldn't be suppressed (e.g. Disguise)
-			if (this.getAbility().flags['notransform'] && this.transformed) return true;
-			if (this.getAbility().flags['cantsuppress']) return false;
-			if (this.volatiles['gastroacid']) return true;
-			return neutralizedByFoe(this);
-		},
-		hasAbility: PokebilitiesScripts.pokemon!.hasAbility,
+		// Passives (shared with mods built on other data: championspokerogue)
+		...PASSIVE_POKEMON,
 		// Champions: no Trick Room speed underflow (see champions-changes.ts)
 		...CHAMPIONS_POKEMON,
 		// Champions: Rage Fist's counter resets when the Pokémon switches out.
@@ -620,47 +705,6 @@ export const Scripts: ModdedBattleScriptsData = {
 			Pokemon.prototype.clearVolatile.call(this, includeSwitchFlags);
 			this.timesAttacked = 0;
 		},
-		// Transform / Imposter copy the target's passive along with its ability,
-		// except for Ditto, which keeps only its own passive (Adaptability).
-		transformInto(pokemon, effect) {
-			// A Pokémon Terastallized into the Stellar type can Transform, as in
-			// PokéRogue (the core check refuses it; Ogerpon and Terapagos still can't).
-			const stellar = this.terastallized === 'Stellar' && !['Ogerpon', 'Terapagos'].includes(this.species.baseSpecies);
-			if (stellar) this.terastallized = undefined;
-			let transformed;
-			try {
-				transformed = Pokemon.prototype.transformInto.call(this, pokemon, effect || undefined);
-			} finally {
-				if (stellar) this.terastallized = 'Stellar';
-			}
-			if (transformed && stellar) {
-				this.knownType = true;
-				this.apparentType = 'Stellar';
-			}
-			if (transformed) {
-				const isDitto = this.baseSpecies.baseSpecies === 'Ditto';
-				// (none when it copied that same ability: then it's already its ability)
-				const keep = isDitto && this.m.passiveOn !== false && this.m.passive !== this.ability ? this.m.passive : null;
-				for (const innate of this.m.innates || []) {
-					if (innate === keep) continue;
-					this.removeVolatile('ability:' + innate);
-					this.battle.add('-end', this, this.battle.dex.abilities.get(innate).name, '[silent]');
-				}
-				if (isDitto) {
-					this.m.innates = keep ? [keep] : [];
-				} else {
-					this.m.innates = [...(pokemon.m.innates || [])];
-					this.m.passive = pokemon.m.passive;
-				}
-				for (const innate of this.m.innates) {
-					if (this.volatiles['ability:' + innate]) continue; // (Ditto's kept passive)
-					this.battle.add('-start', this, this.battle.dex.abilities.get(innate).name, '[silent]');
-					this.addVolatile('ability:' + innate, this);
-				}
-			}
-			return transformed;
-		},
-
 		// Ability Randomizer: a permanent form change (Mega Evolution, Gigantamax,
 		// Primal Reversion...) gets a random ability instead of the form's own, as in
 		// PokéRogue, unless it's a form-change ability the Pokémon keeps (Power
@@ -697,37 +741,5 @@ export const Scripts: ModdedBattleScriptsData = {
 			return changed;
 		},
 
-		// Tera Shell (Glimmora's passive) works for any Pokémon at full HP,
-		// not only Terastal Terapagos.
-		runEffectiveness(move) {
-			const typeMod = Pokemon.prototype.runEffectiveness.call(this, move);
-			if (this.species.name === 'Terapagos-Terastal' || !this.hasAbility('terashell') ||
-				this.battle.suppressingAbility(this)) {
-				return typeMod;
-			}
-			// Hazards and status moves are never affected.
-			if (move.category === 'Status' || move.id === 'struggle') return typeMod;
-			// Every hit of a multi-hit move is resisted once the first one was.
-			if (!move.hit || move.hit <= 1) delete this.m.teraShellResisted;
-			if (this.m.teraShellResisted) return -1;
-			if (!this.runImmunity(move) || typeMod < 0 || this.hp < this.maxhp) return typeMod;
-			this.battle.add('-activate', this, 'ability: Tera Shell');
-			this.m.teraShellResisted = true;
-			return -1;
-		},
-
-		// Let the client show the passive: its name, "Off", or nothing if the
-		// Pokémon has none. (And a PokeRogue Fusion's second Pokémon.)
-		getSwitchRequestData(this: Pokemon, forAlly?: boolean) {
-			const entry = Pokemon.prototype.getSwitchRequestData.call(this, forAlly);
-			if (this.m.passiveOn) {
-				(entry as AnyObject).passive = this.battle.dex.abilities.get(this.m.passive || '').name || '';
-			} else {
-				(entry as AnyObject).passive = (this.m.chosenPassive || passiveOf(this.species)) ? 'Off' : '';
-			}
-			// PokeRogue Fusion: the second Pokémon
-			if (this.m.fusion) (entry as AnyObject).fusion = this.m.fusion;
-			return entry;
-		},
 	} as ModdedBattlePokemon,
 };

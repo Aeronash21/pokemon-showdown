@@ -181,6 +181,127 @@ function reachableFormes(this: TeamValidator, set: PokemonSet, species: Species,
 }
 
 // ---------------------------------------------------
+// Passives (PokeRogue Mod, and the PokeRogue Passives rule for formats built
+// on other data: PokeRogue Champions)
+// ---------------------------------------------------
+
+/** Does the format ban this passive (as an ability, or as "Pokemon + Ability") on this form? */
+function passiveBanned(
+	validator: TeamValidator, setHas: {[id: string]: true}, forme: {species: Species, ability: string}, passiveID: string
+) {
+	const dex = validator.dex;
+	if (validator.ruleTable.check(passiveID)) return true;
+	// "Pokemon + Ability" bans apply to the passive too.
+	return validator.ruleTable.complexBans.some(([, , limit, bans]) => !limit && bans.includes(passiveID) &&
+		bans.every(ban => ban === passiveID ||
+			ban === 'pokemon:' + forme.species.id ||
+			ban === 'basepokemon:' + dex.toID(forme.species.baseSpecies) ||
+			(!ban.startsWith('pokemon:') && !ban.startsWith('basepokemon:') && !ban.startsWith('ability:') &&
+				setHas[ban])));
+}
+
+/**
+ * A Pokémon's own passive (not one chosen in the teambuilder) that the format
+ * bans has to be switched off in the teambuilder.
+ */
+function ownPassiveProblems(
+	validator: TeamValidator, set: PokemonSet, setHas: {[id: string]: true}, species: Species
+): string[] {
+	if (set.passive === false || set.passiveAbility) return [];
+	const dex = validator.dex;
+	const {tierSpecies} = validator.getValidationSpecies(set);
+	for (const forme of reachableFormes.call(validator, set, species, tierSpecies)) {
+		const passive = passiveOf(forme.species);
+		if (!passive || dex.toID(passive) === dex.toID(forme.ability)) continue;
+		if (passiveBanned(validator, setHas, forme, 'ability:' + dex.toID(passive))) {
+			return [`${forme.species.name}'s Passive ${dex.abilities.get(passive).name} is banned`];
+		}
+	}
+	return [];
+}
+
+/** At the start of the battle: the passive this Pokémon has (if it's on). */
+function setUpPassive(battle: Battle, pokemon: Pokemon) {
+	pokemon.m.passiveOn = pokemon.set.passive !== false && !battle.ruleTable.has('pokeroguenopassives');
+	pokemon.m.innates = [];
+	// PokeRogue Custom Passives: the passive chosen in the teambuilder, whatever form it's in
+	if (pokemon.set.passiveAbility && battle.ruleTable.has('pokeroguecustompassives')) {
+		pokemon.m.chosenPassive = battle.toID(pokemon.set.passiveAbility);
+	}
+	if (!pokemon.m.passiveOn) return;
+	const passive = currentPassiveOf(pokemon);
+	if (!passive) return;
+	pokemon.m.passive = battle.toID(passive);
+	if (pokemon.m.passive !== pokemon.ability) pokemon.m.innates = [pokemon.m.passive];
+}
+
+/** The passive in battle: an innate ability (a volatile) while the Pokémon is in. */
+const PASSIVE_EVENTS: Partial<import('../../../sim/dex-formats').FormatData> = {
+	onBeforeSwitchIn(pokemon) {
+		// (clears a passive copied by Transform last time it was in)
+		if (!pokemon.m.passiveOn) {
+			pokemon.m.innates = [];
+			return;
+		}
+		// The passive follows the current form (it may have changed while
+		// switched out, e.g. Mega Evolution is permanent), unless it was chosen
+		// in the teambuilder or the Ability Randomizer gave it a random one.
+		const passive = currentPassiveOf(pokemon);
+		if (passive) pokemon.m.passive = this.toID(passive);
+		pokemon.m.innates = pokemon.m.passive && pokemon.m.passive !== pokemon.ability ? [pokemon.m.passive] : [];
+		const gassed = neutralizedByFoe(pokemon);
+		for (const innate of pokemon.m.innates) {
+			if (pokemon.hasAbility(innate)) continue;
+			// (a foe's Neutralizing Gas keeps it off until the gas goes away)
+			if (gassed && !this.dex.abilities.get(innate).flags['cantsuppress']) continue;
+			const effect = 'ability:' + innate;
+			pokemon.volatiles[effect] = this.initEffectState({id: effect, target: pokemon});
+		}
+	},
+	onSwitchInPriority: 101,
+	onSwitchIn(pokemon) {
+		// Behind an Illusion, show the passive of the Pokémon it looks like
+		// (the real one is shown when the Illusion breaks).
+		const shown = pokemon.illusion || pokemon;
+		const innates: ID[] = pokemon.illusion ?
+			(shown.m.passiveOn && shown.m.passive ? [shown.m.passive] : []) :
+			// (not a passive a foe's Neutralizing Gas is keeping off)
+			(pokemon.m.innates || []).filter((innate: ID) => pokemon.volatiles['ability:' + innate]);
+		for (const innate of innates) {
+			// (named after the ability, so every client shows it as that ability's name)
+			this.add('-start', pokemon, this.dex.abilities.get(innate).name, '[silent]');
+		}
+	},
+	onSwitchOut(pokemon) {
+		delete pokemon.m.teraShellResisted;
+		for (const innate of Object.keys(pokemon.volatiles).filter(i => i.startsWith('ability:'))) {
+			pokemon.removeVolatile(innate);
+		}
+	},
+	onFaint(pokemon) {
+		for (const innate of Object.keys(pokemon.volatiles).filter(i => i.startsWith('ability:'))) {
+			const innateEffect = this.dex.conditions.get(innate) as Effect;
+			this.singleEvent('End', innateEffect, null, pokemon);
+		}
+	},
+	// Battle Bond on anything but Greninja (Charizard, Infernape as a
+	// passive), as in PokéRogue: +1 Atk / Sp. Atk / Spe when it KOs a foe
+	// with a move, once each time it's sent in, and it can't be suppressed.
+	// (Greninja's form change is the ability's, see abilities.ts.)
+	onAfterFaint(length, target, source, effect) {
+		if (!source || effect?.effectType !== 'Move') return;
+		if (!source.hp || source.transformed || !source.side.foePokemonLeft()) return;
+		if (source.baseSpecies.baseSpecies === 'Greninja') return;
+		// (its own ability, its passive, or shared by its team in Chaos)
+		if (source.ability !== 'battlebond' && !source.m.innates?.includes('battlebond') &&
+			!source.volatiles['ability:battlebond']) return;
+		if (source.m.battleBondSwitchIn === source.previouslySwitchedIn) return;
+		source.m.battleBondSwitchIn = source.previouslySwitchedIn;
+		this.boost({atk: 1, spa: 1, spe: 1}, source, source, this.dex.abilities.get('battlebond'));
+	},
+};
+
+// ---------------------------------------------------
 // PokeRogue Fusion (PokéRogue's DNA Splicers)
 // ---------------------------------------------------
 
@@ -800,6 +921,23 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		},
 		// (a permanent form change's random ability: scripts.ts setAbility)
 	},
+	pokeroguepassives: {
+		effectType: 'Rule',
+		name: 'PokeRogue Passives',
+		desc: "Every Pok&eacute;mon also has its Pok&eacute;Rogue passive ability (which can be switched off in the " +
+			"teambuilder), as in the PokeRogue formats. For formats built on other data (PokeRogue Champions); " +
+			"PokeRogue Mod has passives already.",
+		onValidateSet(set, format, setHas) {
+			// (a passive chosen in the teambuilder is PokeRogue AAA's)
+			delete set.passiveAbility;
+			return ownPassiveProblems(this, set, setHas, this.dex.species.get(set.species));
+		},
+		onBegin() {
+			this.add('rule', 'PokeRogue Passives: Every Pokémon also has its PokéRogue passive ability');
+			for (const pokemon of this.getAllPokemon()) setUpPassive(this, pokemon);
+		},
+		...PASSIVE_EVENTS,
+	},
 	pokeroguemod: {
 		effectType: 'Rule',
 		name: 'PokeRogue Mod',
@@ -858,17 +996,6 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				problems.push(`${name}'s Tera Type has to be Bug: Shedinja's Tera Type can't be changed in PokéRogue.`);
 			}
 
-			const passiveBan = (forme: {species: Species, ability: string}, passiveID: string) => {
-				if (this.ruleTable.check(passiveID)) return true;
-				// "Pokemon + Ability" bans apply to the passive too.
-				return this.ruleTable.complexBans.some(([, , limit, bans]) => !limit && bans.includes(passiveID) &&
-					bans.every(ban => ban === passiveID ||
-						ban === 'pokemon:' + forme.species.id ||
-						ban === 'basepokemon:' + dex.toID(forme.species.baseSpecies) ||
-						(!ban.startsWith('pokemon:') && !ban.startsWith('basepokemon:') && !ban.startsWith('ability:') &&
-							setHas[ban])));
-			};
-
 			// A passive chosen in the teambuilder: only with 'PokeRogue Custom Passives'
 			// (PokeRogue AAA). Elsewhere the Pokémon has its own passive.
 			if (set.passiveAbility && !this.ruleTable.has('pokeroguecustompassives')) delete set.passiveAbility;
@@ -890,7 +1017,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 						// The chosen passive stays through form changes: check it against every form.
 						const {tierSpecies} = this.getValidationSpecies(set);
 						for (const forme of reachableFormes.call(this, set, species, tierSpecies)) {
-							if (passiveBan(forme, 'ability:' + passive.id)) {
+							if (passiveBanned(this, setHas, forme, 'ability:' + passive.id)) {
 								problems.push(`${forme.species.name}'s Passive ${passive.name} is banned`);
 								break;
 							}
@@ -901,17 +1028,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 
 			// A passive the format bans (as an ability, or as "Pokemon + Ability") has
 			// to be switched off in the teambuilder.
-			if (set.passive !== false && !set.passiveAbility) {
-				const {tierSpecies} = this.getValidationSpecies(set);
-				for (const forme of reachableFormes.call(this, set, species, tierSpecies)) {
-					const passive = passiveOf(forme.species);
-					if (!passive || dex.toID(passive) === dex.toID(forme.ability)) continue;
-					if (passiveBan(forme, 'ability:' + dex.toID(passive))) {
-						problems.push(`${forme.species.name}'s Passive ${dex.abilities.get(passive).name} is banned`);
-						break;
-					}
-				}
-			}
+			problems.push(...ownPassiveProblems(this, set, setHas, species));
 			return problems;
 		},
 		checkCanLearn(move, species, setSources, set) {
@@ -981,81 +1098,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					pokemon.canTerastallize = null;
 				}
 
-				pokemon.m.passiveOn = pokemon.set.passive !== false && !this.ruleTable.has('pokeroguenopassives');
-				pokemon.m.innates = [];
-				// PokeRogue Custom Passives: the passive chosen in the teambuilder, whatever form it's in
-				if (pokemon.set.passiveAbility && this.ruleTable.has('pokeroguecustompassives')) {
-					pokemon.m.chosenPassive = this.toID(pokemon.set.passiveAbility);
-				}
-				if (!pokemon.m.passiveOn) continue;
-				const passive = currentPassiveOf(pokemon);
-				if (!passive) continue;
-				pokemon.m.passive = this.toID(passive);
-				if (pokemon.m.passive !== pokemon.ability) pokemon.m.innates = [pokemon.m.passive];
+				setUpPassive(this, pokemon);
 			}
 		},
-		onBeforeSwitchIn(pokemon) {
-			// (clears a passive copied by Transform last time it was in)
-			if (!pokemon.m.passiveOn) {
-				pokemon.m.innates = [];
-				return;
-			}
-			// The passive follows the current form (it may have changed while
-			// switched out, e.g. Mega Evolution is permanent), unless it was chosen
-			// in the teambuilder or the Ability Randomizer gave it a random one.
-			const passive = currentPassiveOf(pokemon);
-			if (passive) pokemon.m.passive = this.toID(passive);
-			pokemon.m.innates = pokemon.m.passive && pokemon.m.passive !== pokemon.ability ? [pokemon.m.passive] : [];
-			const gassed = neutralizedByFoe(pokemon);
-			for (const innate of pokemon.m.innates) {
-				if (pokemon.hasAbility(innate)) continue;
-				// (a foe's Neutralizing Gas keeps it off until the gas goes away)
-				if (gassed && !this.dex.abilities.get(innate).flags['cantsuppress']) continue;
-				const effect = 'ability:' + innate;
-				pokemon.volatiles[effect] = this.initEffectState({id: effect, target: pokemon});
-			}
-		},
-		onSwitchInPriority: 101,
-		onSwitchIn(pokemon) {
-			// Behind an Illusion, show the passive of the Pokémon it looks like
-			// (the real one is shown when the Illusion breaks).
-			const shown = pokemon.illusion || pokemon;
-			const innates: ID[] = pokemon.illusion ?
-				(shown.m.passiveOn && shown.m.passive ? [shown.m.passive] : []) :
-				// (not a passive a foe's Neutralizing Gas is keeping off)
-				(pokemon.m.innates || []).filter((innate: ID) => pokemon.volatiles['ability:' + innate]);
-			for (const innate of innates) {
-				// (named after the ability, so every client shows it as that ability's name)
-				this.add('-start', pokemon, this.dex.abilities.get(innate).name, '[silent]');
-			}
-		},
-		onSwitchOut(pokemon) {
-			delete pokemon.m.teraShellResisted;
-			for (const innate of Object.keys(pokemon.volatiles).filter(i => i.startsWith('ability:'))) {
-				pokemon.removeVolatile(innate);
-			}
-		},
-		onFaint(pokemon) {
-			for (const innate of Object.keys(pokemon.volatiles).filter(i => i.startsWith('ability:'))) {
-				const innateEffect = this.dex.conditions.get(innate) as Effect;
-				this.singleEvent('End', innateEffect, null, pokemon);
-			}
-		},
-		// Battle Bond on anything but Greninja (Charizard, Infernape as a
-		// passive), as in PokéRogue: +1 Atk / Sp. Atk / Spe when it KOs a foe
-		// with a move, once each time it's sent in, and it can't be suppressed.
-		// (Greninja's form change is the ability's, see abilities.ts.)
-		onAfterFaint(length, target, source, effect) {
-			if (!source || effect?.effectType !== 'Move') return;
-			if (!source.hp || source.transformed || !source.side.foePokemonLeft()) return;
-			if (source.baseSpecies.baseSpecies === 'Greninja') return;
-			// (its own ability, its passive, or shared by its team in Chaos)
-			if (source.ability !== 'battlebond' && !source.m.innates?.includes('battlebond') &&
-				!source.volatiles['ability:battlebond']) return;
-			if (source.m.battleBondSwitchIn === source.previouslySwitchedIn) return;
-			source.m.battleBondSwitchIn = source.previouslySwitchedIn;
-			this.boost({atk: 1, spa: 1, spe: 1}, source, source, this.dex.abilities.get('battlebond'));
-		},
+		// The passive in battle (shared with the PokeRogue Passives rule)
+		...PASSIVE_EVENTS,
 		// PokéRogue's OHKO accuracy: 30% (20% for Sheer Cold from a non-Ice user)
 		// + 100 x (1 - target's level / user's level), instead of + the level
 		// difference. The same at equal levels; it only changes things when the

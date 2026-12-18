@@ -423,6 +423,25 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			'Smeargle + Prankster', // priority Spore
 		],
 	},
+	{
+		name: '[Gen 9 Champions] PokeRogue BSS Reg M-D',
+		desc: `Pok&eacute;mon Champions' Battle Stadium Singles, Regulation M-D (its Pok&eacute;mon, stats, items, ` +
+			`move lists and battle rules), with every Pok&eacute;mon's Pok&eacute;Rogue passive ability (switched ` +
+			`on or off in the teambuilder) and its Pok&eacute;Rogue egg moves on top of its Champions moves.`,
+		mod: 'championspokerogue',
+		bestOfDefault: true,
+		ruleset: ['Flat Rules', 'VGC Timer', 'PokeRogue Passives'],
+	},
+	{
+		name: '[Gen 9 Champions] PokeRogue VGC Reg M-D',
+		desc: `Pok&eacute;mon Champions' VGC 2026, Regulation M-D (its Pok&eacute;mon, stats, items, move lists ` +
+			`and battle rules), with every Pok&eacute;mon's Pok&eacute;Rogue passive ability (switched on or off in ` +
+			`the teambuilder) and its Pok&eacute;Rogue egg moves on top of its Champions moves.`,
+		mod: 'championspokerogue',
+		gameType: 'doubles',
+		bestOfDefault: true,
+		ruleset: ['Flat Rules', 'VGC Timer', 'Open Team Sheets', 'PokeRogue Passives'],
+	},
 ];
 
 // ========================================================
