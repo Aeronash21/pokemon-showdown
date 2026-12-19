@@ -19,10 +19,14 @@ function mon(species, moves, extra = {}) {
 		evs: { hp: 252 }, ivs: {}, nature: 'Hardy', ...extra,
 	};
 }
+// (a Challenger team: 4 to 6 Pokémon, so a lead and these)
 const FILLER = [
 	mon('Chansey', ['splash'], { ability: 'Natural Cure' }),
 	mon('Blissey', ['splash'], { ability: 'Natural Cure' }),
+	mon('Snorlax', ['splash'], { ability: 'Thick Fat' }),
 ];
+// (a Boss team: exactly 3 Pokémon, the boss first, and it picks 1)
+const BOSS_EXTRA = [mon('Magikarp', ['splash'], { ability: 'Swift Swim' }), mon('Feebas', ['splash'], { ability: 'Swift Swim' })];
 const NO_BUFFS = { vitamins: 0, damageTokens: 0, protectionTokens: 0, recoveryTokens: 0, extraBars: 0 };
 /**
  * A battle with `lead` (and two more) against the boss `boss`, past Team
@@ -35,7 +39,7 @@ function bossBattle(lead, boss, seed = 'gen5,0000000000000007', buffs = NO_BUFFS
 	try {
 		const battle = new Sim.Battle({ formatid: FORMAT, seed });
 		battle.setPlayer('p1', { name: 'Challenger', team: [lead, ...FILLER] });
-		battle.setPlayer('p2', { name: 'Boss', team: [boss] });
+		battle.setPlayer('p2', { name: 'Boss', team: [boss, ...BOSS_EXTRA] });
 		battle.makeChoices('team 123', 'team 1');
 		return battle;
 	} finally {
@@ -59,8 +63,9 @@ describe('PokeRogue Boss Battle (bars and move changes, without the buffs)', () 
 		assert(boss.m.passiveOn, 'a boss always has its passive');
 	});
 
-	it('ends in a tie unless exactly one side has a single Pokémon', () => {
-		for (const teams of [[[mon('Mew', ['splash'])], [mon('Mewtwo', ['splash'])]], [FILLER, FILLER]]) {
+	it('ends in a tie unless exactly one side is a Boss team (3 Pokémon)', () => {
+		const bossTeam = boss => [mon(boss, ['splash']), ...BOSS_EXTRA];
+		for (const teams of [[bossTeam('Mew'), bossTeam('Mewtwo')], [[mon('Mew', ['splash']), ...FILLER], FILLER.concat(BOSS_EXTRA)]]) {
 			const battle = new Sim.Battle({ formatid: FORMAT, seed: 'gen5,0000000000000007' });
 			battle.setPlayer('p1', { name: 'A', team: teams[0] });
 			battle.setPlayer('p2', { name: 'B', team: teams[1] });
@@ -68,6 +73,26 @@ describe('PokeRogue Boss Battle (bars and move changes, without the buffs)', () 
 			assert(battle.ended);
 			assert.equal(battle.winner, '');
 		}
+	});
+
+	it('the boss brings 3 and picks 1 at Team Preview; the challenger brings 4 to 6 and picks 3', () => {
+		const battle = new Sim.Battle({ formatid: FORMAT, seed: 'gen5,0000000000000007' });
+		battle.setPlayer('p1', { name: 'Challenger', team: [mon('Mew', ['splash']), ...FILLER] });
+		battle.setPlayer('p2', { name: 'Boss', team: [mon('Magikarp', ['splash']), mon('Mewtwo', ['splash']), mon('Feebas', ['splash'])] });
+		assert.equal(battle.p1.activeRequest.maxChosenTeamSize, 3);
+		assert.equal(battle.p2.activeRequest.maxChosenTeamSize, 1);
+		battle.makeChoices('team 1234', 'team 2');
+		assert.deepEqual(battle.p1.pokemon.map(p => p.name), ['Mew', 'Chansey', 'Blissey']);
+		assert.deepEqual(battle.p2.pokemon.map(p => p.name), ['Mewtwo']);
+		const boss = battle.p2.active[0];
+		assert.equal(boss.m.bossSegments, 4 + BOSS_BUFFS.singles.extraBars);
+		assert(battle.log.includes(`|-bossbar|p2a: Mewtwo|${boss.m.bossSegments}|${boss.m.bossSegments - 1}`));
+		assert(!battle.p1.active[0].m.bossSegments);
+		// both teams are legal
+		const validator = Sim.TeamValidator.get(FORMAT);
+		const legal = team => validator.validateTeam(team.map(set => ({ ...set, evs: { hp: 4 } })));
+		assert.equal(legal([mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA]), null);
+		assert.equal(legal([mon('Mew', ['psychic'], { ability: 'Synchronize' }), ...FILLER.map(set => ({ ...set, moves: ['tackle'] }))]), null);
 	});
 
 	it("follows PokéRogue's segment damage formula", () => {
@@ -297,10 +322,10 @@ describe('PokeRogue Boss Battle 2v1', () => {
 	}
 
 	it("leaves the boss's ally's seat empty, whichever side the boss is on", () => {
-		assert.deepEqual(bossBattleEmptySeats([Sim.Teams.pack(A), Sim.Teams.pack([mon('Mewtwo', ['psystrike'])])]), ['p4']);
-		assert.deepEqual(bossBattleEmptySeats([Sim.Teams.pack([mon('Mewtwo', ['psystrike'])]), Sim.Teams.pack(A)]), ['p3']);
+		assert.deepEqual(bossBattleEmptySeats([Sim.Teams.pack(A), Sim.Teams.pack([mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA])]), ['p4']);
+		assert.deepEqual(bossBattleEmptySeats([Sim.Teams.pack([mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA]), Sim.Teams.pack(A)]), ['p3']);
 		for (const bossFirst of [false, true]) {
-			const boss = [mon('Mewtwo', ['psystrike'])];
+			const boss = [mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA];
 			const battle = bossFirst ? battle2v1(boss, A, B) : battle2v1(A, boss, B);
 			const bossSide = bossFirst ? battle.p1 : battle.p2;
 			const empty = bossFirst ? battle.p3 : battle.p4;
@@ -313,7 +338,7 @@ describe('PokeRogue Boss Battle 2v1', () => {
 	});
 
 	it('gives the 2v1 boss 3 more bars and more tokens', () => {
-		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike'])], B);
+		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA], B);
 		const boss = battle.p2.active[0];
 		assert.equal(boss.m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + 3);
 		assert.equal(boss.m.bossDamageTokens, 12);
@@ -322,7 +347,7 @@ describe('PokeRogue Boss Battle 2v1', () => {
 	});
 
 	it('lets the boss win alone, also when a challenger forfeits', () => {
-		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike'])], B);
+		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA], B);
 		battle.lose('p3');
 		assert(battle.ended);
 		assert.equal(battle.winner, 'P2');
@@ -330,7 +355,7 @@ describe('PokeRogue Boss Battle 2v1', () => {
 	});
 
 	it('lets the challengers win together', () => {
-		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike'], { level: 1 })], B);
+		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike'], { level: 1 }), ...BOSS_EXTRA], B);
 		for (let i = 0; i < 20 && !battle.ended; i++) {
 			for (const side of battle.sides) {
 				if (side.activeRequest && !side.activeRequest.wait) battle.choose(side.id, 'default');

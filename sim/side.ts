@@ -174,6 +174,11 @@ export class Side {
 	foe: Side = null!; // set in battle.start()
 	/** Only exists in multi battle, for the allied side */
 	allySide: Side | null = null; // set in battle.start()
+	/**
+	 * How many Pokémon this side picks at Team Preview, if not the format's
+	 * Picked Team Size (PokeRogue Boss Battle: the boss picks 1)
+	 */
+	teamPreviewPick: number | null = null;
 	team: PokemonSet[];
 	pokemon: Pokemon[];
 	active: Pokemon[];
@@ -1025,7 +1030,7 @@ export class Side {
 	 * supporting it.
 	 */
 	pickedTeamSize() {
-		return Math.min(this.pokemon.length, this.battle.ruleTable.pickedTeamSize || Infinity);
+		return Math.min(this.pokemon.length, this.teamPreviewPick || this.battle.ruleTable.pickedTeamSize || Infinity);
 	}
 
 	chooseTeam(data?: string) {

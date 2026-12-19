@@ -49,8 +49,9 @@ describe('Simulator abstraction layer features', () => {
 		});
 
 		it("leaves the boss's ally's seat empty, and starts when the second challenger joins", () => {
-			const challenger = 'Garchomp||||earthquake|||||||]Chansey||||seismictoss|||||||';
-			const boss = 'Mewtwo||||psystrike|||||||';
+			const challenger = 'Garchomp||||earthquake|||||||]Chansey||||seismictoss|||||||]' +
+				'Blissey||||seismictoss|||||||]Snorlax||||bodyslam|||||||';
+			const boss = 'Mewtwo||||psystrike|||||||]Magikarp||||splash|||||||]Feebas||||splash|||||||';
 			const [ash, giovanni, misty, brock] = ['Ash', 'Giovanni', 'Misty', 'Brock'].map(name => makeUser(name));
 			users.push(ash, giovanni, misty, brock);
 			room = Rooms.createBattle({

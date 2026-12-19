@@ -1434,7 +1434,7 @@ export class Battle {
 		case 'teampreview':
 			for (let i = 0; i < this.sides.length; i++) {
 				const side = this.sides[i];
-				const maxChosenTeamSize = this.ruleTable.pickedTeamSize || undefined;
+				const maxChosenTeamSize = side.teamPreviewPick || this.ruleTable.pickedTeamSize || undefined;
 				requests[i] = { teamPreview: true, maxChosenTeamSize, side: side.getRequestData() };
 			}
 			break;

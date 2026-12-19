@@ -501,20 +501,26 @@ export const BOSS_BUFFS = {
  */
 export const BOSS_EMPTY_SEAT_TEAM = 'MissingNo.|||No Ability|splash|||||||';
 export const BOSS_EMPTY_SEAT_NAME = 'Empty seat';
+/**
+ * PokeRogue Boss Battle: a Boss team has exactly this many Pokémon, and picks
+ * 1 of them at Team Preview to be the boss; a Challenger team has more (up to
+ * 6), and picks 3.
+ */
+export const BOSS_TEAM_SIZE = 3;
 export function isBossEmptySeat(side: Side | null | undefined) {
 	return !!side && side.pokemon.length === 1 && side.pokemon[0].species.id === 'missingno';
 }
 /**
  * For the server, when a 2v1 Boss Battle is made: the seats left empty, from
- * the first two players' (packed) teams. The one with a single Pokémon is the
- * boss, and its ally's seat is empty (p1's ally is p3, p2's is p4). Without
+ * the first two players' (packed) teams. The one with BOSS_TEAM_SIZE Pokémon is
+ * the boss, and its ally's seat is empty (p1's ally is p3, p2's is p4). Without
  * exactly one boss, both other seats are left empty, and the battle ends in a
  * tie right away, saying why.
  */
 export function bossBattleEmptySeats(teams: (string | null | undefined)[]): SideID[] {
 	const sizes = [teams[0], teams[1]].map(team => (team ? team.split(']').length : 0));
-	if (sizes[0] === 1 && sizes[1] !== 1) return ['p3'];
-	if (sizes[1] === 1 && sizes[0] !== 1) return ['p4'];
+	if (sizes[0] === BOSS_TEAM_SIZE && sizes[1] !== BOSS_TEAM_SIZE) return ['p3'];
+	if (sizes[1] === BOSS_TEAM_SIZE && sizes[0] !== BOSS_TEAM_SIZE) return ['p4'];
 	return ['p3', 'p4'];
 }
 
@@ -669,34 +675,51 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 	pokeroguebossbattlemod: {
 		effectType: 'Rule',
 		name: 'PokeRogue Boss Battle Mod',
-		desc: "One player's team is a single boss Pok&eacute;mon with Pok&eacute;Rogue's boss bars (shields), and it " +
-			"always has its passive; the other player's team is the challenger. In a multi battle (2v1), two " +
-			"challengers face the boss, whose ally's seat is empty.",
+		desc: "One player is the boss: their team has exactly 3 Pok&eacute;mon, and they pick 1 at Team Preview, which " +
+			"battles with Pok&eacute;Rogue's boss bars (shields) and always has its passive. The other player is the " +
+			"challenger: a team of 4 to 6, of which they pick 3. In a multi battle (2v1), two challengers face the " +
+			"boss, whose ally's seat is empty.",
 		onBegin() {
-			let bossSide: Side | undefined;
+			// who's the boss: the side with BOSS_TEAM_SIZE Pokémon, which picks 1 at Team Preview
+			const isBossTeam = (side: Side | null) => side?.pokemon.length === BOSS_TEAM_SIZE && !isBossEmptySeat(side);
+			let bossSide: Side | null = null;
 			if (this.gameType === 'multi') {
 				const emptySeats = this.sides.filter(isBossEmptySeat);
 				for (const side of emptySeats) side.pokemonLeft = 0;
 				const ally = emptySeats.length === 1 ? emptySeats[0].allySide : null;
-				if (ally?.pokemon.length === 1 && !isBossEmptySeat(ally)) {
+				if (isBossTeam(ally) && this.sides.filter(isBossTeam).length === 1) {
 					bossSide = ally;
 				} else {
-					this.add('message', "A 2v1 Boss Battle needs one Boss team (a single Pokémon) to challenge, or be " +
-						"challenged by, a Challenger team, so it ends in a tie.");
+					this.add('message', `A 2v1 Boss Battle needs one Boss team (exactly ${BOSS_TEAM_SIZE} Pokémon) to ` +
+						"challenge, or be challenged by, a Challenger team (4 to 6), so it ends in a tie.");
 					this.tie();
 					return;
 				}
 			} else {
-				const bossSides = this.sides.filter(side => side.pokemon.length === 1);
+				const bossSides = this.sides.filter(isBossTeam);
 				if (bossSides.length !== 1) {
 					this.add('message', bossSides.length ?
-						"Both teams are bosses (a single Pokémon each)." : "Neither team is a boss (a single Pokémon).");
-					this.add('message', "A Boss Battle needs one Boss team and one Challenger team, so it ends in a tie.");
+						`Both teams are Boss teams (exactly ${BOSS_TEAM_SIZE} Pokémon each).` :
+						`Neither team is a Boss team (exactly ${BOSS_TEAM_SIZE} Pokémon).`);
+					this.add('message', `A Boss Battle needs one Boss team (${BOSS_TEAM_SIZE} Pokémon) and one ` +
+						"Challenger team (4 to 6), so it ends in a tie.");
 					this.tie();
 					return;
 				}
 				bossSide = bossSides[0];
 			}
+			bossSide.teamPreviewPick = 1;
+		},
+		/** The boss, once it's picked at Team Preview: its bars, buffs and passive */
+		onBattleStart() {
+			// the empty seat shows no Poké Balls
+			for (const side of this.sides) {
+				if (!isBossEmptySeat(side)) continue;
+				const i = this.log.lastIndexOf(`|teamsize|${side.id}|1`);
+				if (i >= 0) this.log[i] = `|teamsize|${side.id}|0`;
+			}
+			const bossSide = this.sides.find(side => side.teamPreviewPick === 1 && !isBossEmptySeat(side));
+			if (!bossSide) return;
 			const boss = bossSide.pokemon[0];
 			const buffs = BOSS_BUFFS[this.gameType === 'multi' ? 'multi' : 'singles'];
 			boss.m.bossSegments = bossSegmentsFor(boss.level, boss.species) + buffs.extraBars;
@@ -759,14 +782,6 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			const amount = Math.min(Math.max(1, Math.floor(pokemon.maxhp * tokens * 2 / 100)), pokemon.maxhp - 1 - pokemon.hp);
 			pokemon.heal(amount);
 			this.add('-heal', pokemon, pokemon.getHealth, '[from] item: Recovery Token');
-		},
-		onBattleStart() {
-			// the empty seat shows no Poké Balls
-			for (const side of this.sides) {
-				if (!isBossEmptySeat(side)) continue;
-				const i = this.log.lastIndexOf(`|teamsize|${side.id}|1`);
-				if (i >= 0) this.log[i] = `|teamsize|${side.id}|0`;
-			}
 		},
 		onSwitchIn(pokemon) {
 			if (pokemon.m.bossSegments) {
