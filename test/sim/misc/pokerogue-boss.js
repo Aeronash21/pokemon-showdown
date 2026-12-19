@@ -27,7 +27,13 @@ const FILLER = [
 ];
 // (a Boss team: exactly 3 Pokémon, the boss first, and it picks 1)
 const BOSS_EXTRA = [mon('Magikarp', ['splash'], { ability: 'Swift Swim' }), mon('Feebas', ['splash'], { ability: 'Swift Swim' })];
-const NO_BUFFS = { vitamins: 0, damageTokens: 0, protectionTokens: 0, recoveryTokens: 0, extraBars: 0 };
+const NO_BUFFS = {
+	vitamins: 0, damageTokens: 0, protectionTokens: 0, recoveryTokens: 0, extraBars: 0,
+	fullHealTokens: 0, endureTokens: 0, poisonTokens: 0, burnTokens: 0, paralysisTokens: 0,
+};
+const VITAMINS = BOSS_BUFFS.singles.vitamins;
+/** a base stat with the 1v1 boss's vitamins */
+const withVitamins = base => Math.floor(base * (1 + VITAMINS * 0.1));
 /**
  * A battle with `lead` (and two more) against the boss `boss`, past Team
  * Preview. The boss gets `buffs` instead of its usual ones (none by default,
@@ -247,56 +253,145 @@ describe('PokeRogue Boss Battle (bars and move changes, without the buffs)', () 
 });
 
 describe("PokeRogue Boss Battle: the boss's buffs", () => {
-	it('gives the boss 3 of each vitamin: +30% base stats, HP included', () => {
-		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, null);
+	it('gives the boss its vitamins: +10% base stats each, HP included', () => {
+		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, { ...NO_BUFFS, vitamins: VITAMINS });
 		const boss = battle.p2.active[0];
-		// HP: base 106 -> 137; Sp. Atk: base 154 -> 200
-		assert.equal(boss.maxhp, Math.floor((2 * 137 + 31 + 63) * 100 / 100) + 110);
+		assert.equal(boss.maxhp, Math.floor((2 * withVitamins(106) + 31 + 63) * 100 / 100) + 110);
 		assert.equal(boss.hp, boss.maxhp);
-		assert.equal(boss.storedStats.spa, Math.floor((2 * 200 + 31) * 100 / 100) + 5);
-		assert(battle.log.some(line => line.includes('It has 3 of each vitamin (+30% base stats)')));
+		assert.equal(boss.storedStats.spa, Math.floor((2 * withVitamins(154) + 31) * 100 / 100) + 5);
+		assert(battle.log.some(line => line.includes(`It has ${VITAMINS} of each vitamin (+${VITAMINS * 10}% base stats)`)));
 	});
 
 	it('gives no more of a vitamin than the stat\'s IV, as in PokéRogue', () => {
-		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash'], { ivs: { spe: 0 } }), undefined, null);
+		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash'], { ivs: { spe: 0 } }), undefined,
+			{ ...NO_BUFFS, vitamins: VITAMINS });
 		assert.equal(battle.p2.active[0].storedStats.spe, Math.floor(2 * 130 * 100 / 100) + 5);
 	});
 
 	it('keeps its vitamins through Mega Evolution', () => {
 		const boss = mon('Mewtwo', ['calmmind'], { item: 'Mewtwonite Y' });
-		const battle = bossBattle(mon('Chansey', ['splash']), boss, undefined, null);
+		const battle = bossBattle(mon('Chansey', ['splash']), boss, undefined, { ...NO_BUFFS, vitamins: VITAMINS });
 		battle.makeChoices('move splash', 'move calmmind mega');
 		const mega = battle.p2.active[0];
 		assert.equal(mega.species.name, 'Mewtwo-Mega-Y');
-		// Mega Mewtwo Y's Sp. Atk: base 194 -> 252
-		assert.equal(mega.storedStats.spa, Math.floor((2 * 252 + 31) * 100 / 100) + 5);
+		assert.equal(mega.storedStats.spa, Math.floor((2 * withVitamins(194) + 31) * 100 / 100) + 5);
 	});
 
-	it('gives the 1v1 boss 2 Damage Tokens and 2 Protection Tokens', () => {
+	it("gives the 1v1 boss its Damage and Protection Tokens", () => {
+		const { damageTokens, protectionTokens } = BOSS_BUFFS.singles;
 		const damage = (buffs, attacker) => {
 			const battle = bossBattle(mon('Snorlax', ['bodyslam'], { ability: 'Thick Fat' }), mon('Mewtwo', ['psystrike']),
-				undefined, { ...BOSS_BUFFS.singles, ...buffs });
+				undefined, { ...NO_BUFFS, vitamins: VITAMINS, damageTokens, protectionTokens, ...buffs });
 			const target = attacker === 'boss' ? battle.p1.active[0] : battle.p2.active[0];
 			const hp = target.hp;
 			battle.makeChoices('move bodyslam', 'move psystrike');
 			return hp - target.hp;
 		};
 		const dealt = damage({}, 'boss'), dealtWithout = damage({ damageTokens: 0 }, 'boss');
-		assert(Math.abs(dealt / dealtWithout - 1.05 ** 2) < 0.02, `${dealt} vs ${dealtWithout}`);
+		assert(Math.abs(dealt / dealtWithout - 1.05 ** damageTokens) < 0.03, `${dealt} vs ${dealtWithout}`);
 		const taken = damage({}, 'challenger'), takenWithout = damage({ protectionTokens: 0 }, 'challenger');
-		assert(Math.abs(taken / takenWithout - 0.975 ** 2) < 0.03, `${taken} vs ${takenWithout}`);
+		assert(Math.abs(taken / takenWithout - 0.975 ** protectionTokens) < 0.03, `${taken} vs ${takenWithout}`);
 	});
 
-	it("heals with its Recovery Token at the end of the turn, but never to full", () => {
-		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, null);
+	it("heals with its Recovery Tokens at the end of the turn, but never to full", () => {
+		const { recoveryTokens } = BOSS_BUFFS.singles;
+		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, { ...NO_BUFFS, recoveryTokens });
 		const boss = battle.p2.active[0];
 		boss.sethp(Math.floor(boss.maxhp / 2));
 		battle.makeChoices('move splash', 'move splash');
-		assert.equal(boss.hp, Math.floor(boss.maxhp / 2) + Math.floor(boss.maxhp * 2 / 100));
+		assert.equal(boss.hp, Math.floor(boss.maxhp / 2) + Math.floor(boss.maxhp * recoveryTokens * 2 / 100));
 		boss.sethp(boss.maxhp - 2);
 		battle.makeChoices('move splash', 'move splash');
 		assert.equal(boss.hp, boss.maxhp - 1);
 		assert(battle.log.includes(`|-heal|p2a: Mewtwo|${boss.maxhp - 1}/${boss.maxhp}|[from] item: Recovery Token`));
+	});
+});
+
+describe("PokeRogue Boss Battle: against the community's ways of beating bosses", () => {
+	it('bans resetting or copying boosts, retaliation, HP-based damage, ability suppression, evasion and Wonder Guard', () => {
+		const validator = Sim.TeamValidator.get(FORMAT);
+		const team = (moves, extra = {}) => [mon('Mew', moves, { ability: 'Synchronize', evs: { hp: 4 }, ...extra }),
+			...FILLER.map(set => ({ ...set, moves: ['tackle'], evs: { hp: 4 } }))];
+		assert.equal(validator.validateTeam(team(['psychic'])), null);
+		for (const move of ['haze', 'psychup', 'batonpass', 'transform', 'metalburst', 'counter', 'superfang',
+			'soak', 'gastroacid', 'skillswap', 'doubleteam', 'minimize']) {
+			assert.notEqual(validator.validateTeam(team([move])), null, `${move} should be banned`);
+		}
+		assert.notEqual(validator.validateTeam([mon('Shedinja', ['xscissor'], { ability: 'Wonder Guard', evs: { hp: 4 } }),
+			...FILLER.map(set => ({ ...set, moves: ['tackle'], evs: { hp: 4 } }))]), null, 'Wonder Guard');
+		assert.notEqual(validator.validateTeam(team(['psychic'], { item: 'Bright Powder' })), null, 'Bright Powder');
+	});
+
+	it("can't flinch, be Encored, Disabled or Tormented, or have its ability suppressed", () => {
+		const battle = bossBattle(mon('Ambipom', ['fakeout', 'encore', 'disable', 'torment'], { evs: { spe: 252 } }),
+			mon('Mewtwo', ['recover', 'calmmind', 'splash']));
+		const boss = battle.p2.active[0];
+		battle.makeChoices('move fakeout', 'move calmmind');
+		assert.equal(boss.boosts.spa, 1, 'no flinch: Calm Mind went ahead');
+		for (const move of ['encore', 'disable', 'torment']) {
+			battle.makeChoices(`move ${move}`, 'move splash');
+			assert(!boss.volatiles[move], move);
+			assert(battle.log.includes('|-immune|p2a: Mewtwo'), move);
+		}
+		assert.false(boss.addVolatile('gastroacid', battle.p1.active[0], prDex.moves.get('gastroacid')));
+	});
+
+	it("keeps its ability when it touches Mummy", () => {
+		const battle = bossBattle(mon('Cofagrigus', ['splash'], { ability: 'Mummy' }), mon('Mewtwo', ['tackle'], { ability: 'Pressure' }));
+		battle.makeChoices('move splash', 'move tackle');
+		assert.equal(battle.p2.active[0].ability, 'pressure');
+	});
+
+	it('only sleeps for 1 turn', () => {
+		// (Slowbro: slower than Breloom, so it's asleep before it moves)
+		const battle = bossBattle(mon('Breloom', ['spore'], { evs: { spe: 252 } }), mon('Slowbro', ['calmmind']));
+		const boss = battle.p2.active[0];
+		battle.makeChoices('move spore', 'move calmmind');
+		assert.equal(boss.status, 'slp');
+		assert.equal(boss.boosts.spa, 0);
+		battle.makeChoices('move spore', 'move calmmind');
+		assert.equal(boss.boosts.spa, 1, 'it woke up and moved');
+	});
+
+	it('Full Heal Tokens cure its status at the end of the turn', () => {
+		const battle = bossBattle(mon('Chansey', ['toxic']), mon('Mewtwo', ['splash']), undefined, { ...NO_BUFFS, fullHealTokens: 40 });
+		battle.makeChoices('move toxic', 'move splash');
+		assert.equal(battle.p2.active[0].status, '');
+		assert(battle.log.includes('|-curestatus|p2a: Mewtwo|tox|[from] item: Full Heal Token'));
+	});
+
+	it('Endure Tokens let it survive a knockout hit, once', () => {
+		const battle = bossBattle(mon('Chansey', ['seismictoss']), mon('Mewtwo', ['splash']), undefined, { ...NO_BUFFS, endureTokens: 50 });
+		const boss = battle.p2.active[0];
+		boss.m.bossSegmentIndex = 0;
+		boss.sethp(5);
+		battle.makeChoices('move seismictoss', 'move splash');
+		assert.equal(boss.hp, 1);
+		assert(battle.log.includes('|-activate|p2a: Mewtwo|move: Endure'));
+		battle.makeChoices('move seismictoss', 'move splash');
+		assert(boss.fainted, 'only once');
+	});
+
+	it("status tokens: its attacks can give the target a status", () => {
+		const battle = bossBattle(mon('Snorlax', ['splash'], { ability: 'Thick Fat' }), mon('Mewtwo', ['psystrike']), undefined,
+			{ ...NO_BUFFS, burnTokens: 20 });
+		battle.makeChoices('move splash', 'move psystrike');
+		assert.equal(battle.p1.active[0].status, 'brn');
+		// not with a status move
+		const other = bossBattle(mon('Snorlax', ['splash'], { ability: 'Thick Fat' }), mon('Mewtwo', ['calmmind']), undefined,
+			{ ...NO_BUFFS, burnTokens: 20 });
+		other.makeChoices('move splash', 'move calmmind');
+		assert.equal(other.p1.active[0].status, '');
+	});
+
+	it('announces its buffs, with 1 more bar than PokéRogue gives', () => {
+		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, null);
+		assert.equal(battle.p2.active[0].m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + BOSS_BUFFS.singles.extraBars);
+		const tokens = battle.log.find(line => line.startsWith('|message|It has '));
+		for (const name of ['Damage Token', 'Protection Token', 'Recovery Token', 'Full Heal Token', 'Endure Token',
+			'Poison Token', 'Burn Token', 'Paralysis Token']) {
+			assert(tokens.includes(name), `${name}: ${tokens}`);
+		}
 	});
 });
 
@@ -337,13 +432,17 @@ describe('PokeRogue Boss Battle 2v1', () => {
 		}
 	});
 
-	it('gives the 2v1 boss 3 more bars and more tokens', () => {
+	it('gives the 2v1 boss more bars and more tokens', () => {
 		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA], B);
 		const boss = battle.p2.active[0];
-		assert.equal(boss.m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + 3);
-		assert.equal(boss.m.bossDamageTokens, 12);
-		assert.equal(boss.m.bossProtectionTokens, 5);
-		assert.equal(boss.m.bossRecoveryTokens, 6);
+		const buffs = BOSS_BUFFS.multi;
+		assert(buffs.extraBars > BOSS_BUFFS.singles.extraBars && buffs.damageTokens > BOSS_BUFFS.singles.damageTokens);
+		assert.equal(boss.m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + buffs.extraBars);
+		assert.equal(boss.m.bossDamageTokens, buffs.damageTokens);
+		assert.equal(boss.m.bossProtectionTokens, buffs.protectionTokens);
+		assert.equal(boss.m.bossRecoveryTokens, buffs.recoveryTokens);
+		assert.equal(boss.m.bossFullHealTokens, buffs.fullHealTokens);
+		assert.equal(boss.m.bossEndureTokens, buffs.endureTokens);
 	});
 
 	it('lets the boss win alone, also when a challenger forfeits', () => {

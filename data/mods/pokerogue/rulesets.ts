@@ -488,10 +488,32 @@ export function breakBossSegments(battle: Battle, pokemon: Pokemon, segmentIndex
  * 600+ base stat bosses: the 1v1 boss went from winning 31% to 73%, the 2v1
  * boss from 0% to 61%.)
  */
+// Tuned by simulation (both sides playing the same simple AI with strong level-100
+// random-battle sets, ~1000 battles each) so challengers win about 40% of the time.
 export const BOSS_BUFFS = {
-	singles: { vitamins: 3, damageTokens: 2, protectionTokens: 2, recoveryTokens: 1, extraBars: 0 },
-	multi: { vitamins: 3, damageTokens: 12, protectionTokens: 5, recoveryTokens: 6, extraBars: 3 },
+	singles: {
+		vitamins: 1, damageTokens: 1, protectionTokens: 1, recoveryTokens: 1, extraBars: 1,
+		fullHealTokens: 2, endureTokens: 2, poisonTokens: 1, burnTokens: 1, paralysisTokens: 1,
+	},
+	multi: {
+		vitamins: 6, damageTokens: 9, protectionTokens: 7, recoveryTokens: 4, extraBars: 3,
+		fullHealTokens: 5, endureTokens: 5, poisonTokens: 2, burnTokens: 2, paralysisTokens: 2,
+	},
 };
+/**
+ * A boss's status tokens (PokéRogue's EnemyAttackStatusEffectChanceModifier):
+ * each of its attacks that hits has, per token, this % chance to give the
+ * target that status (tried in a random order, until one sticks).
+ */
+const BOSS_STATUS_TOKENS = [
+	['poisonTokens', 'psn', 5, 'Poison Token'],
+	['burnTokens', 'brn', 5, 'Burn Token'],
+	['paralysisTokens', 'par', 2.5, 'Paralysis Token'],
+] as const;
+/** Volatiles a boss can't get: it can't flinch or be locked into, or out of, its moves, and its abilities stay. */
+const BOSS_IMMUNE_VOLATILES = ['flinch', 'encore', 'disable', 'torment', 'gastroacid'];
+/** Abilities that would replace a boss's ability when it makes contact with them */
+const ABILITY_CHANGING_ABILITIES = ['mummy', 'lingeringaroma', 'wanderingspirit'];
 
 /**
  * [Gen 9] PokeRogue Boss Battle 2v1 is a multi battle in which the boss fights
@@ -733,6 +755,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			boss.m.bossDamageTokens = buffs.damageTokens;
 			boss.m.bossProtectionTokens = buffs.protectionTokens;
 			boss.m.bossRecoveryTokens = buffs.recoveryTokens;
+			boss.m.bossFullHealTokens = buffs.fullHealTokens;
+			boss.m.bossEndureTokens = buffs.endureTokens;
+			boss.m.bossStatusTokens = BOSS_STATUS_TOKENS
+				.filter(([key]) => buffs[key])
+				.map(([key, status, chance]) => [status, chance * buffs[key]] as [string, number]);
 			// Bosses always have their passive in PokéRogue.
 			const passive = passiveOf(boss.species);
 			if (passive) {
@@ -748,6 +775,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				[buffs.protectionTokens, 'Protection Token',
 					`-${Math.round((1 - 0.975 ** buffs.protectionTokens) * 100)}% damage taken`],
 				[buffs.recoveryTokens, 'Recovery Token', `heals ${buffs.recoveryTokens * 2}% a turn`],
+				[buffs.fullHealTokens, 'Full Heal Token', `${buffs.fullHealTokens * 2.5}% chance a turn to cure its status`],
+				[buffs.endureTokens, 'Endure Token', `${buffs.endureTokens * 2}% chance to survive a knockout hit, once`],
+				...BOSS_STATUS_TOKENS.map(([key, status, chance, name]) => [buffs[key], name,
+					`${chance * buffs[key]}% chance its attacks ${{psn: 'poison', brn: 'burn', par: 'paralyse'}[status]}`,
+				] as [number, string, string]),
 			];
 			for (const [count, name, effect] of tokens) {
 				if (count) extras.push(`${count} ${name}${count === 1 ? '' : 's'} (${effect})`);
@@ -777,11 +809,57 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onResidualOrder: 5,
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
+			if (!pokemon.hp) return;
 			const tokens = pokemon.m.bossRecoveryTokens;
-			if (!tokens || !pokemon.hp || pokemon.hp >= pokemon.maxhp - 1 || pokemon.volatiles['healblock']) return;
-			const amount = Math.min(Math.max(1, Math.floor(pokemon.maxhp * tokens * 2 / 100)), pokemon.maxhp - 1 - pokemon.hp);
-			pokemon.heal(amount);
-			this.add('-heal', pokemon, pokemon.getHealth, '[from] item: Recovery Token');
+			if (tokens && pokemon.hp < pokemon.maxhp - 1 && !pokemon.volatiles['healblock']) {
+				const amount = Math.min(Math.max(1, Math.floor(pokemon.maxhp * tokens * 2 / 100)), pokemon.maxhp - 1 - pokemon.hp);
+				pokemon.heal(amount);
+				this.add('-heal', pokemon, pokemon.getHealth, '[from] item: Recovery Token');
+			}
+			// (its Full Heal Tokens: PokéRogue's EnemyStatusEffectHealChanceModifier, 2.5% each)
+			const fullHeals = pokemon.m.bossFullHealTokens;
+			if (fullHeals && pokemon.status && this.random(1000) < 25 * fullHeals) {
+				const status = pokemon.status;
+				pokemon.cureStatus(true);
+				this.add('-curestatus', pokemon, status, '[from] item: Full Heal Token');
+			}
+		},
+		// (its Endure Tokens: PokéRogue's EnemyEndureChanceModifier, 2% each, once a battle)
+		onDamagePriority: -100,
+		onDamage(damage, target, source, effect) {
+			const tokens = target.m.bossEndureTokens;
+			if (!tokens || target.m.bossEndured || effect?.effectType !== 'Move' || target.m.bossSegmentIndex > 0) return;
+			if (damage < target.hp || this.random(100) >= 2 * tokens) return;
+			target.m.bossEndured = true;
+			this.add('-activate', target, 'move: Endure');
+			return target.hp - 1;
+		},
+		// (its status tokens)
+		onDamagingHit(damage, target, source, move) {
+			const tokens: [string, number][] | undefined = source?.m.bossStatusTokens;
+			if (!tokens?.length || target === source || !target.hp || move.category === 'Status') return;
+			const order = [...tokens];
+			this.prng.shuffle(order);
+			for (const [status, chance] of order) {
+				if (target.status) break;
+				if (this.random(1000) < chance * 10) target.trySetStatus(status, source);
+			}
+		},
+		// Against the community's ways of beating Endless bosses: sleep only keeps it
+		// for 1 turn (Spore lock)...
+		onAfterSetStatus(status, target) {
+			if (status.id === 'slp' && target.m.bossSegments && target.statusState.time > 2) {
+				target.statusState.time = 2;
+				target.statusState.startTime = 2;
+			}
+		},
+		// ...and no ability changes from other Pokémon (Mummy and the like; the
+		// moves that do it are banned).
+		onSetAbility(ability, target, source, effect) {
+			if (!target.m.bossSegments || !effect) return;
+			if (effect.effectType === 'Move' ? source && source !== target : ABILITY_CHANGING_ABILITIES.includes(effect.id)) {
+				return false;
+			}
 		},
 		onSwitchIn(pokemon) {
 			if (pokemon.m.bossSegments) {
@@ -810,8 +888,14 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				return null;
 			}
 		},
-		onTryAddVolatile(status, target) {
-			if (status.id === 'perishsong' && target.m.bossSegments) return null;
+		onTryAddVolatile(status, target, source, effect) {
+			if (!target.m.bossSegments) return;
+			if (status.id === 'perishsong') return null;
+			// (it can't flinch, be Encored, Disabled or Tormented, or lose its abilities)
+			if (BOSS_IMMUNE_VOLATILES.includes(status.id)) {
+				if (effect?.effectType === 'Move' && status.id !== 'flinch') this.add('-immune', target);
+				return null;
+			}
 		},
 	},
 	pokeroguestarterpoints: {

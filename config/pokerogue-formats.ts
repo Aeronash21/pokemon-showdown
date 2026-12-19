@@ -222,14 +222,34 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		desc: `${POKEROGUE_BUILDER_DESC} One player is the boss: a team of exactly 3 Pok&eacute;mon, of which they ` +
 			`pick 1 at Team Preview, which battles ` +
 			`with Pok&eacute;Rogue's boss bars (2, plus 1 at level 100 and 1 with 670+ base stats; a hit stops at the ` +
-			`next bar, and each broken bar raises a stat) and always has its passive. It's also stronger: 3 of each ` +
-			`vitamin (+30% base stats), 2 Damage Tokens, 2 Protection Tokens and a Recovery Token. The other player is ` +
+			`next bar, and each broken bar raises a stat) and always has its passive. It's also stronger, as in Endless: ` +
+			`1 more bar, 1 of each vitamin (+10% base stats), a Damage Token (+5% damage), a Protection Token (-2.5% ` +
+			`damage taken), a Recovery Token (heals 2% a turn), 2 Full Heal Tokens (5% chance a turn to cure its ` +
+			`status), 2 Endure Tokens (4% chance to survive a knockout hit, once) and a Poison, Burn and ` +
+			`Paralysis Token (its attacks have a 5%, 5% and 2.5% chance to give that status). It can't flinch, be ` +
+			`Encored, Disabled or Tormented, or have its abilities changed or suppressed, and sleep only keeps it for ` +
+			`a turn. Moves and abilities that reset, copy or pass on stat boosts, retaliate, deal damage by its HP, or ` +
+			`change its type or abilities are banned, as are evasion, Wonder Guard and Moody. The other player is ` +
 			`the challenger: a team of 4 to 6, of which they pick 3 at Team Preview. Challenge only: make a Boss team ` +
 			`or a Challenger team in the teambuilder.`,
 		mod: 'pokerogue',
 		searchShow: false,
 		tournamentShow: false,
-		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod'],
+		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod',
+			'Evasion Clause'],
+		// Against the community's ways of beating Endless bosses (and in the boss's own rule: it
+		// can't flinch, be Encored, Disabled or Tormented, lose its abilities, or sleep more than a turn)
+		banlist: [
+			// resetting, copying or passing on stat boosts
+			'Haze', 'Clear Smog', 'Freezy Frost', 'Spectral Thief', 'Psych Up', 'Topsy-Turvy', 'Baton Pass',
+			'Transform', 'Imposter',
+			// retaliation and damage by the boss's own HP
+			'Metal Burst', 'Counter', 'Mirror Coat', 'Comeuppance', 'Bide', 'Super Fang', "Nature's Madness", 'Ruination',
+			// changing its type or abilities
+			'Soak', 'Magic Powder', 'Skill Swap', 'Simple Beam', 'Worry Seed', 'Entrainment', 'Gastro Acid',
+			'Core Enforcer', 'Neutralizing Gas',
+			'Wonder Guard', 'Moody',
+		],
 	},
 	{
 		name: '[Gen 9] PokeRogue Boss Battle 2v1',
@@ -237,15 +257,31 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			`a team of 4 to 6 and picks 3 at Team Preview, and controls one Pok&eacute;mon at a time. The boss is a ` +
 			`team of exactly 3 Pok&eacute;mon, of which they pick 1 at Team Preview, with Pok&eacute;Rogue's boss bars, ` +
 			`fighting with no ally: 3 more bars than ` +
-			`in a 1v1, 3 of each vitamin (+30% base stats), 12 Damage Tokens (+80% damage), 5 Protection Tokens ` +
-			`(-12% damage taken) and 6 Recovery Tokens (heals 12% a turn). Challenge ` +
+			`it would have, 6 of each vitamin (+60% base stats), 9 Damage Tokens (+55% damage), 7 Protection Tokens ` +
+			`(-16% damage taken), 4 Recovery Tokens (heals 8% a turn), 5 Full Heal Tokens (12.5% chance a turn to cure ` +
+			`its status), 5 Endure Tokens (10% chance to survive a knockout hit, once) and 2 each of Poison, Burn and ` +
+			`Paralysis Tokens (10%, 10% and 5%), with the same immunities and bans as the 1v1 Boss Battle. Challenge ` +
 			`only: the boss and one challenger challenge each other, then that challenger adds the second one to the ` +
 			`battle.`,
 		mod: 'pokerogue',
 		gameType: 'multi',
 		searchShow: false,
 		tournamentShow: false,
-		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod'],
+		ruleset: ['Standard AG', 'PokeRogue Mod', 'PokeRogue All Moves', 'Picked Team Size = 3', 'PokeRogue Boss Battle Mod',
+			'Evasion Clause'],
+		// Against the community's ways of beating Endless bosses (and in the boss's own rule: it
+		// can't flinch, be Encored, Disabled or Tormented, lose its abilities, or sleep more than a turn)
+		banlist: [
+			// resetting, copying or passing on stat boosts
+			'Haze', 'Clear Smog', 'Freezy Frost', 'Spectral Thief', 'Psych Up', 'Topsy-Turvy', 'Baton Pass',
+			'Transform', 'Imposter',
+			// retaliation and damage by the boss's own HP
+			'Metal Burst', 'Counter', 'Mirror Coat', 'Comeuppance', 'Bide', 'Super Fang', "Nature's Madness", 'Ruination',
+			// changing its type or abilities
+			'Soak', 'Magic Powder', 'Skill Swap', 'Simple Beam', 'Worry Seed', 'Entrainment', 'Gastro Acid',
+			'Core Enforcer', 'Neutralizing Gas',
+			'Wonder Guard', 'Moody',
+		],
 	},
 
 	// ========================================================
