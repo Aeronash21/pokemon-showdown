@@ -79,8 +79,24 @@ describe('PokéRogue challenge formats', () => {
 		legal(format, [['Venusaur', { item: 'Venusaurite' }], 'Gengar']);
 	});
 
-	it('Starter Points: the team costs 10 points or fewer, with every cost reduction', () => {
-		const format = 'gen9pokerogueagstarterpoints';
+	it('Starter Points: each format has its own limit (OU 10, Ubers 20, AG 30)', () => {
+		for (const [base, limit] of [['ou', 10], ['ubers', 20], ['ag', 30]]) {
+			const table = Dex.formats.getRuleTable(Dex.formats.get(`gen9pokerogue${base}starterpoints`, true));
+			assert.equal(Number(table.valueRules.get('pokeroguestarterpoints')), limit, base);
+		}
+		// Eternatus 8 + Mewtwo 6 + Garchomp 2 = 16
+		legal('gen9pokerogueubersstarterpoints', ['Eternatus', 'Mewtwo', 'Garchomp']);
+		legal('gen9pokerogueagstarterpoints', ['Eternatus', 'Mewtwo', 'Garchomp']);
+		// five 2-point Pokémon: 10, then a sixth: 12
+		legal('gen9pokerogueoustarterpoints', ['Tyranitar', 'Metagross', 'Salamence', 'Gyarados', 'Volcarona']);
+		illegal('gen9pokerogueoustarterpoints', ['Tyranitar', 'Metagross', 'Salamence', 'Gyarados', 'Volcarona', 'Hydreigon']);
+		// over 20 in Ubers, under 30 in AG: Eternatus 8 + Mewtwo 6 + Lugia 6 + Garchomp 2 = 22
+		illegal('gen9pokerogueubersstarterpoints', ['Eternatus', 'Mewtwo', 'Lugia', 'Garchomp']);
+		legal('gen9pokerogueagstarterpoints', ['Eternatus', 'Mewtwo', 'Lugia', 'Garchomp']);
+	});
+
+	it('Starter Points: the team costs the limit or fewer, with every cost reduction', () => {
+		const format = Dex.formats.validate('gen9pokerogueag@@@PokeRogue Starter Points = 10');
 		// PokéRogue's two cost reductions: 3+ points go down by 2, 2 points to 0.5, 1 point to 0.25
 		const cost = name => prDex.species.get(name).starterCost;
 		assert.equal(cost('Eternatus'), 8); // (10)
@@ -172,6 +188,29 @@ describe('PokéRogue challenge formats', () => {
 			b.destroy();
 		}
 		assert(changed > 0);
+	});
+
+	it('Moveset Randomizer: teams need no moves, and any they have are ignored', () => {
+		for (const formatid of ['gen9pokerogueoumovesetrandomizer', Dex.formats.validate('gen9pokerogueou@@@PokeRogue Moveset Randomizer')]) {
+			const team = [
+				{ species: 'Corviknight', ability: 'pressure', moves: [], evs: { hp: 4 } },
+				// (an OHKO move, which OU bans, and a move Toxapex can't learn: ignored)
+				{ species: 'Toxapex', ability: 'regenerator', moves: ['Fissure', 'Close Combat'], evs: { hp: 4 } },
+			];
+			const problems = TeamValidator.get(formatid).validateTeam(team);
+			assert.equal(problems, null, `${formatid}: ${problems?.join(' / ')}`);
+			// the validated team: a placeholder, until the battle starts and the random moves replace it
+			for (const s of team) assert.deepEqual(s.moves, ['Struggle']);
+			const b = battle(formatid, [team, [set('Snorlax')]]);
+			for (const pokemon of b.getAllPokemon()) {
+				assert.equal(pokemon.moveSlots.length, 4, pokemon.name);
+				assert(!pokemon.moveSlots.some(slot => slot.id === 'struggle'), pokemon.name);
+			}
+			b.destroy();
+		}
+		// other formats still need a move
+		assert.notEqual(TeamValidator.get('gen9pokerogueou').validateTeam(
+			[{ species: 'Corviknight', ability: 'pressure', moves: [], evs: { hp: 4 } }]), null);
 	});
 
 	it('Ability Randomizer: random abilities and passives, none excluded or banned', () => {

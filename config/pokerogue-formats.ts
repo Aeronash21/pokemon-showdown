@@ -507,29 +507,34 @@ const POKEROGUE_CHALLENGES: {name: string, rules: string[], desc: string, note: 
 			`Hero...) as its ability.`,
 	},
 	{
+		// ({points}: the base format's limit, STARTER_POINTS)
 		name: 'Starter Points',
-		rules: ['PokeRogue Starter Points = 10'],
+		rules: ['PokeRogue Starter Points = {points}'],
 		note: `Starter Points: your team's PokéRogue starter costs, with both cost reductions (3+ points: 2 less; ` +
-			`2 points: 0.5; 1 point: 0.25), add up to 10 or fewer (evolutions cost the same as their starter).`,
-		desc: `Pok&eacute;Rogue's starter points: your team's Pok&eacute;Rogue starter costs add up to 10 points or ` +
-			`fewer, as in Pok&eacute;Rogue's Classic mode. Every cost has both of Pok&eacute;Rogue's cost reductions ` +
-			`(3+ points: 2 less; 2 points: 0.5; 1 point: 0.25). An evolved, Mega or Gigantamax Pok&eacute;mon costs ` +
-			`the same as its starter.`,
+			`2 points: 0.5; 1 point: 0.25), add up to {points} or fewer (evolutions cost the same as their starter).`,
+		desc: `Pok&eacute;Rogue's starter points: your team's Pok&eacute;Rogue starter costs add up to {points} points ` +
+			`or fewer (Pok&eacute;Rogue's Classic mode allows 10). Every cost has both of Pok&eacute;Rogue's cost ` +
+			`reductions (3+ points: 2 less; 2 points: 0.5; 1 point: 0.25). An evolved, Mega or Gigantamax ` +
+			`Pok&eacute;mon costs the same as its starter.`,
 	},
 ];
+
+/** Starter Points: how many points each base format's teams can spend */
+const STARTER_POINTS: {[baseName: string]: number} = {OU: 10, Ubers: 20, AG: 30};
 
 PokeRogueFormats.push({section: 'PokeRogue Challenges', column: 2});
 for (const baseName of ['OU', 'Ubers', 'AG']) {
 	const base = PokeRogueFormats.find(format => 'name' in format && format.name === `[Gen 9] PokeRogue ${baseName}`);
 	if (!base || !('name' in base)) throw new Error(`PokeRogue ${baseName} is missing`);
+	const points = (text: string) => text.replace(/\{points\}/g, `${STARTER_POINTS[baseName]}`);
 	for (const challenge of POKEROGUE_CHALLENGES) {
 		PokeRogueFormats.push({
 			...base,
 			name: `${base.name} (${challenge.name})`,
-			desc: `${challenge.desc} Otherwise the same as ${base.name.slice(8)}. ${base.desc || ''}`,
-			ruleset: [...base.ruleset || [], ...challenge.rules],
+			desc: `${points(challenge.desc)} Otherwise the same as ${base.name.slice(8)}. ${base.desc || ''}`,
+			ruleset: [...base.ruleset || [], ...challenge.rules.map(points)],
 			// (shown by /tier, with the base format's own notes)
-			banlistNotes: [challenge.note, ...base.banlistNotes || []],
+			banlistNotes: [points(challenge.note), ...base.banlistNotes || []],
 		});
 	}
 }

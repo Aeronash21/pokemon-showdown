@@ -820,7 +820,10 @@ export class TeamValidator {
 			set.moves = set.moves.filter(val => val);
 		}
 		if (!set.moves?.length) {
-			problems.push(`${name} has no moves (it must have at least one to be usable).`);
+			// (PokeRogue Moveset Randomizer: every Pokémon's moves are random, so a set needs none)
+			if (!ruleTable.has('pokeroguemovesetrandomizer')) {
+				problems.push(`${name} has no moves (it must have at least one to be usable).`);
+			}
 			set.moves = [];
 		}
 		if (set.moves.length > ruleTable.maxMoveCount) {

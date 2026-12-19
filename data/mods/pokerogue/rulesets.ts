@@ -871,7 +871,16 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		name: 'PokeRogue Moveset Randomizer',
 		desc: "Every Pok&eacute;mon's moves are replaced by four random moves at the start of the battle, at least " +
 			"one of them an attack (Pok&eacute;Rogue's Moveset Randomizer challenge). Never Struggle, Splash, " +
-			"Hold Hands or a move the format bans.",
+			"Hold Hands or a move the format bans. Teams don't need moves: any they have are ignored.",
+		onChangeSet(set) {
+			// (the moves are random, so a team's own don't matter: the validator lets a set have none)
+			set.moves = [];
+		},
+		onValidateTeam(team) {
+			// a placeholder until the battle starts and the random moves replace it (a battle's Pokémon
+			// needs a move)
+			for (const set of team) set.moves = ['Struggle'];
+		},
 		onBegin() {
 			this.add('rule', 'PokeRogue Moveset Randomizer: Every Pokémon has four random moves');
 			const pool = randomizerMoves(this);
