@@ -38,7 +38,7 @@ function illegal(formatid, team) {
 	assert.notEqual(validate(formatid, team), null, `${formatid}: ${team} should be rejected`);
 }
 function battle(formatid, teams, seed = 'gen5,99176924e1c86af0') {
-	const format = Dex.formats.get(`${formatid}@@@!Team Preview`, true);
+	const format = Dex.formats.get(`${formatid}${formatid.includes('@@@') ? ',' : '@@@'}!Team Preview`, true);
 	const options = { debug: true, format, seed, strictChoices: true };
 	teams.forEach((team, i) => {
 		options[`p${i + 1}`] = { team };
@@ -254,6 +254,53 @@ describe('PokéRogue challenge formats', () => {
 	it('Mono Type: all Pokémon share a type', () => {
 		legal('gen9pokerogueagmonotype', ['Charizard', 'Arcanine']);
 		illegal('gen9pokerogueagmonotype', ['Charizard', 'Venusaur']);
+	});
+});
+
+describe('PokéRogue challenges stacked (custom rules)', () => {
+	const RULES = ['Same Type Clause', 'PokeRogue Mono Gen', 'Inverse Mod', 'Flipped Mod', 'PokeRogue No Passives',
+		'PokeRogue Starter Points = 10', 'PokeRogue Moveset Randomizer', 'PokeRogue Ability Randomizer'];
+
+	it('any of them can be added to a PokéRogue format, all at once too', () => {
+		for (const base of ['gen9pokerogueou', 'gen9pokerogueubers', 'gen9pokerogueag', 'gen9pokeroguefusion', 'gen9pokerogueaaa']) {
+			const formatid = Dex.formats.validate(`${base}@@@${RULES.join(',')}`);
+			const table = Dex.formats.getRuleTable(Dex.formats.get(formatid, true));
+			for (const rule of Object.values(CHALLENGE_RULES)) assert(table.has(rule), `${base}: ${rule}`);
+		}
+		// and on top of a challenge format
+		const formatid = Dex.formats.validate('gen9pokerogueoumonotype@@@Inverse Mod, PokeRogue Mono Gen');
+		const table = Dex.formats.getRuleTable(Dex.formats.get(formatid, true));
+		for (const rule of ['sametypeclause', 'inversemod', 'pokeroguemonogen']) assert(table.has(rule), rule);
+	});
+
+	it('each stacked challenge is checked', () => {
+		const formatid = Dex.formats.validate('gen9pokerogueou@@@Same Type Clause, PokeRogue Mono Gen');
+		legal(formatid, ['Bulbasaur', 'Oddish']);
+		// (Mono Gen)
+		illegal(formatid, ['Bulbasaur', 'Treecko']);
+		// (Mono Type)
+		illegal(formatid, ['Bulbasaur', 'Charmander']);
+	});
+
+	it('each stacked challenge works in battle', () => {
+		const formatid = Dex.formats.validate(`gen9pokerogueou@@@${RULES.join(',')}`);
+		const b = battle(formatid, [[set('Bulbasaur')], [set('Oddish')]]);
+		const rules = b.log.filter(line => line.startsWith('|rule|')).join('\n');
+		for (const name of ['Same Type Clause', 'Inverse Mod', 'Flipped Mod', 'PokeRogue No Passives',
+			'PokeRogue Moveset Randomizer', 'PokeRogue Ability Randomizer']) {
+			assert(rules.includes(`|rule|${name}`), name);
+		}
+		const bulbasaur = b.p1.active[0];
+		// Flip Stat
+		assert.equal(bulbasaur.species.baseStats.atk, prDex.species.get('Bulbasaur').baseStats.spd);
+		// Moveset Randomizer
+		assert.equal(bulbasaur.moveSlots.length, 4);
+		// No Passives (with Ability Randomizer: a random ability, still no passive)
+		assert.false(bulbasaur.m.passiveOn);
+		assert(!rules.includes('random ability and passive'));
+		// Inverse: Fire on Grass/Poison Oddish is resisted
+		assert.equal(b.p2.active[0].runEffectiveness(b.dex.getActiveMove('flamethrower')), -1);
+		b.destroy();
 	});
 });
 

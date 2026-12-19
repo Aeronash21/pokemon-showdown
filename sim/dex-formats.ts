@@ -719,16 +719,19 @@ export class DexFormats {
 		if (format.effectType !== 'Format') throw new Error(`Unrecognized format "${formatName}"`);
 		if (!customRulesString) return format.id;
 		const ruleTable = this.getRuleTable(format);
+		// (rules come from the format's mod, like its own ruleset's: PokéRogue's
+		// challenge rules can be added to a PokéRogue format)
+		const formats = this.dex.mod(format.mod).formats;
 		let hasCustomRules = false;
 		let hasPokemonRule = false;
 		const customRules = customRulesString.split(',').map(rule => {
 			rule = rule.replace(/[\r\n|]*/g, '').trim();
-			const ruleSpec = this.validateRule(rule);
+			const ruleSpec = formats.validateRule(rule);
 			if (typeof ruleSpec === 'string') {
 				if (ruleSpec === '-tag:allpokemon' || ruleSpec === '+tag:allpokemon') {
 					if (hasPokemonRule) throw new Error(`You can't ban/unban pokemon before banning/unbanning all Pokemon.`);
 				}
-				if (this.isPokemonRule(ruleSpec)) hasPokemonRule = true;
+				if (formats.isPokemonRule(ruleSpec)) hasPokemonRule = true;
 			}
 			if (typeof ruleSpec !== 'string' || !ruleTable.has(ruleSpec)) hasCustomRules = true;
 			return rule;

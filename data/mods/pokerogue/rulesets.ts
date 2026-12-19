@@ -902,7 +902,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			"Commander, or an ability the format bans; a Pok&eacute;mon keeps its own form-change ability " +
 			"(Battle Bond, Disguise, Zero to Hero...) as its ability.",
 		onBegin() {
-			this.add('rule', 'PokeRogue Ability Randomizer: Every Pokémon has a random ability and passive');
+			this.add('rule', 'PokeRogue Ability Randomizer: Every Pokémon has a random ability' +
+				(this.ruleTable.has('pokeroguenopassives') ? '' : ' and passive'));
 			// (after PokeRogue Mod's onBegin, which set up the passives)
 			for (const pokemon of this.getAllPokemon()) {
 				if (!RANDOMIZER_KEPT_ABILITIES.includes(pokemon.baseAbility)) {
