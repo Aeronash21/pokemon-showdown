@@ -1,9 +1,11 @@
 import { FS, Utils } from '../../lib';
 import type { FilterWord } from '../chat';
-import { defaultFilterWords } from '../chat-filter-defaults';
+import { defaultFilterWords, removedDefaultSwearing } from '../chat-filter-defaults';
 
 const LEGACY_MONITOR_FILE = 'config/chat-plugins/chat-monitor.tsv';
 const MONITOR_FILE = 'config/chat-plugins/chat-filter.json';
+/** Exists once the old default swearing has been taken out of a saved filter (load()) */
+const SWEARING_REMOVED_FILE = 'config/chat-plugins/chat-filter-swearing-removed';
 const WRITE_THROTTLE_TIME = 5 * 60 * 1000;
 
 // Substitution dictionary adapted from https://github.com/ThreeLetters/NoSwearingPlease/blob/master/index.js
@@ -153,6 +155,17 @@ export const Filters = new class {
 				}
 				filterWords[k].push(entry as FilterWord);
 			}
+		}
+		// Swearing is allowed now: a filter saved before that loses the default swearing words, once
+		// (staff can add any back with /filter add)
+		if (saved && !FS(SWEARING_REMOVED_FILE).existsSync()) {
+			const swearing = new Set(removedDefaultSwearing());
+			const before = filterWords.wordfilter?.length || 0;
+			if (filterWords.wordfilter) {
+				filterWords.wordfilter = filterWords.wordfilter.filter(entry => !swearing.has(entry.word));
+			}
+			if ((filterWords.wordfilter?.length || 0) !== before) this.save(true);
+			FS(SWEARING_REMOVED_FILE).writeSync(`${before - (filterWords.wordfilter?.length || 0)} removed\n`);
 		}
 	}
 

@@ -10,7 +10,8 @@
  * - warn: other slurs, hate speech, telling people to hurt themselves, rape:
  *   blocked everywhere
  * - publicwarn: explicit sexual content: blocked in public rooms and PMs
- * - wordfilter: swearing: sent, with the word replaced by ****
+ * - wordfilter: words sent with **** in their place: none by default, since
+ *   swearing is allowed (only slurs and the like are blocked)
  * - shorteners: link shorteners and IP loggers (trusted users can post them)
  * - namefilter: only for names, where words run together ("PornStar99")
  * All of them apply to usernames, Pokémon nicknames and statuses too.
@@ -153,34 +154,8 @@ const DEFAULT_FILTERS: { [list: string]: string[][] } = {
 		],
 		['XGIoPzpsb2xpfHNob3RhKSg/OnN8Y29uKT9cYg==', 'ZXhwbGljaXQ=', 'KG5vIGV4cGxpY2l0IGNvbnRlbnQgaW4gcHVibGljIHJvb21zKQ=='],
 	],
-	wordfilter: [
-		[
-			'XGIoPzptb3RoZXJ8bXV0aGF8bW90aGEpP2YrKD86dStjK2srfHUrayt8YytrK3x1K3ErKSg/OnN8ZWR8ZXJ8ZXJzfGluZ3xpbnxpbmdzfGZhY2V8ZmFjZXN8aGVhZHxoZWFkc3x3aXR8d2l0c3x0YXJkfGJveSk/XGI=',
-			'c3dlYXJpbmc=',
-			'',
-			'KioqKg==',
-		],
-		[
-			'XGIoPzpidWxsfGRpcHxob3JzZXxjaGlja2VuKT9zaCtbaTEhXSt0Kyg/OnN8dHl8dGllcnx0aWVzdHx0aW5nfHRlZHxoZWFkfGhlYWRzfGhvbGV8aG9sZXN8c2hvd3xzdGFpbnxmYWNlfGZhY2VkKT9cYg==',
-			'c3dlYXJpbmc=',
-			'',
-			'KioqKg==',
-		],
-		['XGJiK1tpMSFdK3QrYytoKyg/OmVzfHl8aW5nfGVkKT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGIoPzpkdW1ifGphY2t8c21hcnR8ZmF0fGxhcmQpP2Fzcyg/OmhvbGVzP3xoYXRzP3x3aXBlcz8pP1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJhcnNlKD86aG9sZXM/KT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJjK3Urbit0K3M/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJ0d2F0cz9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJ3YW5rKD86ZXJ8ZXJzfGluZ3xzfGVkKT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJwcmlja3M/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJkaWNrKD86c3xoZWFkfGhlYWRzfGZhY2V8ZmFjZXN8d2FkfHdhZHMpP1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJwdXNzKD86eXxpZXMpXGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJiYXN0YXJkcz9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJib2xsb2Nrc1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJjb2NrXHMqc3Vjayg/OmVyfGVyc3xpbmcpXGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJzbHV0KD86c3x0eSk/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-		['XGJ3aG9yZXM/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
-	],
+	// (swearing is allowed: no words by default; staff can add some with /filter add wordfilter)
+	wordfilter: [],
 	namefilter: [
 		['cG9ybg==', 'ZXhwbGljaXQgbmFtZQ==', ''],
 		['aGVudGFp', 'ZXhwbGljaXQgbmFtZQ==', ''],
@@ -211,6 +186,43 @@ const DEFAULT_FILTERS: { [list: string]: string[][] } = {
 		['eWlwLnN1', 'SVAgbG9nZ2Vy', 'KGxpbmtzIGhhdmUgdG8gc2hvdyB3aGVyZSB0aGV5IGdvKQ=='],
 	],
 };
+
+/**
+ * The swearing the wordfilter list had by default before swearing was allowed:
+ * taken out once from a server's saved lists (chat-monitor.ts), same encoding.
+ */
+const REMOVED_DEFAULT_SWEARING: string[][] = [
+		[
+			'XGIoPzptb3RoZXJ8bXV0aGF8bW90aGEpP2YrKD86dStjK2srfHUrayt8YytrK3x1K3ErKSg/OnN8ZWR8ZXJ8ZXJzfGluZ3xpbnxpbmdzfGZhY2V8ZmFjZXN8aGVhZHxoZWFkc3x3aXR8d2l0c3x0YXJkfGJveSk/XGI=',
+			'c3dlYXJpbmc=',
+			'',
+			'KioqKg==',
+		],
+		[
+			'XGIoPzpidWxsfGRpcHxob3JzZXxjaGlja2VuKT9zaCtbaTEhXSt0Kyg/OnN8dHl8dGllcnx0aWVzdHx0aW5nfHRlZHxoZWFkfGhlYWRzfGhvbGV8aG9sZXN8c2hvd3xzdGFpbnxmYWNlfGZhY2VkKT9cYg==',
+			'c3dlYXJpbmc=',
+			'',
+			'KioqKg==',
+		],
+		['XGJiK1tpMSFdK3QrYytoKyg/OmVzfHl8aW5nfGVkKT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGIoPzpkdW1ifGphY2t8c21hcnR8ZmF0fGxhcmQpP2Fzcyg/OmhvbGVzP3xoYXRzP3x3aXBlcz8pP1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJhcnNlKD86aG9sZXM/KT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJjK3Urbit0K3M/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJ0d2F0cz9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJ3YW5rKD86ZXJ8ZXJzfGluZ3xzfGVkKT9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJwcmlja3M/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJkaWNrKD86c3xoZWFkfGhlYWRzfGZhY2V8ZmFjZXN8d2FkfHdhZHMpP1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJwdXNzKD86eXxpZXMpXGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJiYXN0YXJkcz9cYg==', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJib2xsb2Nrc1xi', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJjb2NrXHMqc3Vjayg/OmVyfGVyc3xpbmcpXGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJzbHV0KD86c3x0eSk/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+		['XGJ3aG9yZXM/XGI=', 'c3dlYXJpbmc=', '', 'KioqKg=='],
+];
+/** The old default swearing words (decoded regexes) to take out of saved wordfilter lists, once */
+export function removedDefaultSwearing() {
+	return REMOVED_DEFAULT_SWEARING.map(([word]) => Buffer.from(word, 'base64').toString('utf8'));
+}
 
 export interface DefaultFilterWord {
 	word: string;
