@@ -7,7 +7,7 @@
 const assert = require('./../../assert');
 const Sim = require('./../../../dist/sim');
 const {
-	bossSegmentDamage, bossSegmentsFor, bossBattleEmptySeats, BOSS_BUFFS, BOSS_EMPTY_SEAT_NAME, BOSS_EMPTY_SEAT_TEAM,
+	bossSegmentDamage, bossSegmentsFor, bossBattleBarsFor, bossBattleEmptySeats, BOSS_BUFFS, BOSS_EMPTY_SEAT_NAME, BOSS_EMPTY_SEAT_TEAM,
 } = require('./../../../dist/data/mods/pokerogue/rulesets');
 
 const FORMAT = 'gen9pokeroguebossbattle';
@@ -27,8 +27,9 @@ const FILLER = [
 ];
 // (a Boss team: exactly 3 Pokémon, the boss first, and it picks 1)
 const BOSS_EXTRA = [mon('Magikarp', ['splash'], { ability: 'Swift Swim' }), mon('Feebas', ['splash'], { ability: 'Swift Swim' })];
+// (bstBars false: PokéRogue's own bar count, for the bar tests)
 const NO_BUFFS = {
-	vitamins: 0, damageTokens: 0, protectionTokens: 0, recoveryTokens: 0, extraBars: 0,
+	bstBars: false, vitamins: 0, damageTokens: 0, protectionTokens: 0, recoveryTokens: 0, extraBars: 0,
 	fullHealTokens: 0, endureTokens: 0, poisonTokens: 0, burnTokens: 0, paralysisTokens: 0,
 };
 const VITAMINS = BOSS_BUFFS.singles.vitamins;
@@ -91,7 +92,7 @@ describe('PokeRogue Boss Battle (bars and move changes, without the buffs)', () 
 		assert.deepEqual(battle.p1.pokemon.map(p => p.name), ['Mew', 'Chansey', 'Blissey']);
 		assert.deepEqual(battle.p2.pokemon.map(p => p.name), ['Mewtwo']);
 		const boss = battle.p2.active[0];
-		assert.equal(boss.m.bossSegments, 4 + BOSS_BUFFS.singles.extraBars);
+		assert.equal(boss.m.bossSegments, bossBattleBarsFor(prDex.species.get('Mewtwo')) + BOSS_BUFFS.singles.extraBars);
 		assert(battle.log.includes(`|-bossbar|p2a: Mewtwo|${boss.m.bossSegments}|${boss.m.bossSegments - 1}`));
 		assert(!battle.p1.active[0].m.bossSegments);
 		// both teams are legal
@@ -384,9 +385,25 @@ describe("PokeRogue Boss Battle: against the community's ways of beating bosses"
 		assert.equal(other.p1.active[0].status, '');
 	});
 
-	it('announces its buffs, with 1 more bar than PokéRogue gives', () => {
+	it('gives weaker bosses more bars, by base stat total', () => {
+		const bars = name => bossBattleBarsFor(prDex.species.get(name));
+		assert.equal(bars('Mewtwo'), 2); // BST 680
+		assert.equal(bars('Garchomp'), 5); // 600
+		assert.equal(bars('Volcarona'), 6); // 550
+		assert.equal(bars('Shuckle'), 8); // 505
+		assert.equal(bars('Magikarp'), 16); // 200: the most
+		assert(bars('Lucario') > bars('Garchomp') && bars('Garchomp') > bars('Mewtwo'));
+		// 2v1: 2 more (3 under BST 520), and 1 for BST 670 or more
+		assert.equal(bossBattleBarsFor(prDex.species.get('Garchomp'), true), 7);
+		assert.equal(bossBattleBarsFor(prDex.species.get('Shuckle'), true), 11);
+		assert.equal(bossBattleBarsFor(prDex.species.get('Mewtwo'), true), 1);
+		const battle = bossBattle(mon('Chansey', ['splash']), mon('Garchomp', ['splash']), undefined, null);
+		assert.equal(battle.p2.active[0].m.bossSegments, 5);
+	});
+
+	it('announces its buffs', () => {
 		const battle = bossBattle(mon('Chansey', ['splash']), mon('Mewtwo', ['splash']), undefined, null);
-		assert.equal(battle.p2.active[0].m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + BOSS_BUFFS.singles.extraBars);
+		assert.equal(battle.p2.active[0].m.bossSegments, bossBattleBarsFor(prDex.species.get('Mewtwo')) + BOSS_BUFFS.singles.extraBars);
 		const tokens = battle.log.find(line => line.startsWith('|message|It has '));
 		for (const name of ['Damage Token', 'Protection Token', 'Recovery Token', 'Full Heal Token', 'Endure Token',
 			'Poison Token', 'Burn Token', 'Paralysis Token']) {
@@ -432,12 +449,12 @@ describe('PokeRogue Boss Battle 2v1', () => {
 		}
 	});
 
-	it('gives the 2v1 boss more bars and more tokens', () => {
+	it('gives the 2v1 boss its bars and more tokens', () => {
 		const battle = battle2v1(A, [mon('Mewtwo', ['psystrike']), ...BOSS_EXTRA], B);
 		const boss = battle.p2.active[0];
 		const buffs = BOSS_BUFFS.multi;
-		assert(buffs.extraBars > BOSS_BUFFS.singles.extraBars && buffs.damageTokens > BOSS_BUFFS.singles.damageTokens);
-		assert.equal(boss.m.bossSegments, bossSegmentsFor(100, prDex.species.get('Mewtwo')) + buffs.extraBars);
+		assert(buffs.damageTokens > BOSS_BUFFS.singles.damageTokens);
+		assert.equal(boss.m.bossSegments, bossBattleBarsFor(prDex.species.get('Mewtwo'), true) + buffs.extraBars);
 		assert.equal(boss.m.bossDamageTokens, buffs.damageTokens);
 		assert.equal(boss.m.bossProtectionTokens, buffs.protectionTokens);
 		assert.equal(boss.m.bossRecoveryTokens, buffs.recoveryTokens);

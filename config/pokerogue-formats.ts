@@ -221,9 +221,10 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		name: '[Gen 9] PokeRogue Boss Battle',
 		desc: `${POKEROGUE_BUILDER_DESC} One player is the boss: a team of exactly 3 Pok&eacute;mon, of which they ` +
 			`pick 1 at Team Preview, which battles ` +
-			`with Pok&eacute;Rogue's boss bars (2, plus 1 at level 100 and 1 with 670+ base stats; a hit stops at the ` +
-			`next bar, and each broken bar raises a stat) and always has its passive. It's also stronger, as in Endless: ` +
-			`1 more bar, 1 of each vitamin (+10% base stats), a Damage Token (+5% damage), a Protection Token (-2.5% ` +
+			`with Pok&eacute;Rogue's boss bars (a hit stops at the next bar, and each broken bar raises a stat): more ` +
+			`for weaker Pok&eacute;mon, 5.4 &times; (600 &divide; base stat total)&sup2;, from 2 to 16 (BST 430: 10, ` +
+			`490: 8, 550: 6, 610: 5), and 2 at BST 670 or more. It always has its passive, and it's also stronger, as ` +
+			`in Endless: 1 of each vitamin (+10% base stats), a Damage Token (+5% damage), a Protection Token (-2.5% ` +
 			`damage taken), a Recovery Token (heals 2% a turn), 2 Full Heal Tokens (5% chance a turn to cure its ` +
 			`status), 2 Endure Tokens (4% chance to survive a knockout hit, once) and a Poison, Burn and ` +
 			`Paralysis Token (its attacks have a 5%, 5% and 2.5% chance to give that status). It can't flinch, be ` +
@@ -248,6 +249,8 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			// changing its type or abilities
 			'Soak', 'Magic Powder', 'Skill Swap', 'Simple Beam', 'Worry Seed', 'Entrainment', 'Gastro Acid',
 			'Core Enforcer', 'Neutralizing Gas',
+			// swapping or averaging stats or stat changes with it
+			'Power Swap', 'Guard Swap', 'Speed Swap', 'Heart Swap', 'Power Split', 'Guard Split',
 			'Wonder Guard', 'Moody',
 		],
 	},
@@ -256,8 +259,8 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		desc: `${POKEROGUE_BUILDER_DESC} Two challengers against one boss, in a multi battle: each challenger brings ` +
 			`a team of 4 to 6 and picks 3 at Team Preview, and controls one Pok&eacute;mon at a time. The boss is a ` +
 			`team of exactly 3 Pok&eacute;mon, of which they pick 1 at Team Preview, with Pok&eacute;Rogue's boss bars, ` +
-			`fighting with no ally: 3 more bars than ` +
-			`it would have, 6 of each vitamin (+60% base stats), 9 Damage Tokens (+55% damage), 7 Protection Tokens ` +
+			`fighting with no ally: 2 more bars than in a 1v1 (3 more under BST 520, and 1 bar at BST 670 or more), ` +
+			`6 of each vitamin (+60% base stats), 9 Damage Tokens (+55% damage), 7 Protection Tokens ` +
 			`(-16% damage taken), 4 Recovery Tokens (heals 8% a turn), 5 Full Heal Tokens (12.5% chance a turn to cure ` +
 			`its status), 5 Endure Tokens (10% chance to survive a knockout hit, once) and 2 each of Poison, Burn and ` +
 			`Paralysis Tokens (10%, 10% and 5%), with the same immunities and bans as the 1v1 Boss Battle. Challenge ` +
@@ -280,6 +283,8 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			// changing its type or abilities
 			'Soak', 'Magic Powder', 'Skill Swap', 'Simple Beam', 'Worry Seed', 'Entrainment', 'Gastro Acid',
 			'Core Enforcer', 'Neutralizing Gas',
+			// swapping or averaging stats or stat changes with it
+			'Power Swap', 'Guard Swap', 'Speed Swap', 'Heart Swap', 'Power Split', 'Guard Split',
 			'Wonder Guard', 'Moody',
 		],
 	},

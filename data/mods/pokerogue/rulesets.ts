@@ -390,6 +390,24 @@ export function bossSegmentsFor(level: number, species: Species) {
 }
 
 /**
+ * Boss Battle's bars, by base stat total, so weaker bosses get more and every
+ * boss is about as hard to beat. 1v1: 5.4 x (600 / BST)^2, rounded, from 2 to
+ * 16 (BST 430: 10, 490: 8, 550: 6, 610: 5), and 2 at BST 670 or more. 2v1
+ * (multi): 2 more, or 3 more under BST 520, and 1 at BST 670 or more (two
+ * challengers make the bars count for less, and the 2v1 boss's vitamins and
+ * tokens count for more with a legendary's stats).
+ * Fitted to simulated battles (the same simple AI on both sides, strong
+ * level-100 sets): the number of bars at which challengers win about 40%
+ * against bosses in each BST band. (PokéRogue's own count is bossSegmentsFor.)
+ */
+export function bossBattleBarsFor(species: Species, multi = false) {
+	if (species.bst >= 670) return multi ? 1 : 2;
+	const bars = Math.round(5.4 * (600 / species.bst) ** 2);
+	const extra = multi ? (species.bst < 520 ? 3 : 2) : 0;
+	return Math.max(2, Math.min(16, bars)) + extra;
+}
+
+/**
  * How much of `damage` gets through, and which segment it clears down to
  * (PokéRogue's calculateBossSegmentDamage). A hit stops at the end of the
  * current segment; it clears more than one only if what's left over is at
@@ -491,12 +509,15 @@ export function breakBossSegments(battle: Battle, pokemon: Pokemon, segmentIndex
 // Tuned by simulation (both sides playing the same simple AI with strong level-100
 // random-battle sets, ~1000 battles each) so challengers win about 40% of the time.
 export const BOSS_BUFFS = {
+	// (bstBars: bars by BST, bossBattleBarsFor, plus extraBars)
 	singles: {
-		vitamins: 1, damageTokens: 1, protectionTokens: 1, recoveryTokens: 1, extraBars: 1,
+		bstBars: true,
+		vitamins: 1, damageTokens: 1, protectionTokens: 1, recoveryTokens: 1, extraBars: 0,
 		fullHealTokens: 2, endureTokens: 2, poisonTokens: 1, burnTokens: 1, paralysisTokens: 1,
 	},
 	multi: {
-		vitamins: 6, damageTokens: 9, protectionTokens: 7, recoveryTokens: 4, extraBars: 3,
+		bstBars: true,
+		vitamins: 6, damageTokens: 9, protectionTokens: 7, recoveryTokens: 4, extraBars: 0,
 		fullHealTokens: 5, endureTokens: 5, poisonTokens: 2, burnTokens: 2, paralysisTokens: 2,
 	},
 };
@@ -744,7 +765,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (!bossSide) return;
 			const boss = bossSide.pokemon[0];
 			const buffs = BOSS_BUFFS[this.gameType === 'multi' ? 'multi' : 'singles'];
-			boss.m.bossSegments = bossSegmentsFor(boss.level, boss.species) + buffs.extraBars;
+			// (bars by its BST; or, without bstBars, PokéRogue's own count)
+			const baseSpecies = this.dex.species.get(boss.species.name);
+			boss.m.bossSegments = (buffs.bstBars ?
+				bossBattleBarsFor(baseSpecies, this.gameType === 'multi') : bossSegmentsFor(boss.level, baseSpecies)) +
+				buffs.extraBars;
 			boss.m.bossSegmentIndex = boss.m.bossSegments - 1;
 			// vitamins: its stats, and HP, worked out again from the higher base stats
 			boss.m.bossVitamins = buffs.vitamins;
