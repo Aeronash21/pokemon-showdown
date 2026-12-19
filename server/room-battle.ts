@@ -21,7 +21,7 @@ import type { RoomSettings } from './rooms';
 import type { BestOfGame } from './room-battle-bestof';
 import type { GameTimerSettings } from '../sim/dex-formats';
 import {
-	bossBattleEmptySeats, BOSS_EMPTY_SEAT_NAME, BOSS_EMPTY_SEAT_TEAM,
+	bossBattleEmptySeats, BOSS_EMPTY_SEAT_NAME, BOSS_EMPTY_SEAT_TEAM, BOSS_TEAM_SIZE,
 } from '../data/mods/pokerogue/rulesets';
 
 type ChannelIndex = 0 | 1 | 2 | 3 | 4;
@@ -593,6 +593,8 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		if (options.players.length > this.playerCap) {
 			throw new Error(`${options.players.length} players passed to battle ${room.roomid} but ${this.playerCap} players expected`);
 		}
+		const isBoss2v1 = this.gameType === 'multi' && Dex.formats.getRuleTable(format).has('pokeroguebossbattlemod');
+		if (isBoss2v1 && !options.inputLog) this.bossSeating = {};
 		for (let i = 0; i < this.playerCap; i++) {
 			const p = options.players[i];
 			const player = this.addPlayer(p?.user || null, p || null);
@@ -610,20 +612,101 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				player.hasTeam = true;
 			}
 		}
-		if (this.gameType === 'multi' && Dex.formats.getRuleTable(format).has('pokeroguebossbattlemod')) {
+		if (isBoss2v1) {
 			if (options.inputLog) {
 				for (const player of this.players) {
 					if (player.name === BOSS_EMPTY_SEAT_NAME) this.setEmptySeat(player, false);
 				}
-			} else {
-				for (const slot of bossBattleEmptySeats(options.players.map(p => p?.team))) {
-					this.setEmptySeat(this[slot]!);
+			} else if (options.players.filter(p => p?.team).length >= 3 ||
+				bossBattleEmptySeats(options.players.map(p => p?.team)).length === 2 &&
+				options.players.filter(p => p?.team?.split(']').length === BOSS_TEAM_SIZE).length >= 2) {
+				// (three players already, or two bosses, which can't work: seated now, and it ends in a tie)
+				this.seatBossBattle();
+				if (this.players.filter(player => !player.id && !player.emptySeat).length) {
+					for (const player of this.players) if (!player.id && !player.emptySeat) this.setEmptySeat(player);
 				}
 			}
 		}
 		this.timer = new RoomBattleTimer(this);
 		if (Config.forcetimer || this.format.includes('blitz')) this.timer.start();
 		this.start();
+	}
+
+	/**
+	 * 2v1 Boss Battle: players join in any order, as in a free-for-all. Until
+	 * three have, what each slot's player would send the simulator waits here;
+	 * then they're seated by role (the boss alone, beside the empty seat; the
+	 * two challengers together) and sent (seatBossBattle). null: not waiting.
+	 */
+	bossSeating: { [slot: string]: AnyObject } | null = null;
+	/** sends a player's details to the simulator (or keeps them for seatBossBattle) */
+	writePlayer(slot: SideID, options: AnyObject) {
+		if (this.bossSeating) {
+			if (options.name === '') {
+				delete this.bossSeating[slot];
+			} else {
+				this.bossSeating[slot] = { ...this.bossSeating[slot], ...options };
+			}
+			return;
+		}
+		void this.stream.write(`>player ${slot} ` + JSON.stringify(options));
+	}
+	/** 2v1 Boss Battle: how many Pokémon a waiting player's team has */
+	bossSeatTeamSize(slot: string) {
+		const team = this.bossSeating?.[slot]?.team;
+		return typeof team === 'string' && team ? team.split(']').length : 0;
+	}
+	/** 2v1 Boss Battle: why `team` can't join (a second boss, or no boss among three), or '' */
+	bossSeatingProblem(team: string | undefined) {
+		if (!this.bossSeating) return '';
+		const size = team ? team.split(']').length : 0;
+		const seated = Object.keys(this.bossSeating).filter(slot => this.bossSeatTeamSize(slot));
+		const bosses = seated.filter(slot => this.bossSeatTeamSize(slot) === BOSS_TEAM_SIZE).length;
+		if (size === BOSS_TEAM_SIZE && bosses) {
+			return `This 2v1 Boss Battle already has its boss (a team of ${BOSS_TEAM_SIZE} Pokémon): ` +
+				`join with a Challenger team (4 to 6 Pokémon).`;
+		}
+		if (seated.length === 2 && !bosses && size !== BOSS_TEAM_SIZE) {
+			return `This 2v1 Boss Battle has two challengers already: the third player has to be the boss, ` +
+				`with a Boss team (exactly ${BOSS_TEAM_SIZE} Pokémon).`;
+		}
+		return '';
+	}
+	/**
+	 * 2v1 Boss Battle, once three players have joined: the boss's ally's seat
+	 * is the empty one (moving the challenger who took it to the other free
+	 * seat, beside the other challenger), and everyone is sent to the simulator.
+	 */
+	seatBossBattle() {
+		const seating = this.bossSeating!;
+		const seated = this.players.filter(player => this.bossSeatTeamSize(player.slot));
+		let empty = this.players.find(player => !this.bossSeatTeamSize(player.slot));
+		const boss = seated.find(player => this.bossSeatTeamSize(player.slot) === BOSS_TEAM_SIZE);
+		if (boss && empty) {
+			const allySlot = ({ p1: 'p3', p3: 'p1', p2: 'p4', p4: 'p2' } as const)[boss.slot as 'p1'];
+			const ally = this[allySlot]!;
+			const user = ally.getUser();
+			if (ally !== empty && user) {
+				const options = seating[allySlot];
+				this.setPlayerUser(ally, null);
+				this.setPlayerUser(empty, user, { team: options.team });
+				seating[empty.slot] = { ...options, name: user.name };
+				empty = ally;
+			}
+		}
+		this.bossSeating = null;
+		for (const player of this.players) {
+			if (seating[player.slot]) void this.stream.write(`>player ${player.slot} ` + JSON.stringify(seating[player.slot]));
+		}
+		if (empty) {
+			empty.invite = '';
+			this.setEmptySeat(empty);
+		}
+		if (boss) {
+			const challengers = this.players.filter(player => player !== boss && !player.emptySeat).map(player => player.name);
+			this.room.title = `${challengers.join(' and ')} vs. ${boss.name} (boss)`;
+			this.room.send(`|title|${this.room.title}`);
+		}
 	}
 
 	/**
@@ -726,9 +809,20 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			user.popup(`You must be set as a player to join a battle you didn't start. Ask a player to use /addplayer on you to join this battle.`);
 			return false;
 		}
+		const bossProblem = this.bossSeatingProblem(playerOpts?.team);
+		if (bossProblem) {
+			user.popup(bossProblem);
+			return false;
+		}
 
 		this.setPlayerUser(this[slot], user, playerOpts);
-		if (validSlots.length - 1 <= 0) {
+		// (2v1 Boss Battle: the third player makes it ready, whichever seat is left)
+		let allJoined = validSlots.length - 1 <= 0;
+		if (this.bossSeating && this.players.filter(player => this.bossSeatTeamSize(player.slot)).length >= 3) {
+			this.seatBossBattle();
+			allJoined = true;
+		}
+		if (allJoined) {
 			// all players have joined, start the battle
 			// onCreateBattleRoom crashes if some users are unavailable at start of battle
 			// what do we do??? no clue but I guess just exclude them from the array for now
@@ -1029,7 +1123,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			name: user.name,
 			avatar: user.avatar,
 		};
-		void this.stream.write(`>player ${player.slot} ` + JSON.stringify(options));
+		this.writePlayer(player.slot, options);
 	}
 	override onJoin(user: User) {
 		const player = this.playerTable[user.id];
@@ -1105,7 +1199,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				team: playerOpts.team || undefined,
 				rating: Math.round(playerOpts.rating || 0),
 			};
-			void this.stream.write(`>player ${slot} ${JSON.stringify(options)}`);
+			this.writePlayer(slot, options);
 			player.hasTeam = true;
 		}
 
@@ -1197,7 +1291,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				avatar: user.avatar,
 				team: playerOpts?.team,
 			};
-			void this.stream.write(`>player ${slot} ` + JSON.stringify(options));
+			this.writePlayer(slot, options);
 			if (playerOpts) player.hasTeam = true;
 
 			this.room.add(`|player|${slot}|${player.name}|${user.avatar}|`);
@@ -1208,7 +1302,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			const options = {
 				name: '',
 			};
-			void this.stream.write(`>player ${slot} ` + JSON.stringify(options));
+			this.writePlayer(slot, options);
 
 			this.room.add(`|player|${slot}|`);
 		}
@@ -1252,8 +1346,8 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		if (!delayStart || (delayStart === 'multi' && !seatsToFill)) {
 			Rooms.global.onCreateBattleRoom(users.filter(Boolean) as User[], this.room, { rated: this.rated });
 			this.started = true;
-		} else if (delayStart === 'multi' && this.players.some(player => player.emptySeat)) {
-			this.room.add(`|uhtml|invites|<div class="broadcast broadcast-blue"><strong>This is a 2v1 Boss Battle</strong><br />The challenger needs to add the second challenger before the battle can start.</div>`);
+		} else if (delayStart === 'multi' && (this.bossSeating || this.players.some(player => player.emptySeat))) {
+			this.room.add(`|uhtml|invites|<div class="broadcast broadcast-blue"><strong>This is a 2v1 Boss Battle</strong><br />Add a third player to start: there must be one boss (a team of exactly ${BOSS_TEAM_SIZE} Pokémon) and two challengers (4 to 6 each). Everyone is seated by role when the third player joins.</div>`);
 		} else if (delayStart === 'multi') {
 			this.room.add(`|uhtml|invites|<div class="broadcast broadcast-blue"><strong>This is a 4-player challenge battle</strong><br />The players will need to add more players before the battle can start.</div>`);
 		}

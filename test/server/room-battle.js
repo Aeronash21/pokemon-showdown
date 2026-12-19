@@ -48,10 +48,11 @@ describe('Simulator abstraction layer features', () => {
 			if (room) room.destroy();
 		});
 
-		it("leaves the boss's ally's seat empty, and starts when the second challenger joins", () => {
-			const challenger = 'Garchomp||||earthquake|||||||]Chansey||||seismictoss|||||||]' +
-				'Blissey||||seismictoss|||||||]Snorlax||||bodyslam|||||||';
-			const boss = 'Mewtwo||||psystrike|||||||]Magikarp||||splash|||||||]Feebas||||splash|||||||';
+		const challenger = 'Garchomp||||earthquake|||||||]Chansey||||seismictoss|||||||]' +
+			'Blissey||||seismictoss|||||||]Snorlax||||bodyslam|||||||';
+		const boss = 'Mewtwo||||psystrike|||||||]Magikarp||||splash|||||||]Feebas||||splash|||||||';
+
+		it("seats players by role once three have joined: the boss beside the empty seat", () => {
 			const [ash, giovanni, misty, brock] = ['Ash', 'Giovanni', 'Misty', 'Brock'].map(name => makeUser(name));
 			users.push(ash, giovanni, misty, brock);
 			room = Rooms.createBattle({
@@ -60,13 +61,53 @@ describe('Simulator abstraction layer features', () => {
 				delayedStart: 'multi',
 			});
 			const battle = room.battle;
-			assert(battle.p4.emptySeat);
-			assert(!battle.p3.emptySeat);
+			// like a free-for-all: no seat is decided until the third player joins
+			assert(!battle.p3.emptySeat && !battle.p4.emptySeat);
 			assert(!battle.started);
-			assert(!battle.joinGame(brock, 'p4', { team: challenger }), "no one can join the empty seat");
 			battle.p3.invite = misty.id;
 			assert(battle.joinGame(misty, 'p3', { team: challenger }));
 			assert(battle.started);
+			assert.equal(battle.p2.id, 'giovanni');
+			assert(battle.p4.emptySeat, "the boss's ally's seat");
+			assert(!battle.joinGame(brock, 'p4', { team: challenger }), "no one can join the empty seat");
+		});
+
+		it("lets two challengers start it, and moves one so they're on the same side", () => {
+			const [ash, misty, giovanni] = ['Ash', 'Misty', 'Giovanni'].map(name => makeUser(name));
+			users.push(ash, misty, giovanni);
+			room = Rooms.createBattle({
+				format: 'gen9pokeroguebossbattle2v1',
+				players: [{ user: ash, team: challenger }, { user: misty, team: challenger }],
+				delayedStart: 'multi',
+			});
+			const battle = room.battle;
+			battle.p3.invite = giovanni.id;
+			assert(battle.joinGame(giovanni, 'p3', { team: boss }));
+			assert(battle.started);
+			// the boss in p3: its ally's seat (p1) is the empty one, and Ash moved to p4, beside Misty
+			assert.equal(battle.p3.id, 'giovanni');
+			assert(battle.p1.emptySeat);
+			assert.deepEqual([battle.p2.id, battle.p4.id].sort(), ['ash', 'misty']);
+		});
+
+		it("refuses a second boss, or a third challenger", () => {
+			const [ash, giovanni, misty, brock] = ['Ash', 'Giovanni', 'Misty', 'Brock'].map(name => makeUser(name));
+			users.push(ash, giovanni, misty, brock);
+			room = Rooms.createBattle({
+				format: 'gen9pokeroguebossbattle2v1',
+				players: [{ user: ash, team: challenger }, { user: giovanni, team: boss }],
+				delayedStart: 'multi',
+			});
+			room.battle.p3.invite = brock.id;
+			assert(!room.battle.joinGame(brock, 'p3', { team: boss }), 'a second boss');
+			room.destroy();
+			room = Rooms.createBattle({
+				format: 'gen9pokeroguebossbattle2v1',
+				players: [{ user: ash, team: challenger }, { user: misty, team: challenger }],
+				delayedStart: 'multi',
+			});
+			room.battle.p3.invite = brock.id;
+			assert(!room.battle.joinGame(brock, 'p3', { team: challenger }), 'a third challenger');
 		});
 	});
 

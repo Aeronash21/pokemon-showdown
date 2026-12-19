@@ -15,6 +15,7 @@ const LadderStore: typeof import('./ladders-remote').LadderStore = (
 const SECONDS = 1000;
 const PERIODIC_MATCH_INTERVAL = 60 * SECONDS;
 
+import { BOSS_TEAM_SIZE } from '../data/mods/pokerogue/rulesets';
 import type { ChallengeType } from './room-battle';
 import { BattleReady, BattleChallenge, GameChallenge, BattleInvite, challenges } from './ladders-challenges';
 
@@ -441,6 +442,31 @@ class Ladder extends LadderStore {
 		}
 	}
 
+	/**
+	 * PokeRogue Boss Battle: why these teams can't make one (rather than a battle
+	 * that ends in a tie right away), or ''. A Boss team has exactly
+	 * BOSS_TEAM_SIZE Pokémon, a Challenger team 4 to 6. A 1v1 needs one of each;
+	 * a 2v1's first two players can be one of each or both challengers (the
+	 * boss joins as the third), but not two bosses.
+	 */
+	static bossBattleTeamProblem(formatid: string, players: { user: User, team?: string }[]) {
+		let ruleTable;
+		try {
+			ruleTable = Dex.formats.getRuleTable(Dex.formats.get(formatid, true));
+		} catch {
+			return '';
+		}
+		if (!ruleTable.has('pokeroguebossbattlemod')) return '';
+		const sizes = players.map(player => (player.team ? player.team.split(']').length : 0));
+		const bosses = sizes.filter(size => size === BOSS_TEAM_SIZE).length;
+		const is2v1 = Dex.formats.get(formatid, true).gameType === 'multi';
+		if (is2v1 ? bosses < 2 : bosses === 1) return '';
+		const teams = players.map((player, i) => `${player.user.name}'s team has ${sizes[i]} Pokémon`).join(', ');
+		return `The battle can't start: ${teams}. A Boss Battle needs one Boss team (exactly ${BOSS_TEAM_SIZE} ` +
+			`Pokémon) and ${is2v1 ? 'two Challenger teams' : 'one Challenger team'} (4 to 6 Pokémon` +
+			`${is2v1 ? ' each' : ''}): a team of ${BOSS_TEAM_SIZE} always counts as a Boss team.`;
+	}
+
 	static match(readies: BattleReady[]) {
 		const formatid = readies[0].formatid;
 		if (readies.some(ready => ready.formatid !== formatid)) throw new Error(`Format IDs don't match`);
@@ -469,6 +495,11 @@ class Ladder extends LadderStore {
 			return undefined;
 		}
 		const format = Dex.formats.get(formatid);
+		const bossProblem = Ladder.bossBattleTeamProblem(formatid, players);
+		if (bossProblem) {
+			for (const player of players) player.user.popup(bossProblem);
+			return undefined;
+		}
 		const delayedStart = format.playerCount > players.length ? 'multi' : false;
 		return Rooms.createBattle({
 			format: formatid,
