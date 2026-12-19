@@ -406,7 +406,7 @@ export abstract class BasicRoom {
 		this.update();
 	}
 	/**
-	 * Inserts (sanitized) HTML into the room log.
+	 * Inserts (sanitised) HTML into the room log.
 	 */
 	addRaw(message: string) {
 		return this.add('|raw|' + message);
@@ -562,7 +562,7 @@ export abstract class BasicRoom {
 	saveSettings() {
 		if (!this.persist) return;
 
-		if (!Rooms.global) return; // during initialization
+		if (!Rooms.global) return; // during initialisation
 
 		Rooms.global.writeChatRoomData();
 	}
@@ -1526,7 +1526,7 @@ export class GlobalRoomState {
 			this.lastWrittenBattle = this.lastBattle;
 		} else {
 			// batch writes so we don't have to write them every new battle
-			// very probably premature optimization, considering by default we
+			// very probably premature optimisation, considering by default we
 			// write significantly larger log files every new battle
 			if (this.lastBattle < this.lastWrittenBattle) return;
 			this.lastWrittenBattle = this.lastBattle + LAST_BATTLE_WRITE_THROTTLE;
@@ -1765,7 +1765,7 @@ export class GlobalRoomState {
 		if (!room) return false; // room doesn't exist
 		if (!room.persist) return false; // room isn't registered
 		// deregister from global settings
-		// looping from the end is a pretty trivial optimization, but the
+		// looping from the end is a pretty trivial optimisation, but the
 		// assumption is that more recently added rooms are more likely to
 		// be deleted
 		for (let i = this.settingsList.length - 1; i >= 0; i--) {
@@ -1852,7 +1852,7 @@ export class GlobalRoomState {
 				curRoom.addRaw(`<div class="broadcast-red"><b>The server is restarting soon.</b><br />Please finish your battles quickly. No new battles can be started until the server resets in a few minutes.</div>`).update();
 			}
 			const game = curRoom.game;
-			// @ts-expect-error TODO: revisit when game.timer is standardized
+			// @ts-expect-error TODO: revisit when game.timer is standardised
 			if (!slow && game?.timer && typeof game.timer.start === 'function' && !game.ended) {
 				// @ts-expect-error see above
 				game.timer.start();
@@ -1880,7 +1880,7 @@ export class GlobalRoomState {
 			if (Monitor.updateServerLock) {
 				this.notifyRooms(
 					notifyPlaces,
-					`|html|<div class="broadcast-red"><b>Automatic server lockdown kill canceled.</b><br /><br />The server tried to automatically kill itself upon the final battle finishing, but the server was updating while trying to kill itself.</div>`
+					`|html|<div class="broadcast-red"><b>Automatic server lockdown kill cancelled.</b><br /><br />The server tried to automatically kill itself upon the final battle finishing, but the server was updating while trying to kill itself.</div>`
 				);
 				return;
 			}
@@ -1899,7 +1899,7 @@ export class GlobalRoomState {
 				} else {
 					this.notifyRooms(
 						notifyPlaces,
-						`|html|<div class="broadcast-red"><b>Automatic server lockdown kill canceled.</b><br /><br />In the last final seconds, the automatic lockdown was manually disabled.</div>`
+						`|html|<div class="broadcast-red"><b>Automatic server lockdown kill cancelled.</b><br /><br />In the last final seconds, the automatic lockdown was manually disabled.</div>`
 					);
 				}
 			}, 10 * 1000);

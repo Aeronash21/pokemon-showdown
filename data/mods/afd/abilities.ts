@@ -15,7 +15,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 		name: "Chaos Saliva",
 		gen: 9,
-		shortDesc: "Contact moves have a 20% chance to paralyze and a 20% chance to confuse.",
+		shortDesc: "Contact moves have a 20% chance to paralyse and a 20% chance to confuse.",
 	},
 	faststart: {
 		onStart(pokemon) {

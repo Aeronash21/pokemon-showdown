@@ -3476,7 +3476,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	prismarmor: {
 		onSourceModifyDamage(damage, source, target, move) {
 			if (target.getMoveHitData(move).typeMod > 0) {
-				this.debug('Prism Armor neutralize');
+				this.debug('Prism Armor neutralise');
 				return this.chainModify(0.75);
 			}
 		},
@@ -4416,7 +4416,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	solidrock: {
 		onSourceModifyDamage(damage, source, target, move) {
 			if (target.getMoveHitData(move).typeMod > 0) {
-				this.debug('Solid Rock neutralize');
+				this.debug('Solid Rock neutralise');
 				return this.chainModify(0.75);
 			}
 		},

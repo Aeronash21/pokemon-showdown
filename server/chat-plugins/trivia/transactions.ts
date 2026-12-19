@@ -30,7 +30,7 @@ export const transactions = {
 		args: { oldQuestionText: string, newQuestionText?: string, newAnswers?: string[] },
 		env: TransactionEnvironment,
 	) {
-		// Question editing is likely to be infrequent, so I've optimized for readability and proper argument checking
+		// Question editing is likely to be infrequent, so I've optimised for readability and proper argument checking
 		// rather than performance (i.e. not passing in prepared statements).
 		const { oldQuestionText, newQuestionText, newAnswers } = args;
 

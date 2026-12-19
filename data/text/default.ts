@@ -161,7 +161,7 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 		mightBeTrapped: "You **might** be trapped, so you won't be able to cancel a switch!",
 
 		autoChoice: "Automatic choice",
-		unrecognizedChoice: "Unrecognized choice from server:",
+		unrecognizedChoice: "Unrecognised choice from server:",
 		lockedIntoMove: "{POKEMON} is locked into a move.",
 		willUseMove: "{POKEMON} will {ACTIONS}use **{MOVE}**{AT}.",
 		atTarget: " at {TARGET}",
@@ -213,11 +213,11 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 		cant: "{POKEMON} is frozen solid!",
 	},
 	par: {
-		start: "  {POKEMON} is paralyzed, so it may be unable to move!",
-		alreadyStarted: "  {POKEMON} is already paralyzed!",
+		start: "  {POKEMON} is paralysed, so it may be unable to move!",
+		alreadyStarted: "  {POKEMON} is already paralysed!",
 		end: "  {POKEMON} was cured of paralysis!",
 		endFromItem: "  {POKEMON}'s {ITEM} cured its paralysis!",
-		cant: "{POKEMON} is paralyzed! It can't move!",
+		cant: "{POKEMON} is paralysed! It can't move!",
 	},
 	psn: {
 		start: "  {POKEMON} was poisoned!",

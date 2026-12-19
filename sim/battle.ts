@@ -1728,7 +1728,7 @@ export class Battle {
 				if (!pokemon.knownType || this.dex.getImmunity('trapped', pokemon)) {
 					this.runEvent('MaybeTrapPokemon', pokemon);
 				}
-				// canceling switches would leak information
+				// cancelling switches would leak information
 				// if a foe might have a trapping ability
 				if (this.gen > 2) {
 					for (const source of pokemon.foes()) {
@@ -1773,7 +1773,7 @@ export class Battle {
 		if (this.maybeTriggerEndlessBattleClause(trappedBySide, stalenessBySide)) return;
 
 		if (this.gameType === 'triples' && this.sides.every(side => side.pokemonLeft === 1)) {
-			// If both sides have one Pokemon left in triples and they are not adjacent, they are both moved to the center.
+			// If both sides have one Pokemon left in triples and they are not adjacent, they are both moved to the centre.
 			const actives = this.getAllActive();
 			if (actives.length > 1 && !actives[0].isAdjacent(actives[1])) {
 				this.swapPosition(actives[0], 1, '[silent]');
@@ -1903,7 +1903,7 @@ export class Battle {
 	}
 
 	start() {
-		// Deserialized games should use restart()
+		// Deserialised games should use restart()
 		if (this.deserialized) return;
 		// need all players to start
 		if (!this.sides.every(side => !!side)) throw new Error(`Missing sides: ${this.sides}`);
@@ -1969,7 +1969,7 @@ export class Battle {
 	}
 
 	restart(send?: (type: string, data: string | string[]) => void) {
-		if (!this.deserialized) throw new Error('Attempt to restart a battle which has not been deserialized');
+		if (!this.deserialized) throw new Error('Attempt to restart a battle which has not been deserialised');
 
 		(this as any).send = send;
 	}

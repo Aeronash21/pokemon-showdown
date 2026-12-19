@@ -7,7 +7,7 @@ Pokémon Showdown's simulator protocol is implemented as a newline-and-pipe-deli
 Receiving messages
 ------------------
 
-### Battle initialization
+### Battle initialisation
 
 The beginning of a battle will look something like this:
 
@@ -159,9 +159,9 @@ The beginning of a battle will look something like this:
 
 ### Identifying Pokémon
 
-Pokémon will be identified by a Pokémon ID (generally labeled `POKEMON` in
+Pokémon will be identified by a Pokémon ID (generally labelled `POKEMON` in
 this document), and, in certain cases, also a details string (generally
-labeled `DETAILS`).
+labelled `DETAILS`).
 
 A Pokémon ID is in the form `POSITION: NAME`.
 
@@ -343,7 +343,7 @@ stat boosts are minor actions.
 > The specified Pokémon `POKEMON` has taken damage, and is now at
 > `HP STATUS` (see `|switch|` for details).
 >
-> If `HP` is 0, `STATUS` should be ignored. The current behavior is for
+> If `HP` is 0, `STATUS` should be ignored. The current behaviour is for
 > `STATUS` to be `fnt`, but this may change and should not be relied upon.
 
 `|-heal|POKEMON|HP STATUS`
@@ -574,7 +574,7 @@ stat boosts are minor actions.
 `|-center`
 
 > Appears in Triple Battles when only one Pokémon remains on each side, to indicate
-> that the Pokémon have been automatically centered.
+> that the Pokémon have been automatically centred.
 
 `|-message|MESSAGE`
 

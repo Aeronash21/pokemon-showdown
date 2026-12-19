@@ -21,10 +21,10 @@ export const translations: TranslationCatalog = {
 	"If a user has an inappropriate name, click the button below and a global staff member will take a look.": "Falls ein User einen unangemessenen Namen hat, klicke unten auf die Schaltfläche und ein globales Staffmitglied wird sich um den Fall kümmern.",
 	"If a user has inappropriate Pokemon nicknames, click the button below and a global staff member will take a look.": "Falls ein User Pokemon mit unangemessenen Spitznamen hat, klicke unten auf die Schaltfläche und ein globales Staffmitglied wird sich um den Fall kümmern.",
 	"What would you like to appeal?": "Gegen welche Entscheidung möchtest du Widerspruch einlegen?",
-	"Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "Permalocks werden gewöhnlich an User ausgestellt, welche sich wiederholt regelwidrig über einen längeren Zeitraum verhalten haben, und nur in Ausnahmefällen für ein einzelnes schweres Vergehen. Bitte beachte das, wenn du einen Permalock anfechten möchtest.",
+	"Permalocks are usually for repeated incidents of poor behaviour over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "Permalocks werden gewöhnlich an User ausgestellt, welche sich wiederholt regelwidrig über einen längeren Zeitraum verhalten haben, und nur in Ausnahmefällen für ein einzelnes schweres Vergehen. Bitte beachte das, wenn du einen Permalock anfechten möchtest.",
 	"Please visit the <a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a> page to appeal your permalock.": "Bitte besuche die <a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a> Seite, um einen Permalock anzufechten.",
 	"If you want to appeal your lock or namelock, click the button below and a global staff member will be with you shortly.": "Falls du gegen deinen Lock oder Namelock Widerspruch einlegen möchtest, klicke unten auf die Schaltfläche und ein globales Staffmitglied wird gleich da sein.",
-	"If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.": "Falls du unter einem Namen, den du nicht kennst, einen Lock oder Namelock erhalten hast, klicke unten auf die Schaltfläche, um ein globales Staffmitglied zu benachrichtigen, damit wir dies überprüfen können.",
+	"If you are locked or namelocked under a name you don't recognise, click the button below to call a global staff member so we can check.": "Falls du unter einem Namen, den du nicht kennst, einen Lock oder Namelock erhalten hast, klicke unten auf die Schaltfläche, um ein globales Staffmitglied zu benachrichtigen, damit wir dies überprüfen können.",
 	"We automatically lock proxies and VPNs to prevent evasion of punishments and other attacks on our server. To get unlocked, you need to disable your proxy or VPN.": "Wir stellen automatisch Locks für das Benutzen von Proxy-Servern und VPNs aus, um zu verhindern, dass Strafen umgangen und andere Attacken auf unseren Server begangen werden.",
 	"Do you have an autoconfirmed account? An account is autoconfirmed when it has won at least one rated battle and has been registered for one week or longer.": "Besitzt du einen Account, welcher autoconfirmed ist? Ein Account ist dann autoconfirmed, wenn dieser mindestens einen Ladder-Kampf gewonnen hat und seit einer Woche oder länger registriert ist.",
 	"Login to your autoconfirmed account by using the <code>/nick</code> command in any chatroom, and the semilock will automatically be removed. Afterwards, you can use the <code>/nick</code> command to switch back to your current username without being semilocked again.": "Melde dich mit deinem Autoconfirmed-Account an, indem du den Befehl <code>/nick</code> in einen Chatraum eingibst und der Semilock wird automatisch entfernt. Danach kannst du den Befehl <code>/nick</code> benutzen, um zu deinem derzeitigen Nutzernamen zurückzuwechseln, ohne wieder einen Semilock zu erhalten.",
@@ -55,7 +55,7 @@ export const translations: TranslationCatalog = {
 	"I want to appeal a punishment": "Ich möchte gegen eine Bestrafung Widerspruch einlegen",
 	"I want to appeal my permalock": "Ich möchte gegen meinen Permalock Widerspruch einlegen",
 	"I want to appeal my lock": "Ich möchte gegen meinen Lock Widerspruch einlegen",
-	"I'm locked because I have the same IP as someone I don't recognize": "Ich bin gesperrt, weil ich die selbe IP wie jemand besitze, den ich nicht kenne",
+	"I'm locked because I have the same IP as someone I don't recognise": "Ich bin gesperrt, weil ich die selbe IP wie jemand besitze, den ich nicht kenne",
 	"I can't talk in chat because of my ISP": "Aufgrund meiner ISP kann ich im Chat nicht schreiben",
 	"I'm locked because of a proxy or VPN": "Ich bin gesperrt, weil ich einen Proxy-Server oder eine VPN verwende",
 	"Yes, I have an autoconfirmed account": "Ja, ich besitze einen Account, welcher autoconfirmed ist",
@@ -151,7 +151,7 @@ export const translations: TranslationCatalog = {
 	"{TARGET} does not have a ticket.": "{TARGET} besitzt kein Ticket.",
 	"You deleted {TARGET}'s ticket.": "Du hast {TARGET}'s Ticket gelöscht.",
 
-	"Hi! All global staff members are busy right now and we apologize for the delay. ": "Hi! Sämtliche globale Staffmitglieder sind derzeit beschäftigt und wir entschuldigen uns für diese Verspätung. ",
+	"Hi! All global staff members are busy right now and we apologise for the delay. ": "Hi! Sämtliche globale Staffmitglieder sind derzeit beschäftigt und wir entschuldigen uns für diese Verspätung. ",
 	"Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.": "Bitte stelle sicher, dass du uns die Erlaubnis erteilt hast, den Nachrichtenverlauf zwischen dir und dem gemeldeten Nutzer einzusehen. Ebenfalls kannst du uns zusätzliches relevantes Material zur Verfügung stellen, zum Beispiel ein Replay des Kampfes zwischen dir und dem gemeldeten Nutzer.",
 	'Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.': "Bitte speichere das Replay des Kampfes und stelle uns den Link in diesem Chat zur Verfügung, sodass wir ein mögliches Vergehen im Kampf sehen, auch wenn der Kampfraum bereits abgelaufen ist. Du kannst ein Replay speichern, indem du auf die Schaltfläche Upload and share replay klickst, sobald der Kampf vorbei ist.",
 	"Make sure you have provided the correct username, and if its meaning or why it is offensive is not obvious, please explain why it should not be allowed.": "Bitte stelle sicher, dass du uns den richtigen Nutzernamen zur Verfügung gestellt hast. Ebenfalls gib an, warum der jeweilige Nutzername anstößig ist, besonderes dann, wenn es auf den ersten Blick nicht ersichtlich ist.",
@@ -170,7 +170,7 @@ export const translations: TranslationCatalog = {
 	"Queued Tickets": null, // NEEDS TRANSLATION
 	" (Have you looked at https://{ROOT}/pages/proxyhelp?)": null, // NEEDS TRANSLATION
 	"Someone is hacking or cheating in my battle": null, // NEEDS TRANSLATION
-	"I'm locked because I have the same IP as someone I don't recognize.": null, // NEEDS TRANSLATION
+	"I'm locked because I have the same IP as someone I don't recognise.": null, // NEEDS TRANSLATION
 	"I'm locked because someone in my home was punished.": null, // NEEDS TRANSLATION
 	"I'm locked because someone misused my device or account.": null, // NEEDS TRANSLATION
 	"I am using mobile data.": null, // NEEDS TRANSLATION

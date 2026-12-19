@@ -71,10 +71,10 @@ export const translations: TranslationCatalog = {
 	"<strong>globalban</strong> - Globally bans (makes them unable to connect and play games) for a week.": null, // NEEDS TRANSLATION
 
 	"<strong>Indefinite global punishments</strong>:": null, // NEEDS TRANSLATION
-	"<strong>permalock</strong> - Issued for repeated instances of bad behavior and is rarely the result of a single action. ": null, // NEEDS TRANSLATION
+	"<strong>permalock</strong> - Issued for repeated instances of bad behaviour and is rarely the result of a single action. ": null, // NEEDS TRANSLATION
 	"These can be appealed in the <a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeal</a>": null, // NEEDS TRANSLATION
 	" forum after at least 3 months without incident.": null, // NEEDS TRANSLATION
-	"<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behavior.": null, // NEEDS TRANSLATION
+	"<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behaviour.": null, // NEEDS TRANSLATION
 
 	"<strong>Room drivers (%)</strong> can use:": null, // NEEDS TRANSLATION
 	"- /warn OR /k <em>username</em>: warn a user and show the Pok&eacute;mon Showdown rules": null, // NEEDS TRANSLATION

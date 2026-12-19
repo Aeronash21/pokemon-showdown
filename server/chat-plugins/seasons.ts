@@ -46,7 +46,7 @@ export function getBadges(user: User, curFormat: string) {
 			}
 		}
 	}
-	// find which ones we should prioritize showing - badge of current tier/season, then top badges of other formats for this season
+	// find which ones we should prioritise showing - badge of current tier/season, then top badges of other formats for this season
 	let curFormatBadge;
 	for (const [i, badge] of userBadges.entries()) {
 		if (badge.format === curFormat) {

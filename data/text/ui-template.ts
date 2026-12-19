@@ -115,7 +115,7 @@ export const translations: TranslationCatalog = {
 	"AVs": null,
 	"Point": null, // NOT USED
 	"Points": null,
-	// TRANSLATORS: used in Teambuilder, so it should be capitalized (unlike "stats" in names.ts)
+	// TRANSLATORS: used in Teambuilder, so it should be capitalised (unlike "stats" in names.ts)
 	"Stats": null,
 	"Team": null,
 	// TRANSLATORS: "Teams" as in "plural of Team"

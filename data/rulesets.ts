@@ -537,7 +537,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 			const species = dex.species.get(set.species);
 			if (this.toID(species.color) !== color) {
-				return [`${set.species} must be the color ${color}.`];
+				return [`${set.species} must be the colour ${color}.`];
 			}
 		},
 	},
@@ -610,7 +610,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				}
 				const statid = this.dex.toID(stat) as StatID;
 				if (!this.dex.stats.ids().includes(statid)) {
-					throw new Error(`Unrecognized stat name "${stat}" in "${value}"`);
+					throw new Error(`Unrecognised stat name "${stat}" in "${value}"`);
 				}
 				return `${statid} ${low}-${high}`;
 			}).join(' / ');
@@ -1039,7 +1039,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (!hasOrbeetle && species.name === "Orbeetle-Gmax") hasOrbeetle = true;
 				for (const moveid of set.moves) {
 					const move = this.dex.moves.get(moveid);
-					// replicates previous behavior which may compare `true` to 100: true < 100 == true
+					// replicates previous behaviour which may compare `true` to 100: true < 100 == true
 					// this variable is true if the move never misses (even with lowered acc) or has a chance to miss,
 					// but false if the move's accuracy is 100% (yet can be lowered).
 					const hasMissChanceOrNeverMisses = move.accuracy === true || move.accuracy < 100;
@@ -1432,9 +1432,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	desyncclausemod: {
 		effectType: 'Rule',
 		name: 'Desync Clause Mod',
-		desc: 'If a desync would happen, the move resolves to link battle behavior from the acting player\'s perspective. This rule covers online desyncs related to move selection, and offline disparities related to Bide and Psywave.',
+		desc: 'If a desync would happen, the move resolves to link battle behaviour from the acting player\'s perspective. This rule covers online desyncs related to move selection, and offline disparities related to Bide and Psywave.',
 		onBegin() {
-			this.add('rule', 'Desync Clause Mod: Desyncs resolve to link battle behavior from the acting player\'s perspective.');
+			this.add('rule', 'Desync Clause Mod: Desyncs resolve to link battle behaviour from the acting player\'s perspective.');
 		},
 		// Hardcoded in gen1/moves.ts
 		// Can't be disabled (no precedent for how else to handle desyncs)
@@ -1530,7 +1530,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		name: 'Same Color Clause',
 		desc: "Forces all Pok&eacute;mon on a team to share a color",
 		onBegin() {
-			this.add('rule', 'Same Color Clause: Pokémon in a team must be the same color');
+			this.add('rule', 'Same Color Clause: Pokémon in a team must be the same colour');
 		},
 		onValidateTeam(team) {
 			let color = "";
@@ -1538,7 +1538,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				let species = this.dex.species.get(set.species);
 				if (!species.color) return [`Invalid Pok\u00e9mon ${set.name || set.species}`];
 				if (color && species.color !== color) {
-					return [`All Pok\u00e9mon must share a color.`];
+					return [`All Pok\u00e9mon must share a colour.`];
 				}
 				color = species.color;
 				const item = this.dex.items.get(set.item);
@@ -1584,7 +1584,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			for (const pokemon of this.getAllPokemon()) {
 				if (pokemon.species.id === 'rayquaza') {
 					pokemon.canMegaEvo = null;
-					// ability to terastal was determined before the clause activated, causing incorrect behavior
+					// ability to terastal was determined before the clause activated, causing incorrect behaviour
 					if (!this.ruleTable.has('terastalclause')) {
 						pokemon.canTerastallize = this.actions.canTerastallize(pokemon);
 					}
@@ -3259,7 +3259,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 		},
 		onValidateRule() {
-			if (!this.format.team) throw new Error('The Rebalance Levels rule is only intended to work with randomized teams.');
+			if (!this.format.team) throw new Error('The Rebalance Levels rule is only intended to work with randomised teams.');
 			if (this.ruleTable.adjustLevel) {
 				throw new Error(`This format's rules force Pokemon to be level ${this.ruleTable.adjustLevel}, so they can't be rebalanced.`);
 			}

@@ -416,7 +416,7 @@ export const checkers: {
 		// ensure reasons are clear
 		const creatorWasPunished = actions.get(ticket.userid);
 		if (creatorWasPunished) {
-			let displayReason = 'You were punished for your behavior.';
+			let displayReason = 'You were punished for your behaviour.';
 			if (actions.size !== 1) { // more than 1 was punished
 				displayReason += ` ${actions.size - 1} other(s) were also punished.`;
 			}
@@ -478,7 +478,7 @@ export const checkers: {
 
 		const creatorWasPunished = actions.get(ticket.userid);
 		if (creatorWasPunished) {
-			let displayReason = `You were punished for your behavior. `;
+			let displayReason = `You were punished for your behaviour. `;
 			if (actions.has(targetId) && targetId !== ticket.userid) {
 				displayReason += ` The person you reported was also punished.`;
 			}

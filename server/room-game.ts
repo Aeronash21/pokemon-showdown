@@ -38,7 +38,7 @@ export class RoomGamePlayer<GameClass extends RoomGame = SimpleRoomGame> {
 	/**
 	 * Will be the username of the user playing, but with some exceptions:
 	 *
-	 * - Creating a game with no users will initialize player names to
+	 * - Creating a game with no users will initialise player names to
 	 *   "Player 1", "Player 2", etc.
 	 * - Players will retain the name of the last active user, even if that
 	 *   user abandons the game.
@@ -372,7 +372,7 @@ export abstract class RoomGame<PlayerClass extends RoomGamePlayer = RoomGamePlay
 	 * Called each time a connection joins a room (after onJoin if
 	 * applicable). By default, this is also called when connection
 	 * is updated in some way (such as by changing user or renaming).
-	 * If you don't want this behavior, override onUpdateConnection
+	 * If you don't want this behaviour, override onUpdateConnection
 	 * and/or onRename.
 	 *
 	 * This means that by default, it's called twice: once when

@@ -27,15 +27,15 @@ export const ssbSets: SSBSets = {
 		signatureMove: 'Move Name',
 		evs: {stat: number}, ivs: {stat: number}, nature: 'Nature', teraType: 'Type',
 	},
-	// Species, ability, and item need to be capitalized properly ex: Ludicolo, Swift Swim, Life Orb
+	// Species, ability, and item need to be capitalised properly ex: Ludicolo, Swift Swim, Life Orb
 	// Gender can be M, F, N, or left as an empty string
-	// each slot in moves needs to be a string (the move name, capitalized properly ex: Hydro Pump), or an array of strings (also move names)
-	// signatureMove also needs to be capitalized properly ex: Scripting
+	// each slot in moves needs to be a string (the move name, capitalised properly ex: Hydro Pump), or an array of strings (also move names)
+	// signatureMove also needs to be capitalised properly ex: Scripting
 	// You can skip Evs (defaults to 84 all) and/or Ivs (defaults to 31 all), or just skip part of the Evs (skipped evs are 0) and/or Ivs (skipped Ivs are 31)
 	// You can also skip shiny, defaults to false. Level can be skipped (defaults to 100).
-	// Nature needs to be a valid nature with the first letter capitalized ex: Modest
+	// Nature needs to be a valid nature with the first letter capitalised ex: Modest
 	*/
-	// Please keep sets organized alphabetically based on staff member name!
+	// Please keep sets organised alphabetically based on staff member name!
 	aegii: {
 		species: 'Scizor', ability: 'Unburden', item: 'Lansat Berry', gender: 'M',
 		moves: ['Acrobatics', 'Attack Order', ['Cross Chop', 'Night Slash']],

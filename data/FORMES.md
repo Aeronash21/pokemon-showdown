@@ -45,7 +45,7 @@ These include:
 - Deerling/Sawsbuck
 - Gastrodon
 - Flabébé, Floette (except Eternal Flower), Florges
-- Minior (colors)
+- Minior (colours)
 
 Cosmetic formes are not listed in the `otherFormes` array, only in the `cosmeticFormes` array.
 
@@ -82,7 +82,7 @@ Item-based visual formes include:
 - Arceus
 - Silvally
 
-Arceus formes are listed as having the type enforced by Multitype. For instance, Arceus-Flying is listed to have Flying type, rather than Normal type. This is purely a convenience to display the type a user would expect: its actual type is still Normal type because it's a visual forme of Arceus-Normal (it having Flying-type in-game is an effect of the Multitype ability, not a property of the forme). Silvally also follows this behavior (with RKS System).
+Arceus formes are listed as having the type enforced by Multitype. For instance, Arceus-Flying is listed to have Flying type, rather than Normal type. This is purely a convenience to display the type a user would expect: its actual type is still Normal type because it's a visual forme of Arceus-Normal (it having Flying-type in-game is an effect of the Multitype ability, not a property of the forme). Silvally also follows this behaviour (with RKS System).
 
 Visual formes in PS are implemented as regular formes.
 

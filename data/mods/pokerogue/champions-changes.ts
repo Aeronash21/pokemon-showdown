@@ -9,7 +9,7 @@
  * taken away from these formats.
  *
  * Also the status changes (data/mods/champions/conditions.ts):
- * - paralysis: 1/8 chance to be fully paralyzed (instead of 1/4);
+ * - paralysis: 1/8 chance to be fully paralysed (instead of 1/4);
  * - sleep: 1-2 turns (instead of 1-3);
  * - freeze: 25% chance to thaw each turn (instead of 20%), at most 3 turns.
  *

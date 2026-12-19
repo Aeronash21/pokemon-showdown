@@ -2,7 +2,7 @@
  * Simulator State
  * Pokemon Showdown - http://pokemonshowdown.com/
  *
- * Helper functions for serializing Battle instances to JSON and back.
+ * Helper functions for serialising Battle instances to JSON and back.
  *
  * (You might also consider using input logs instead.)
  *
@@ -16,24 +16,24 @@ import { Pokemon } from './pokemon';
 import { PRNG } from './prng';
 import { type Choice, Side } from './side';
 
-// The simulator supports up to 24 different Pokemon on a team. Serialization
+// The simulator supports up to 24 different Pokemon on a team. Serialisation
 // uses letters instead of numbers to indicate indices/positions, but where
-// the simulator only gives a position to active Pokemon, serialization
+// the simulator only gives a position to active Pokemon, serialisation
 // uses letters for every Pokemon on a team. Active pokemon will still
 // have the same letter as their position would indicate, but non-active
 // team members are filled in with subsequent letters.
 const POSITIONS = 'abcdefghijklmnopqrstuvwx';
 
-// Several types we serialize as 'references' in the form '[Type]' because
+// Several types we serialise as 'references' in the form '[Type]' because
 // they are either circular or they are (or at least, should be) immutable
 // and thus can simply be reconsituted as needed.
 // NOTE: Species is not strictly immutable as some OM formats rely on an
-// onModifySpecies event - deserialization is not possible for such formats.
+// onModifySpecies event - deserialisation is not possible for such formats.
 type Referable = Battle | Field | Side | Pokemon | Condition | Ability | Item | Move | Species;
 
 // Certain fields are either redundant (transient caches, constants, duplicate
 // information) or require special treatment. These sets contain the specific
-// keys which we skip during default (de)serialization and (the keys which)
+// keys which we skip during default (de)serialisation and (the keys which)
 // need special treatment from these sets are then handled manually.
 
 const BATTLE = new Set([
@@ -54,7 +54,7 @@ export const State = new class {
 	// REFERABLE is used to determine which objects are of the Referable type by
 	// comparing their constructors. Unfortunately, we need to set this dynamically
 	// due to circular module dependencies on Battle and Field instead
-	// of simply initializing it as a const. See isReferable for where this
+	// of simply initialising it as a const. See isReferable for where this
 	// gets lazily created on demand.
 	REFERABLE?: Set<Function>;
 
@@ -68,17 +68,17 @@ export const State = new class {
 		state.prng = battle.prng.getSeed();
 		state.hints = Array.from(battle.hints);
 		// We treat log specially because we only set it back on Battle after everything
-		// else has been deserialized to avoid anything accidentally `add`-ing to it.
+		// else has been deserialised to avoid anything accidentally `add`-ing to it.
 		state.log = battle.log;
 		state.queue = this.serializeWithRefs(battle.queue.list, battle);
 		state.formatid = battle.format.id;
 		return state;
 	}
 
-	// Deserialization can only really be done on the root Battle object as
+	// Deserialisation can only really be done on the root Battle object as
 	// the leaf nodes like Side or Pokemon contain backreferences to Battle
 	// but don't contain the information to fill it in because the cycles in
-	// the graph have been serialized as references. Once deserialzized, the
+	// the graph have been serialised as references. Once deserialzised, the
 	// Battle can then be restarted (and provided with a `send` function for
 	// receiving updates).
 	deserializeBattle(serialized: string | /* Battle */ AnyObject): Battle {
@@ -90,7 +90,7 @@ export const State = new class {
 			rated: state.rated,
 			debug: state.debugMode,
 			// We need to tell the Battle that we're creating that it's been
-			// deserialized so that it allows us to populate it correctly and
+			// deserialised so that it allows us to populate it correctly and
 			// doesn't attempt to start playing out until we're ready.
 			deserialized: true,
 			strictChoices: state.strictChoices,
@@ -98,9 +98,9 @@ export const State = new class {
 		for (const side of state.sides) {
 			// When we instantiate the Battle again we need the pokemon to be in
 			// the correct order they were in at the start of the Battle which was
-			// serialized. See serializeSide below for an explanation about the
+			// serialised. See serializeSide below for an explanation about the
 			// encoding format used deserializeSide for where we reorder the Side's
-			// pokemon to match their ordering at the point of serialization.
+			// pokemon to match their ordering at the point of serialisation.
 			const team = side.team.split(side.team.length > 9 ? ',' : '');
 			// @ts-expect-error index signature
 			options[side.id] = {
@@ -117,7 +117,7 @@ export const State = new class {
 		// Calling `new Battle(...)` means side.pokemon is ordered to match what it
 		// was at the start of the battle (state.team), but we need to order the Pokemon
 		// back in their correct order based on how the battle has progressed. We need
-		// do to this before making any deserialization calls so that `fromRef` will
+		// do to this before making any deserialisation calls so that `fromRef` will
 		// be correct.
 		for (const [i, s] of state.sides.entries()) {
 			const side = battle.sides[i];
@@ -136,7 +136,7 @@ export const State = new class {
 			activeRequests = activeRequests || side.activeRequest === undefined;
 		}
 		// Since battle.getRequests depends on the state of each side we can't combine
-		// this loop with the one above which deserializes the sides. We also only do this
+		// this loop with the one above which deserialises the sides. We also only do this
 		// if there are any active requests, not only to avoid have to recompute request
 		// states we wouldnt be using, but also because battle.getRequests will mutate
 		// state on occasion (eg. `pokemon.getMoves` sets `pokemon.trapped = true` if locked).
@@ -154,9 +154,9 @@ export const State = new class {
 		return battle;
 	}
 
-	// Direct comparisons of serialized state will be flakey as the timestamp
+	// Direct comparisons of serialised state will be flakey as the timestamp
 	// protocol message |t:| can diverge between two different runs over the same state.
-	// State must first be normalized before it is comparable.
+	// State must first be normalised before it is comparable.
 	normalize(state: AnyObject) {
 		state.log = this.normalizeLog(state.log);
 		return state;
@@ -186,7 +186,7 @@ export const State = new class {
 			team[side.team.indexOf(pokemon.set)] = i + 1;
 		}
 		// We encode the team such that it could be used as a valid `/team` command
-		// during decoding to transform the current ordering of the serialized Side's
+		// during decoding to transform the current ordering of the serialised Side's
 		// pokemon array into the original team ordering at the start of the battle.
 		// This is *not* the same as the original `/team` command used to order the
 		// pokemon in team preview, but this encoding results in the most intuitive
@@ -195,7 +195,7 @@ export const State = new class {
 		state.team = team.join(team.length > 9 ? ',' : '');
 		state.choice = this.serializeChoice(side.choice, side.battle);
 		// If activeRequest is null we encode it as a tombstone indicator to ensure
-		// that during serialization when we recompute the activeRequest we don't turn
+		// that during serialisation when we recompute the activeRequest we don't turn
 		// `activeRequest = null` into  `activeRequest = { wait: true, ... }`.
 		if (side.activeRequest === null) state.activeRequest = null;
 		return state;
@@ -212,8 +212,8 @@ export const State = new class {
 	serializePokemon(pokemon: Pokemon): /* Pokemon */ AnyObject {
 		const state: /* Pokemon */ AnyObject = this.serialize(pokemon, POKEMON, pokemon.battle);
 		state.set = pokemon.set;
-		// Only serialize the baseMoveSlots if they differ from moveSlots. We could get fancy and
-		// only serialize the diff and its index but thats overkill for a pretty niche case anyway.
+		// Only serialise the baseMoveSlots if they differ from moveSlots. We could get fancy and
+		// only serialise the diff and its index but thats overkill for a pretty niche case anyway.
 		if (pokemon.baseMoveSlots.length !== pokemon.moveSlots.length ||
 			!pokemon.baseMoveSlots.every((ms, i) => ms === pokemon.moveSlots[i])) {
 			state.baseMoveSlots = this.serializeWithRefs(pokemon.baseMoveSlots, pokemon.battle);
@@ -225,7 +225,7 @@ export const State = new class {
 		this.deserialize(state, pokemon, POKEMON, pokemon.battle);
 		(pokemon as any).set = state.set;
 		// baseMoveSlots and moveSlots need to point to the same objects (ie. identity, not equality).
-		// If we serialized the baseMoveSlots, replace any that match moveSlots to preserve the
+		// If we serialised the baseMoveSlots, replace any that match moveSlots to preserve the
 		// identity relationship requirement.
 		let baseMoveSlots;
 		if (state.baseMoveSlots) {
@@ -266,8 +266,8 @@ export const State = new class {
 	// (which in theory should not be changed by the ActiveMove...), so we collapse them
 	// into a 'move: [Move:...]' reference.  If isActiveMove returns a false positive *and*
 	// and object contains an 'id' field matching a Move *and* it contains fields with the
-	// same name as said Move then we'll miss them during serialization and won't
-	// deserialize properly. This is unlikely to be the case, and would probably indicate
+	// same name as said Move then we'll miss them during serialisation and won't
+	// deserialise properly. This is unlikely to be the case, and would probably indicate
 	// a bug in the simulator if it ever happened, but if not, the isActiveMove check can
 	// be extended.
 	serializeActiveMove(move: ActiveMove, battle: Battle): /* ActiveMove */ AnyObject {
@@ -316,7 +316,7 @@ export const State = new class {
 				// If we're getting this error, some 'special' field has been added to
 				// an object and we need to update the logic in this file to handle it.
 				// The most common case it that someone added a Set/Map which probably
-				// needs to be serialized as an Array/Object respectively - see how
+				// needs to be serialised as an Array/Object respectively - see how
 				// Battle 'hints' or Choice 'switchIns' are handled (and you will likely
 				// need to add the new field to the respective skip constant).
 				throw new TypeError(`Unsupported type ${obj.constructor.name}: ${obj as any}`);
@@ -387,7 +387,7 @@ export const State = new class {
 		// 'look' like one. However, it also needs to match one of the Referable
 		// class types to be decode, so we're probably OK. We could make the reference
 		// markers more esoteric with additional sigils etc to avoid collisions, but
-		// we're making a conscious decision to favor readability over robustness.
+		// we're making a conscious decision to favour readability over robustness.
 		if (!ref.startsWith('[') && !ref.endsWith(']')) return undefined;
 
 		ref = ref.substring(1, ref.length - 1);

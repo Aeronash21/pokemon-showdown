@@ -64,7 +64,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		},
 	},
 	// Prior to Gen 9, using these moves as part of a link resulted in locking into an entire link.
-	// However, such behavior has since been deemed counter-intuitive.
+	// However, such behaviour has since been deemed counter-intuitive.
 	// https://www.smogon.com/forums/threads/3776838
 	//
 	// Outrage/Thrash/Petal Dance should be consistent with Choice items.

@@ -209,7 +209,7 @@ export class Species extends BasicEffect implements Readonly<BasicEffect & Speci
 	readonly weighthg: number;
 	/** Height (in m). */
 	readonly heightm: number;
-	/** Color. */
+	/** Colour. */
 	readonly color: string;
 	/**
 	 * Tags, boolean "are you or are you not on this list" data.

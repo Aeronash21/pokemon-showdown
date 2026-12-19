@@ -211,9 +211,9 @@ export class ModdedDex {
 	}
 
 	/**
-	 * Sanitizes a username or Pokemon nickname
+	 * Sanitises a username or Pokemon nickname
 	 *
-	 * Returns the passed name, sanitized for safe use as a name in the PS
+	 * Returns the passed name, sanitised for safe use as a name in the PS
 	 * protocol.
 	 *
 	 * Such a string must uphold these guarantees:
@@ -754,7 +754,7 @@ export class ModdedDex {
 		if (!this.gen) throw new Error(`Mod ${this.currentMod} needs a generation number in scripts.js`);
 		this.dataCache = dataCache as DexTableData;
 
-		// Execute initialization script.
+		// Execute initialisation script.
 		if (init) init.call(this);
 
 		return this.dataCache;

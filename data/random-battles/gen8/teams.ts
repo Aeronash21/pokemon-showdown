@@ -876,7 +876,7 @@ export class RandomGen8Teams extends RandomTeams {
 				// Crash damage move users want an odd HP to survive two misses
 				if (hp % 2 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins
+				// Maximise number of Stealth Rock switch-ins
 				if (srWeakness <= 0 || ability === 'Regenerator') break;
 				if (srWeakness === 1 && ['Black Sludge', 'Leftovers', 'Life Orb'].includes(item)) break;
 				if (item !== 'Sitrus Berry' && hp % (4 / srWeakness) > 0) break;

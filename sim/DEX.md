@@ -63,7 +63,7 @@ console.log(pikachu.isNonstandard); // prints null
 Return values
 -------------
 
-Return values have not been stabilized yet. Use the TypeScript definitions if you'd like, but you should probably pin a specific dependency version.
+Return values have not been stabilised yet. Use the TypeScript definitions if you'd like, but you should probably pin a specific dependency version.
 
 
 `dex: ModdedDex`
@@ -73,7 +73,7 @@ Remember: `dex` refers to either `Dex` or `Dex.mod(modID)`.
 
 `dex.moves.get(moveName: string): Move`
 
-* Gets information about a move. `moveName` can have any capitalization or whitespace. [This includes nonstandard information](#nonstandard-information).
+* Gets information about a move. `moveName` can have any capitalisation or whitespace. [This includes nonstandard information](#nonstandard-information).
 
 `dex.moves.all(): Move[]`
 
@@ -81,7 +81,7 @@ Remember: `dex` refers to either `Dex` or `Dex.mod(modID)`.
 
 `dex.species.get(speciesName: string): Species`
 
-* Gets information about a Pokémon species or forme. `speciesName` can have any capitalization or whitespace. [This includes nonstandard information](#nonstandard-information).
+* Gets information about a Pokémon species or forme. `speciesName` can have any capitalisation or whitespace. [This includes nonstandard information](#nonstandard-information).
 
   Forme information is documented in [data/FORMES.md](./../data/FORMES.md)
 
@@ -91,7 +91,7 @@ Remember: `dex` refers to either `Dex` or `Dex.mod(modID)`.
 
 `dex.abilities.get(abilitysName: string): Ability`
 
-* Gets information about an ability. `abilitysName` can have any capitalization or whitespace. [This includes nonstandard information](#nonstandard-information).
+* Gets information about an ability. `abilitysName` can have any capitalisation or whitespace. [This includes nonstandard information](#nonstandard-information).
 
 `dex.abilities.all(): Ability[]`
 
@@ -99,7 +99,7 @@ Remember: `dex` refers to either `Dex` or `Dex.mod(modID)`.
 
 `dex.items.get(itemName: string): Item`
 
-* Gets information about an item. `itemName` can have any capitalization or whitespace. [This includes nonstandard information](#nonstandard-information).
+* Gets information about an item. `itemName` can have any capitalisation or whitespace. [This includes nonstandard information](#nonstandard-information).
 
 `dex.items.all(): Item[]`
 

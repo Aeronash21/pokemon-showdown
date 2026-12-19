@@ -497,7 +497,7 @@ export class RandomGen4Teams extends RandomGen5Teams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(a => ['Chlorophyll', 'Leaf Guard', 'Swift Swim'].includes(a));
 			if (weatherAbilities.length) return this.sample(weatherAbilities);

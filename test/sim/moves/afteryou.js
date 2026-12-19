@@ -35,7 +35,7 @@ describe('After You', () => {
 
 		// Photon Geyser has a mechanic where it ignores abilities with Mold Breaker,
 		// but doesn't when called via a submove like Sleep Talk. If it fails to KO through Sturdy,
-		// it's most likely because it's using submove behavior
+		// it's most likely because it's using submove behaviour
 		battle.makeChoices('move afteryou -2, move photongeyser 2', 'auto');
 		const roggenrola = battle.p2.active[1];
 		assert.fainted(roggenrola);

@@ -217,11 +217,11 @@ export class UNO extends Rooms.RoomGame<UNOPlayer> {
 			if (this.state === 'color') {
 				if (!this.topCard || !this.lastColor) {
 					// should never happen
-					throw new Error(`No top card in the discard pile or last color.`);
+					throw new Error(`No top card in the discard pile or last colour.`);
 				}
 				this.topCard.changedColor = this.lastColor;
 				this.sendToRoom(
-					`|raw|${Utils.escapeHTML(name)} failed to pick a color. It will remain ` +
+					`|raw|${Utils.escapeHTML(name)} failed to pick a colour. It will remain ` +
 					`<span style="color: ${textColors[this.topCard.changedColor]}">${this.topCard.changedColor}</span>.`
 				);
 			}
@@ -372,7 +372,7 @@ export class UNO extends Rooms.RoomGame<UNOPlayer> {
 			return `You cannot play this card; you can only play: Wild cards, ${this.topCard.changedColor ? 'and' : ''} ${this.topCard.changedColor || this.topCard.color} cards${this.topCard.changedColor ? "" : ` and cards with the digit ${this.topCard.value}`}.`;
 		}
 		if (card.value === '+4' && !player.canPlayWildFour()) {
-			return "You cannot play Wild +4 when you still have a card with the same color as the top card.";
+			return "You cannot play Wild +4 when you still have a card with the same colour as the top card.";
 		}
 
 		if (this.timer) clearTimeout(this.timer); // reset the autodq timer.
@@ -391,7 +391,7 @@ export class UNO extends Rooms.RoomGame<UNOPlayer> {
 			this.unoId = Math.floor(Math.random() * 100).toString() as ID;
 		}
 
-		player.sendDisplay(); // update display without the card in it for purposes such as choosing colors
+		player.sendDisplay(); // update display without the card in it for purposes such as choosing colours
 
 		this.sendToRoom(`|raw|${Utils.escapeHTML(player.name)} has played a <span style="font-weight:bold;color: ${textColors[card.color]}">${card.name}</span>.`);
 
@@ -428,7 +428,7 @@ export class UNO extends Rooms.RoomGame<UNOPlayer> {
 		case '+4':
 			this.currentPlayer!.sendRoom(colorDisplay);
 			this.state = 'color';
-			// apply to the next in line, since the current player still has to choose the color
+			// apply to the next in line, since the current player still has to choose the colour
 			const next = this.getNextPlayer();
 			this.sendToRoom(`|c:|${Math.floor(Date.now() / 1000)}|~|${next.name} has been forced to draw 4 cards.`);
 			this.onDrawCard(next, 4);
@@ -464,10 +464,10 @@ export class UNO extends Rooms.RoomGame<UNOPlayer> {
 		}
 		this.topCard.changedColor = color;
 		this.lastColor = color;
-		this.sendToRoom(`|c:|${Math.floor(Date.now() / 1000)}|~|The color has been changed to ${color}.`);
+		this.sendToRoom(`|c:|${Math.floor(Date.now() / 1000)}|~|The colour has been changed to ${color}.`);
 		if (this.timer) clearTimeout(this.timer);
 
-		// remove color change menu and send the display of their cards again
+		// remove colour change menu and send the display of their cards again
 		player.sendRoom("|uhtmlchange|uno-color|");
 		player.sendDisplay();
 
@@ -805,7 +805,7 @@ export const commands: Chat.ChatCommands = {
 			if (!player) throw new Chat.ErrorMessage(`You are not in the game of UNO.`);
 			if (game.currentPlayer !== player) throw new Chat.ErrorMessage("It is currently not your turn.");
 			if (!player.cardLock) throw new Chat.ErrorMessage("You cannot pass until you draw a card.");
-			if (game.state === 'color') throw new Chat.ErrorMessage("You cannot pass until you choose a color.");
+			if (game.state === 'color') throw new Chat.ErrorMessage("You cannot pass until you choose a colour.");
 
 			game.sendToRoom(`|c:|${Math.floor(Date.now() / 1000)}|~|${user.name} has passed.`);
 			game.nextTurn();
@@ -819,7 +819,7 @@ export const commands: Chat.ChatCommands = {
 			if (target === 'Red' || target === 'Green' || target === 'Blue' || target === 'Yellow' || target === 'Black') {
 				color = target;
 			} else {
-				throw new Chat.ErrorMessage(`"${target}" is not a valid color.`);
+				throw new Chat.ErrorMessage(`"${target}" is not a valid colour.`);
 			}
 			game.onSelectColor(player, color);
 		},

@@ -128,7 +128,7 @@ export const commands: Chat.ChatCommands = {
 			/* falls through */
 		default:
 			if (!Users.Auth.isAuthLevel(target) || ['‽', '!'].includes(target)) {
-				this.errorReply(`The rank '${target}' was unrecognized as a modchat level.`);
+				this.errorReply(`The rank '${target}' was unrecognised as a modchat level.`);
 				return this.parse('/help modchat');
 			}
 			// Users shouldn't be able to set modchat above their own rank (except for ROs who are also Upper Staff)
@@ -313,7 +313,7 @@ export const commands: Chat.ChatCommands = {
 			this.addModAction(`${user.name} set modjoin to ${target}.`);
 			this.modlog('MODJOIN', null, target);
 		} else {
-			this.errorReply(`Unrecognized modjoin setting.`);
+			this.errorReply(`Unrecognised modjoin setting.`);
 			void this.parse('/help modjoin');
 			return false;
 		}
@@ -401,7 +401,7 @@ export const commands: Chat.ChatCommands = {
 			let rank = displayRank;
 			if (rank === 'default') rank = '';
 			if (rank === 'all users') rank = Users.Auth.defaultSymbol();
-			if (!room.persist) throw new Chat.ErrorMessage(`This room does not allow customizing permissions.`);
+			if (!room.persist) throw new Chat.ErrorMessage(`This room does not allow customising permissions.`);
 			if (!target || !perm) return this.parse(`/permissions help`);
 			if (rank && rank !== 'whitelist' && !Config.groupsranking.includes(rank as EffectiveGroupSymbol)) {
 				throw new Chat.ErrorMessage(`${rank} is not a valid rank.`);
@@ -747,7 +747,7 @@ export const commands: Chat.ChatCommands = {
 				);
 			}
 		} else {
-			throw new Chat.ErrorMessage(`Unrecognized setting for approvals. Use 'on' or 'off'.`);
+			throw new Chat.ErrorMessage(`Unrecognised setting for approvals. Use 'on' or 'off'.`);
 		}
 		room.saveSettings();
 		return this.modlog(`SHOWAPPROVALS`, null, `${this.meansYes(target) ? `ON` : `OFF`}`);
@@ -1622,7 +1622,7 @@ export const commands: Chat.ChatCommands = {
 			target = format.name;
 		}
 		const { isMatch } = this.extractFormat(target);
-		if (!isMatch) throw new Chat.ErrorMessage(`Unrecognized format or mod "${target}"`);
+		if (!isMatch) throw new Chat.ErrorMessage(`Unrecognised format or mod "${target}"`);
 
 		room.settings.defaultFormat = target;
 		room.saveSettings();

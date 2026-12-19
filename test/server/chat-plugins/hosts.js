@@ -14,7 +14,7 @@ describe("Hosts plugin", () => {
 		hosts = require('../../../dist/server/chat-plugins/hosts');
 	});
 
-	it('should properly visualize an empty list of ranges', () => {
+	it('should properly visualise an empty list of ranges', () => {
 		assert.equal(
 			hosts.visualizeRangeList([]),
 			`<tr><th>Lowest IP address</th><th>Highest IP address</th><th>Host</th></tr>`

@@ -48,7 +48,7 @@ export function runPromote(
 		throw new Chat.ErrorMessage(`User '${username}' does not exist (the username is too long).`);
 	}
 	if (!targetUser && !Users.isUsernameKnown(userid) && !force) {
-		throw new Chat.ErrorMessage(`User '${username}' is offline and unrecognized, and so can't be promoted.`);
+		throw new Chat.ErrorMessage(`User '${username}' is offline and unrecognised, and so can't be promoted.`);
 	}
 	if (targetUser && !targetUser.registered) {
 		throw new Chat.ErrorMessage(`User '${username}' is unregistered, and so can't be promoted.`);
@@ -147,7 +147,7 @@ export const commands: Chat.ChatCommands = {
 		const userid = toID(targetUsername);
 
 		if (!Users.isUsernameKnown(userid)) {
-			throw new Chat.ErrorMessage(`User '${targetUsername}' is offline and unrecognized, and so can't be promoted.`);
+			throw new Chat.ErrorMessage(`User '${targetUsername}' is offline and unrecognised, and so can't be promoted.`);
 		}
 
 		this.checkCan('makeroom');
@@ -214,7 +214,7 @@ export const commands: Chat.ChatCommands = {
 			if (!userid) return this.parse('/help roompromote');
 
 			// weird ts bug (?) - 7022
-			// it implicitly is 'any' because it has no annotation and is "is referenced directly or indirectly in its own initializer."
+			// it implicitly is 'any' because it has no annotation and is "is referenced directly or indirectly in its own initialiser."
 			// dunno why this happens, but for now we can just cast over it.
 			const oldSymbol: GroupSymbol = room.auth.getDirect(userid);
 			let shouldPopup;
@@ -1478,7 +1478,7 @@ export const commands: Chat.ChatCommands = {
 		}
 
 		if (!Users.isUsernameKnown(userid)) {
-			throw new Chat.ErrorMessage(`/globalpromote - WARNING: '${name}' is offline and unrecognized. The username might be misspelled (either by you or the person who told you) or unregistered. Use /forcepromote if you're sure you want to risk it.`);
+			throw new Chat.ErrorMessage(`/globalpromote - WARNING: '${name}' is offline and unrecognised. The username might be misspelled (either by you or the person who told you) or unregistered. Use /forcepromote if you're sure you want to risk it.`);
 		}
 		if (targetUser && !targetUser.registered) {
 			throw new Chat.ErrorMessage(`User '${name}' is unregistered, and so can't be promoted.`);
@@ -1973,7 +1973,7 @@ export const commands: Chat.ChatCommands = {
 		if (connection.openPages) {
 			// this hardcode is necessary because when /namelock and /uspage are send together in one button
 			// the uspage output is sent before the user's name is reset
-			// so it takes two clicks, which is bad behavior
+			// so it takes two clicks, which is bad behaviour
 			for (const page of connection.openPages) {
 				if (page.includes('usersearch-')) {
 					this.refreshPage(page);

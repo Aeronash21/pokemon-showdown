@@ -560,7 +560,7 @@ export const commands: Chat.ChatCommands = {
 		`/hangman end - Ends the game of hangman before the man is hanged or word is guessed. Requires: % @ # ~`,
 		`/hangman [enable/disable] - Enables or disables hangman from being started in a room. Requires: # ~`,
 		`/hangman random [tag]- Runs a random hangman, if the room has any added. `,
-		`If a tag is given, randomizes from only terms with those tags. Requires: % @ # ~`,
+		`If a tag is given, randomises from only terms with those tags. Requires: % @ # ~`,
 		`/hangman addrandom [word], [...hints] - Adds an entry for [word] with the [hints] provided to the room's hangman pool. Requires: % @ # ~`,
 		`/hangman removerandom [word][, hints] - Removes data from the hangman entry for [word]. If hints are given, removes only those hints.` +
 		` Otherwise it removes the entire entry. Requires: % @ ~ #`,

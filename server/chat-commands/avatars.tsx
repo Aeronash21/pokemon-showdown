@@ -727,7 +727,7 @@ export const commands: Chat.ChatCommands = {
 
 		if (!avatar) {
 			if (silent) return false;
-			throw new Chat.ErrorMessage("Unrecognized avatar - make sure you're on the right account?");
+			throw new Chat.ErrorMessage("Unrecognised avatar - make sure you're on the right account?");
 		}
 
 		this.runBroadcast();

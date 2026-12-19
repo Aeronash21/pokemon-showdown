@@ -527,7 +527,7 @@ export const IPTools = new class {
 		}
 
 		// Node.js's documentation does not make this easy to write. I discovered
-		// this behavior by manual testing:
+		// this behaviour by manual testing:
 
 		// A successful connection emits 'connect', which you should react to
 		// with socket.destroy(), which emits 'close'.
@@ -624,7 +624,7 @@ export const IPTools = new class {
 			return 'unknown';
 		}
 
-		// rdns entry exists but is unrecognized
+		// rdns entry exists but is unrecognised
 		return 'res?';
 	}
 	async updateTorRanges() {

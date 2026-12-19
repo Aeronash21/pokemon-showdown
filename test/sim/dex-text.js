@@ -10,7 +10,7 @@ describe('Shared TL', () => {
 		'{FIRST} or {SECOND}': null, ', {NEXT}': null, ', or {LAST}': null,
 	}]));
 
-	it('merges catalogs registered after a translator was created and allows explicit resets', () => {
+	it('merges catalogues registered after a translator was created and allows explicit resets', () => {
 		const translate = TLfor('en-afd');
 		assert.equal(translate('Open', 'verb'), 'Open');
 		TLadd('en-afd', [{ Open: { verb: 'Start', adjective: 'Available' } }]);
@@ -51,7 +51,7 @@ describe('Shared TL', () => {
 		assert.equal(TLfor('en')`English ${0}`, 'English 0');
 	});
 
-	it('resolves named placeholders in context maps across catalogs', () => {
+	it('resolves named placeholders in context maps across catalogues', () => {
 		TLadd('en-afd', [{
 			'From {FIRST} to {SECOND}': { '': '{SECOND} after {FIRST}', brief: null },
 		}, {

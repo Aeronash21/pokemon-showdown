@@ -8,7 +8,7 @@ const { ParsedCatalog, compileTranslations, validateCatalog } = require('../../t
 const { TL_CALL_OPTIONS, updateTranslationFiles } = require('../../tools/build-translations.mts');
 
 describe('Translation catalogs', () => {
-	it('discovers server TL calls and assigns their catalogs', () => {
+	it('discovers server TL calls and assigns their catalogues', () => {
 		const calls = TLCalls.fromSource(`
 			const players = this.TL\`Players: \${game.formatPlayerList({ max: null, requirePoints: false })}\`;
 			const refresh = this.TL("Refresh");
@@ -30,7 +30,7 @@ describe('Translation catalogs', () => {
 		assert.throws(() => TLCalls.fromSource('const key = TLkey`Hello ${name}`;', 'x.ts'), /TLkey strings can't contain/);
 	});
 
-	it('routes keys shared between catalogs to the shared catalog', () => {
+	it('routes keys shared between catalogues to the shared catalogue', () => {
 		const calls = new TLCalls(TL_CALL_OPTIONS);
 		calls.scan('this.TL`Shared`; this.TL`Only trivia`;', 'trivia.ts');
 		calls.scan('this.TL`Shared`;', 'poll.ts');
@@ -57,7 +57,7 @@ describe('Translation catalogs', () => {
 		assert.deepEqual([...calls.get('Open').contexts], ['', 'verb', 'adjective']);
 	});
 
-	it('routes shared strings independently of catalog and region boundaries', () => {
+	it('routes shared strings independently of catalogue and region boundaries', () => {
 		const calls = new TLCalls({
 			catalogByFile: { 'battle.ts': 'ui', 'chat.ts': 'ui', 'sim.ts': 'sim' },
 			defaultCatalog: 'common',
@@ -246,7 +246,7 @@ describe('Translation catalogs', () => {
 		]);
 	});
 
-	it('synchronizes missing entries and shared comments while preserving locale comments', () => {
+	it('synchronises missing entries and shared comments while preserving locale comments', () => {
 		const template = `import type { UIText } from '../../server/chat';
 
 export const translations: UIText = {
@@ -316,7 +316,7 @@ export const translations: UIText = {
 		});
 	});
 
-	it('keeps checked-in calls, templates, and locale catalogs synchronized', function () {
+	it('keeps checked-in calls, templates, and locale catalogues synchronised', function () {
 		this.timeout(10_000);
 		const calls = updateTranslationFiles();
 		assert.equal(calls.get('Format').catalog, 'ui');

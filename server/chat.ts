@@ -758,7 +758,7 @@ export class CommandContext extends MessageContext {
 			const bannedLinks = this.checkBannedLinks(message);
 			if (bannedLinks.length) {
 				throw new Chat.ErrorMessage(
-					`You have linked to ${bannedLinks.length > 1 ? 'unrecognized external websites' : 'an unrecognized external website'} ` +
+					`You have linked to ${bannedLinks.length > 1 ? 'unrecognised external websites' : 'an unrecognised external website'} ` +
 					`(${bannedLinks.join(', ')}), which this room doesn't allow.`
 				);
 			}
@@ -1355,7 +1355,7 @@ export class CommandContext extends MessageContext {
 	}
 	/**
 	 * This is a quick and dirty first-pass "is this good HTML" check. The full
-	 * sanitization is done on the client by Caja in `src/battle-log.ts`
+	 * sanitisation is done on the client by Caja in `src/battle-log.ts`
 	 * `BattleLog.sanitizeHTML`.
 	 */
 	checkHTML(htmlContent: string | null) {
@@ -1557,7 +1557,7 @@ export const Chat = new class {
 	/**
 	 * As per the node.js documentation at https://nodejs.org/api/timers.html#timers_settimeout_callback_delay_args,
 	 * timers with durations that are too long for a 32-bit signed integer will be invoked after 1 millisecond,
-	 * which tends to cause unexpected behavior.
+	 * which tends to cause unexpected behaviour.
 	 */
 	readonly MAX_TIMEOUT_DURATION = 2147483647;
 	readonly Friends = new Friends.FriendsDatabase();
@@ -1798,7 +1798,7 @@ export const Chat = new class {
 		// it WILL crash and it WILL make your life and that of your users extremely unpleasant until it is fixed
 		if (process.send) return; // We don't need a database in a subprocess that requires Chat.
 		if (!Config.usesqlite) return;
-		// check if we have the db_info table, which will always be present unless the schema needs to be initialized
+		// check if we have the db_info table, which will always be present unless the schema needs to be initialised
 		const { hasDBInfo } = await this.database.get(
 			`SELECT count(*) AS hasDBInfo FROM sqlite_master WHERE type = 'table' AND name = 'db_info'`
 		);
@@ -2222,7 +2222,7 @@ export const Chat = new class {
 
 	/**
 	 * Returns singular (defaulting to '') if num is 1, or plural
-	 * (defaulting to 's') otherwise. Helper function for pluralizing
+	 * (defaulting to 's') otherwise. Helper function for pluralising
 	 * words.
 	 */
 	plural(num: any, pluralSuffix = 's', singular = '') {
@@ -2598,7 +2598,7 @@ export const Chat = new class {
 		// if we don't do this, it starts spitting out false every other time even if it's a valid link
 		//  since global regexes are stateful.
 		// this took me so much pain to debug.
-		// Yes, that is intended JS behavior. Yes, it fills me with unyielding rage.
+		// Yes, that is intended JS behaviour. Yes, it fills me with unyielding rage.
 		// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test
 		this.linkRegex.lastIndex = -1;
 		return this.linkRegex.test(possibleUrl);

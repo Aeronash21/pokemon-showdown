@@ -25,7 +25,7 @@ Check the test/ directory to see if a file already exists for the effect that yo
 To create the battle, use common.createBattle and pass in two arrays of teams. You can add additional flags as well:
 - gameType: 'doubles', 'triples', 'multi', 'freeforall', etc (tests default to singles)
 - forceRandomChance: true, false (any RNG calls that use Battle#randomChance will default to true or false instead of calling RNG)
-  - Examples include accuracy, critical hits, secondary effects, being fully paralyzed, Abilities like Flame Body, and successive Protects.
+  - Examples include accuracy, critical hits, secondary effects, being fully paralysed, Abilities like Flame Body, and successive Protects.
   - It won't control things like random targeting, sampling from a list (e.g. Metronome), or rolling variable durations (e.g. number of sleep turns).
 - seed: Array of 4 ints (used to force a specific RNG when the default seed isn't compatible. Avoid relying on RNG if possible)
 - other custom rules, e.g. Inverse Mod: defined in test/common.js
@@ -78,4 +78,4 @@ Common functions:
 ### Other tips
 Here are some helpful tips for writing and debugging tests:
 - `console.log(battle.getDebugLog())` is a helpful tool to quickly debug a test. It prints the entire battle log with omniscient details about the game.
-- To save a replay for viewing, you can also do `common.saveReplay(battle)` and check the test/replays directory if you prefer to view it in replay form (e.g. to check client behavior). Open the html file it creates in any standard web browser to view.
+- To save a replay for viewing, you can also do `common.saveReplay(battle)` and check the test/replays directory if you prefer to view it in replay form (e.g. to check client behaviour). Open the html file it creates in any standard web browser to view.

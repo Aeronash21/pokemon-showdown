@@ -23,7 +23,7 @@ const TEAMS = [[
 
 describe('State', () => {
 	describe('Battles', () => {
-		it('should be able to be serialized and deserialized without affecting functionality (slow)', function () {
+		it('should be able to be serialised and deserialised without affecting functionality (slow)', function () {
 			this.timeout(5000);
 			const control = common.createBattle({ seed: 'sodium,00000001000000020000000300000004' }, TEAMS);
 			let test = common.createBattle({ seed: 'sodium,00000001000000020000000300000004' }, TEAMS);

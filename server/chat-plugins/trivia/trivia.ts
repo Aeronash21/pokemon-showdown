@@ -1597,7 +1597,7 @@ const triviaCommands: Chat.ChatCommands = {
 	newhelp: [
 		`/trivia new [mode], [categories], [length] - Begin a new Trivia game.`,
 		`/trivia unrankednew [mode], [category], [length] - Begin a new Trivia game that does not award leaderboard points.`,
-		`/trivia sortednew [mode], [category], [length] — Begin a new Trivia game in which the question order is not randomized.`,
+		`/trivia sortednew [mode], [category], [length] — Begin a new Trivia game in which the question order is not randomised.`,
 		`Requires: + % @ # ~`,
 	],
 
@@ -2525,7 +2525,7 @@ const triviaCommands: Chat.ChatCommands = {
 			`<details><summary><strong>Game commands</strong></summary><ul>` +
 			`	<li><code>/trivia new [mode], [categories], [length]</code> - Begin signups for a new Trivia game. <code>[categories]</code> can be either one category, or a <code>+</code>-separated list of categories. Requires: + % @ # ~</li>` +
 			`	<li><code>/trivia unrankednew [mode], [category], [length]</code> - Begin a new Trivia game that does not award leaderboard points. Requires: + % @ # ~</li>` +
-			`	<li><code>/trivia sortednew [mode], [category], [length]</code> — Begin a new Trivia game in which the question order is not randomized. Requires: + % @ # ~</li>` +
+			`	<li><code>/trivia sortednew [mode], [category], [length]</code> — Begin a new Trivia game in which the question order is not randomised. Requires: + % @ # ~</li>` +
 			`	<li><code>/trivia join</code> - Join a game of Trivia or Mastermind during signups.</li>` +
 			`	<li><code>/trivia start</code> - Begin the game once enough users have signed up. Requires: + % @ # ~</li>` +
 			`	<li><code>/ta [answer]</code> - Answer the current question.</li>` +
@@ -2556,7 +2556,7 @@ const triviaCommands: Chat.ChatCommands = {
 			`</ul></details>` +
 			`<details><summary><strong>Informational commands</strong></summary><ul>` +
 			`	<li><code>/trivia search [type], [query]</code> - Searches for questions based on their type and their query. Valid types: <code>submissions</code>, <code>subs</code>, <code>questions</code>, <code>qs</code>. Requires: + % @ # ~</li>` +
-			`	<li><code>/trivia casesensitivesearch [type], [query]</code> - Like <code>/trivia search</code>, but is case sensitive (i.e., capitalization matters). Requires: + % @ * ~</li>` +
+			`	<li><code>/trivia casesensitivesearch [type], [query]</code> - Like <code>/trivia search</code>, but is case sensitive (i.e., capitalisation matters). Requires: + % @ * ~</li>` +
 			`	<li><code>/trivia status [player]</code> - lists the player's standings (your own if no player is specified) and the list of players in the current trivia game.</li>` +
 			`	<li><code>/trivia rank [username]</code> - View the rank of the specified user. If none is given, view your own.</li>` +
 			`	<li><code>/trivia history</code> - View a list of the 10 most recently played trivia games.</li>` +

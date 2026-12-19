@@ -101,7 +101,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				if (!pokemon.knownType || this.dex.getImmunity('trapped', pokemon)) {
 					this.runEvent('MaybeTrapPokemon', pokemon);
 				}
-				// canceling switches would leak information
+				// cancelling switches would leak information
 				// if a foe might have a trapping ability
 				if (this.gen > 2) {
 					for (const source of pokemon.foes()) {
@@ -146,7 +146,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		if (this.maybeTriggerEndlessBattleClause(trappedBySide, stalenessBySide)) return;
 
 		if (this.gameType === 'triples' && this.sides.every(side => side.pokemonLeft === 1)) {
-			// If both sides have one Pokemon left in triples and they are not adjacent, they are both moved to the center.
+			// If both sides have one Pokemon left in triples and they are not adjacent, they are both moved to the centre.
 			const actives = this.getAllActive();
 			if (actives.length > 1 && !actives[0].isAdjacent(actives[1])) {
 				this.swapPosition(actives[0], 1, '[silent]');

@@ -354,7 +354,7 @@ describe('Battle Factory and BSS Factory data should be valid (slow)', () => {
 					for (const set of speciesData.sets) {
 						const species = dex.species.get(set.species);
 						assert(species.exists, `invalid species "${set.species}" of ${species}`);
-						assert.equal(species.name, set.species, `miscapitalized species "${set.species}" of ${species}`);
+						assert.equal(species.name, set.species, `miscapitalised species "${set.species}" of ${species}`);
 
 						assert(species.id.startsWith(toID(species.baseSpecies)), `non-matching species "${set.species}" of ${species}`);
 
@@ -362,13 +362,13 @@ describe('Battle Factory and BSS Factory data should be valid (slow)', () => {
 							if (!itemName) continue;
 							const item = dex.items.get(itemName);
 							assert(item.exists, `invalid item "${itemName}" of ${species}`);
-							assert.equal(item.name, itemName, `miscapitalized item "${itemName}" of ${species}`);
+							assert.equal(item.name, itemName, `miscapitalised item "${itemName}" of ${species}`);
 						}
 
 						for (const abilityName of [].concat(set.ability)) {
 							const ability = dex.abilities.get(abilityName);
 							assert(ability.exists, `invalid ability "${abilityName}" of ${species}`);
-							assert.equal(ability.name, abilityName, `miscapitalized ability "${abilityName}" of ${species}`);
+							assert.equal(ability.name, abilityName, `miscapitalised ability "${abilityName}" of ${species}`);
 							const allowedAbilities = new Set(Object.values((species.battleOnly && !species.requiredAbility) ? dex.species.get(species.battleOnly).abilities : species.abilities));
 							if (species.unreleasedHidden) allowedAbilities.delete(species.abilities.H);
 							assert(allowedAbilities.has(abilityName), `${species.name} can't have ${abilityName}`);
@@ -377,14 +377,14 @@ describe('Battle Factory and BSS Factory data should be valid (slow)', () => {
 						for (const natureName of [].concat(set.nature)) {
 							const nature = dex.natures.get(natureName);
 							assert(nature.exists, `invalid nature "${natureName}" of ${species}`);
-							assert.equal(nature.name, natureName, `miscapitalized nature "${natureName}" of ${species}`);
+							assert.equal(nature.name, natureName, `miscapitalised nature "${natureName}" of ${species}`);
 						}
 
 						for (const moveSpec of set.moves) {
 							for (const moveName of [].concat(moveSpec)) {
 								const move = dex.moves.get(moveName);
 								assert(move.exists, `invalid move "${moveName}" of ${species}`);
-								assert.equal(move.name, moveName, `miscapitalized move "${moveName}" ≠ "${move.name}" of ${species}`);
+								assert.equal(move.name, moveName, `miscapitalised move "${moveName}" ≠ "${move.name}" of ${species}`);
 								if (species.id === 'zacian' && [].concat(set.item).includes('Rusted Sword') && moveName === 'Behemoth Blade') continue;
 								assert(validateLearnset(move, set, vType, mod), `illegal move "${moveName}" of ${species}`);
 							}
@@ -443,7 +443,7 @@ describe('[Gen 9] BSS Factory data should be valid (slow)', () => {
 				const species = Dex.species.get(set.species);
 				assert(species.exists, `invalid species "${set.species}" of ${speciesid}`);
 				assert(!species.isNonstandard, `illegal species "${set.species}" of ${speciesid}`);
-				assert.equal(species.name, set.species, `miscapitalized species "${set.species}" of ${speciesid}`);
+				assert.equal(species.name, set.species, `miscapitalised species "${set.species}" of ${speciesid}`);
 
 				assert(species.id.startsWith(toID(species.baseSpecies)), `non-matching species "${set.species}" of ${speciesid}`);
 
@@ -453,26 +453,26 @@ describe('[Gen 9] BSS Factory data should be valid (slow)', () => {
 					if (!itemName && [].concat(...set.moves).includes("Acrobatics")) continue;
 					const item = Dex.forGen(genNum).items.get(itemName);
 					assert(item.exists, `invalid item "${itemName}" of ${speciesid}`);
-					assert.equal(item.name, itemName, `miscapitalized item "${itemName}" of ${speciesid}`);
+					assert.equal(item.name, itemName, `miscapitalised item "${itemName}" of ${speciesid}`);
 				}
 
 				for (const abilityName of [].concat(set.ability)) {
 					const ability = Dex.forGen(genNum).abilities.get(abilityName);
 					assert(ability.exists, `invalid ability "${abilityName}" of ${speciesid}`);
-					assert.equal(ability.name, abilityName, `miscapitalized ability "${abilityName}" of ${speciesid}`);
+					assert.equal(ability.name, abilityName, `miscapitalised ability "${abilityName}" of ${speciesid}`);
 				}
 
 				for (const natureName of [].concat(set.nature)) {
 					const nature = Dex.forGen(genNum).natures.get(natureName);
 					assert(nature.exists, `invalid nature "${natureName}" of ${speciesid}`);
-					assert.equal(nature.name, natureName, `miscapitalized nature "${natureName}" of ${speciesid}`);
+					assert.equal(nature.name, natureName, `miscapitalised nature "${natureName}" of ${speciesid}`);
 				}
 
 				for (const moveSpec of set.moves) {
 					for (const moveName of [].concat(moveSpec)) {
 						const move = Dex.forGen(genNum).moves.get(moveName);
 						assert(move.exists, `invalid move "${moveName}" of ${speciesid}`);
-						assert.equal(move.name, moveName, `miscapitalized move "${moveName}" ≠ "${move.name}" of ${speciesid}`);
+						assert.equal(move.name, moveName, `miscapitalised move "${moveName}" ≠ "${move.name}" of ${speciesid}`);
 						assert(validateLearnset(move, set, vType, mod), `illegal move "${moveName}" of ${speciesid}`);
 					}
 				}
@@ -507,7 +507,7 @@ describe('[Gen 9] 1v1 Factory data should be valid (slow)', () => {
 			for (const set of speciesData.sets) {
 				const species = Dex.species.get(set.species);
 				assert(species.exists, `invalid species "${set.species}" of ${speciesName}`);
-				assert.equal(species.name, set.species, `miscapitalized species "${set.species}" of ${speciesName}`);
+				assert.equal(species.name, set.species, `miscapitalised species "${set.species}" of ${speciesName}`);
 
 				assert(species.id.startsWith(toID(species.baseSpecies)), `non-matching species "${set.species}" of ${speciesName}`);
 
@@ -515,13 +515,13 @@ describe('[Gen 9] 1v1 Factory data should be valid (slow)', () => {
 					if (!itemName) continue;
 					const item = Dex.items.get(itemName);
 					assert(item.exists, `invalid item "${itemName}" of ${speciesName}`);
-					assert.equal(item.name, itemName, `miscapitalized item "${itemName}" of ${speciesName}`);
+					assert.equal(item.name, itemName, `miscapitalised item "${itemName}" of ${speciesName}`);
 				}
 
 				for (const abilityName of [].concat(set.ability)) {
 					const ability = Dex.abilities.get(abilityName);
 					assert(ability.exists, `invalid ability "${abilityName}" of ${speciesName}`);
-					assert.equal(ability.name, abilityName, `miscapitalized ability "${abilityName}" of ${speciesName}`);
+					assert.equal(ability.name, abilityName, `miscapitalised ability "${abilityName}" of ${speciesName}`);
 					const allowedAbilities = new Set(Object.values((species.battleOnly && !species.requiredAbility) ? Dex.species.get(species.battleOnly).abilities : species.abilities));
 					if (species.unreleasedHidden) allowedAbilities.delete(species.abilities.H);
 					assert(allowedAbilities.has(abilityName), `${speciesName} can't have ${abilityName}`);
@@ -530,14 +530,14 @@ describe('[Gen 9] 1v1 Factory data should be valid (slow)', () => {
 				for (const natureName of [].concat(set.nature)) {
 					const nature = Dex.natures.get(natureName);
 					assert(nature.exists, `invalid nature "${natureName}" of ${speciesName}`);
-					assert.equal(nature.name, natureName, `miscapitalized nature "${natureName}" of ${speciesName}`);
+					assert.equal(nature.name, natureName, `miscapitalised nature "${natureName}" of ${speciesName}`);
 				}
 
 				for (const moveSpec of set.moves) {
 					for (const moveName of [].concat(moveSpec)) {
 						const move = Dex.moves.get(moveName);
 						assert(move.exists, `invalid move "${moveName}" of ${speciesName}`);
-						assert.equal(move.name, moveName, `miscapitalized move "${moveName}" ≠ "${move.name}" of ${speciesName}`);
+						assert.equal(move.name, moveName, `miscapitalised move "${moveName}" ≠ "${move.name}" of ${speciesName}`);
 						assert(validateLearnset(move, set, '1v1', mod), `illegal move "${moveName}" of ${speciesName}`);
 					}
 				}

@@ -1117,7 +1117,7 @@ const LoadGame = function (room: Room, gameid: string) {
 
 	const scavgame = Object.assign(base, Utils.deepClone(game));
 
-	// initialize leaderboard if required
+	// initialise leaderboard if required
 	if (scavgame.leaderboard) {
 		scavgame.leaderboard = new Leaderboard();
 	}

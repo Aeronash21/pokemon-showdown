@@ -234,7 +234,7 @@ describe('Sky Drop', () => {
 		assert.fullHP(battle.p2.active[0]);
 	});
 
-	it(`should be canceled by Gravity and allow the target to use its move`, () => {
+	it(`should be cancelled by Gravity and allow the target to use its move`, () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
 			{ species: 'Aerodactyl', moves: ['skydrop'] },
 			{ species: 'Jirachi', moves: ['gravity'] },

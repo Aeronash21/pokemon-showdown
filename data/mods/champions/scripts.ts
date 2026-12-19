@@ -77,7 +77,7 @@ export const Scripts: ModdedBattleScriptsData = {
 					// Ogerpon/Terapagos text goes here
 					this.formeRegression = true;
 				} else if (source.effectType === 'Item') {
-					this.canTerastallize = null; // National Dex behavior
+					this.canTerastallize = null; // National Dex behaviour
 					if (source.zMove) {
 						this.battle.add('-burst', this, apparentSpecies, species.requiredItem);
 						this.moveThisTurnResult = true; // Ultra Burst counts as an action for Truant

@@ -137,7 +137,7 @@ export class RandomChatBatsTeams extends RandomTeams {
 
 		if (isDoubles) {
 			const doublesIncompatiblePairs = [
-				// In order of decreasing generalizability
+				// In order of decreasing generalisability
 				[SPEED_CONTROL, SPEED_CONTROL],
 				[HAZARDS, HAZARDS],
 				[PROTECT_MOVES, PROTECT_MOVES],
@@ -570,7 +570,7 @@ export class RandomChatBatsTeams extends RandomTeams {
 		}
 
 		// Add (moves.size < this.maxMoveCount) as a condition if moves is getting larger than 4 moves.
-		// If you want moves to be favored but not required, add something like && this.randomChance(1, 2) to your condition.
+		// If you want moves to be favoured but not required, add something like && this.randomChance(1, 2) to your condition.
 
 		// Choose remaining moves randomly from movepool and add them to moves list:
 		while (moves.size < this.maxMoveCount && movePool.length) {
@@ -811,7 +811,7 @@ export class RandomChatBatsTeams extends RandomTeams {
 				// Luvdisc should be able to Substitute down to very low HP
 				if (hp % 4 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins
+				// Maximise number of Stealth Rock switch-ins
 				if (srWeakness <= 0 || ability === 'Regenerator' || ['Leftovers', 'Life Orb'].includes(item)) break;
 				if (item !== 'Sitrus Berry' && hp % (4 / srWeakness) > 0) break;
 				// Minimise number of Stealth Rock switch-ins to activate Sitrus Berry

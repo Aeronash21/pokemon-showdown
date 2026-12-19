@@ -398,7 +398,7 @@ export class RandomBabyTeams extends RandomTeams {
 		}
 
 		// Add (moves.size < this.maxMoveCount) as a condition if moves is getting larger than 4 moves.
-		// If you want moves to be favored but not required, add something like && this.randomChance(1, 2) to your condition.
+		// If you want moves to be favoured but not required, add something like && this.randomChance(1, 2) to your condition.
 
 		// Choose remaining moves randomly from movepool and add them to moves list:
 		while (moves.size < this.maxMoveCount && movePool.length) {
@@ -458,7 +458,7 @@ export class RandomBabyTeams extends RandomTeams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(
 				a => ['Chlorophyll', 'Hydration', 'Sand Force', 'Sand Rush', 'Slush Rush', 'Solar Power', 'Swift Swim'].includes(a)

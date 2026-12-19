@@ -537,7 +537,7 @@ export class RandomTeams {
 
 		if (isDoubles) {
 			const doublesIncompatiblePairs = [
-				// In order of decreasing generalizability
+				// In order of decreasing generalisability
 				[SPEED_CONTROL, SPEED_CONTROL],
 				[HAZARDS, HAZARDS],
 				['rockslide', 'stoneedge'],
@@ -1018,7 +1018,7 @@ export class RandomTeams {
 		}
 
 		// Add (moves.size < this.maxMoveCount) as a condition if moves is getting larger than 4 moves.
-		// If you want moves to be favored but not required, add something like && this.randomChance(1, 2) to your condition.
+		// If you want moves to be favoured but not required, add something like && this.randomChance(1, 2) to your condition.
 
 		// Choose remaining moves randomly from movepool and add them to moves list:
 		while (moves.size < this.maxMoveCount && movePool.length) {
@@ -1120,7 +1120,7 @@ export class RandomTeams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(
 				a => ['Chlorophyll', 'Hydration', 'Sand Force', 'Sand Rush', 'Slush Rush', 'Solar Power', 'Swift Swim'].includes(a)
@@ -1553,7 +1553,7 @@ export class RandomTeams {
 				// Luvdisc should be able to Substitute down to very low HP
 				if (hp % 4 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins in singles
+				// Maximise number of Stealth Rock switch-ins in singles
 				if (isDoubles) break;
 				if (srWeakness <= 0 || ability === 'Regenerator' || ['Leftovers', 'Life Orb'].includes(item)) break;
 				if (item !== 'Sitrus Berry' && hp % (4 / srWeakness) > 0) break;
@@ -2108,7 +2108,7 @@ export class RandomTeams {
 	}
 
 	private getPools(requiredType?: string, minSourceGen?: number, ruleTable?: RuleTable, requireMoves = false) {
-		// Memoize pool and speciesPool because, at least during tests, they are constructed with the same parameters
+		// Memoise pool and speciesPool because, at least during tests, they are constructed with the same parameters
 		// hundreds of times and are expensive to compute.
 		const isNotCustom = !ruleTable;
 		let pool: number[] = [];
@@ -2154,7 +2154,7 @@ export class RandomTeams {
 
 	randomNPokemon(n: number, requiredType?: string, minSourceGen?: number, ruleTable?: RuleTable, requireMoves = false) {
 		// Picks `n` random pokemon--no repeats, even among formes
-		// Also need to either normalize for formes or select formes at random
+		// Also need to either normalise for formes or select formes at random
 		// Unreleased are okay but no CAP
 		if (requiredType && !this.dex.types.get(requiredType).exists) {
 			throw new Error(`"${requiredType}" is not a valid type.`);

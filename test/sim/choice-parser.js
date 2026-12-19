@@ -304,7 +304,7 @@ describe('Choice parser', () => {
 		});
 
 		describe('Triples', () => {
-			it('should accept only `move` and `switch` choices for a healthy Pokémon on the center', () => {
+			it('should accept only `move` and `switch` choices for a healthy Pokémon on the centre', () => {
 				battle = common.gen(5).createBattle({ gameType: 'triples' }, [[
 					{ species: "Pineco", ability: 'sturdy', moves: ['selfdestruct'] },
 					{ species: "Geodude", ability: 'sturdy', moves: ['selfdestruct'] },

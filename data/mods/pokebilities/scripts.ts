@@ -173,7 +173,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				this.details = this.getUpdatedDetails();
 				this.battle.add('detailschange', this, (this.illusion || this).details);
 				if (source.effectType === 'Item') {
-					this.canTerastallize = null; // National Dex behavior
+					this.canTerastallize = null; // National Dex behaviour
 					if (source.zMove) {
 						this.battle.add('-burst', this, apparentSpecies, species.requiredItem);
 						this.moveThisTurnResult = true; // Ultra Burst counts as an action for Truant

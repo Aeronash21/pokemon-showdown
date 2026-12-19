@@ -189,7 +189,7 @@ class PlayerLadder extends Ladder {
 	}
 }
 
-// initialize roomsettings
+// initialise roomsettings
 const LeaderboardRoom = getScavsRoom();
 
 const Leaderboard = LeaderboardRoom?.scavLeaderboard?.scavsLeaderboard || new Ladder(DATA_FILE);

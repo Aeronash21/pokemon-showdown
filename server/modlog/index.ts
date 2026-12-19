@@ -177,7 +177,7 @@ export class Modlog {
 	 * Methods for writing to the modlog. *
 	 **************************************/
 
-	/** @deprecated Modlogs use SQLite and no longer need initialization. */
+	/** @deprecated Modlogs use SQLite and no longer need initialisation. */
 	initialize(roomid: ModlogID) {}
 
 	/**
@@ -326,7 +326,7 @@ export class Modlog {
 	}
 
 	/**
-	 * This is a helper method to build SQL queries optimized to better utilize indices.
+	 * This is a helper method to build SQL queries optimised to better utilise indices.
 	 * This was discussed in https://psim.us/devdiscord (although the syntax is slightly different in practice):
 	 * https://discord.com/channels/630837856075513856/630845310033330206/766736895132303371
 	 *

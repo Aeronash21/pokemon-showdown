@@ -64,7 +64,7 @@ describe('Chat', () => {
 		}
 	});
 
-	it('should load flat UI translation catalogs', () => {
+	it('should load flat UI translation catalogues', () => {
 		const uiText = require('../../dist/translations/ja/core-commands').translations;
 		const entry = Object.entries(uiText).find(([source, translation]) => (
 			typeof translation === 'string' && !source.includes('{')
@@ -73,7 +73,7 @@ describe('Chat', () => {
 		assert.equal(TLfor('ja')(entry[0]), entry[1]);
 	});
 
-	it('should localize data HTML', () => {
+	it('should localise data HTML', () => {
 		const move = Dex.moves.get('Close Combat');
 		const text = Dex.text.get(move, 'ja');
 		const description = text.shortDesc || text.desc;

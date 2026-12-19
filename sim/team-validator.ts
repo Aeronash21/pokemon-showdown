@@ -622,7 +622,7 @@ export class TeamValidator {
 		if (set.level === adjustLevel || (set.level === 100 && ruleTable.maxLevel < 100)) {
 			// Note that we're temporarily setting level 50 pokemon in VGC to level 100
 			// This allows e.g. level 50 Hydreigon even though it doesn't evolve until level 64.
-			// Leveling up can't make an obtainable pokemon unobtainable, so this is safe.
+			// Levelling up can't make an obtainable pokemon unobtainable, so this is safe.
 			// Just remember to set the level back to adjustLevel at the end of validation.
 			set.level = ruleTable.maxLevel;
 		}
@@ -2385,7 +2385,7 @@ export class TeamValidator {
 		if (!pokemonGoData) {
 			// Handles forms and evolutions not obtainable from Pokemon GO
 			const otherSpecies = this.dex.species.get(species.changesFrom || species.prevo);
-			// If a Pokemon is somehow not obtainable from Pokemon GO and it must be leveled up to be evolved,
+			// If a Pokemon is somehow not obtainable from Pokemon GO and it must be levelled up to be evolved,
 			// validation for the game should stop because it's more optimal to get the Pokemon outside of the game
 			if (otherSpecies.name && !species.evoLevel) {
 				const otherProblems = this.validatePokemonGo(otherSpecies, set, setSources, name);
@@ -2445,7 +2445,7 @@ export class TeamValidator {
 				}
 				if (pokemonGoSources.includes('giovanni') && !set.shiny) {
 					/**
-					 * Purified Pokemon can be leveled down to level 8 after trading; they are forced to
+					 * Purified Pokemon can be levelled down to level 8 after trading; they are forced to
 					 * special trades, but currently all Giovanni Shadow Pokemon are already forced special trades
 					*/
 					minLevel = Math.min(minLevel, 8);

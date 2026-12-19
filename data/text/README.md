@@ -29,7 +29,7 @@ Approximate limits:
 Untranslated text
 -----------------
 
-Use `null` when a localized string still needs translation. It falls back to the
+Use `null` when a localised string still needs translation. It falls back to the
 English text. Empty strings are invalid and cause text loading to fail.
 
 Battle message grammar
@@ -53,7 +53,7 @@ Modifiers used by Pokémon's battle text:
 - `singular` - force singular grammatical agreement
 - `plural` - force plural grammatical agreement
 - `masculine` - force masculine grammatical agreement
-- `capitalize` - capitalize the generated grammatical form
+- `capitalize` - capitalise the generated grammatical form
 - `classified` - use Pokémon's `ItemClassified` form instead of its ordinary item-name form
 - `a` - prepend French, Italian, or Spanish `a`/`à`, including contractions or elision
 - `de` - prepend French or Spanish `de`, including contractions or elision

@@ -178,7 +178,7 @@ describe(`Pursuit`, () => {
 		assert.false.fullHP(gengar);
 	});
 
-	it(`should be able to be paralyzed to prevent activation`, () => {
+	it(`should be able to be paralysed to prevent activation`, () => {
 		battle = common.createBattle({ forceRandomChance: true }, [[
 			{ species: "Tyranitar", moves: ['pursuit', 'sleeptalk'] },
 		], [
@@ -261,7 +261,7 @@ describe(`Pursuit`, () => {
 			assert.fullHP(battle.p2.pokemon[1].hp);
 		});
 
-		it(`should be able to be paralyzed to prevent activation`, () => {
+		it(`should be able to be paralysed to prevent activation`, () => {
 			battle = common.gen(4).createBattle({ forceRandomChance: true }, [[
 				{ species: "Tyranitar", moves: ['pursuit', 'sleeptalk'] },
 			], [
@@ -393,7 +393,7 @@ describe(`Pursuit`, () => {
 			assert.bounded(inactiveParasect.maxhp - inactiveParasect.hp, [42, 50]);
 		});
 
-		it(`should be able to be paralyzed to prevent activation`, () => {
+		it(`should be able to be paralysed to prevent activation`, () => {
 			battle = common.gen(2).createBattle({ forceRandomChance: true }, [[
 				{ species: "Tyranitar", moves: ['pursuit', 'sleeptalk'] },
 			], [

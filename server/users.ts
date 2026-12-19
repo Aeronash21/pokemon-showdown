@@ -109,7 +109,7 @@ function merge(toRemain: User, toDestroy: User) {
  * For instance, if "Some dude" changed their name to "Some guy",
  * Users.get("Some dude") will give you "Some guy"s user object.
  *
- * If this behavior is undesirable, use Users.getExact.
+ * If this behaviour is undesirable, use Users.getExact.
  */
 function getUser(name: string | User | null, exactName = false) {
 	if (!name || name === '!') return null;
@@ -227,7 +227,7 @@ export class Connection {
 	readonly protocol: string;
 	readonly connectedAt: number;
 	/**
-	 * This can be null during initialization and after disconnecting,
+	 * This can be null during initialisation and after disconnecting,
 	 * but we're asserting it non-null for ease of use. The main risk
 	 * is async code, where you need to re-check that it's not null
 	 * before using it.
@@ -517,7 +517,7 @@ export class User extends Chat.MessageContext {
 		this.userMessage = '';
 		this.lastWarnedAt = 0;
 
-		// initialize
+		// initialise
 		Users.add(this);
 	}
 
@@ -1086,7 +1086,7 @@ export class User extends Chat.MessageContext {
 			}
 			// Yes, this is intentionally supposed to call onConnect twice
 			// during a normal login. Override onUpdateConnection if you
-			// don't want this behavior.
+			// don't want this behaviour.
 			room.game?.onUpdateConnection?.(this, connection);
 		}
 		this.updateReady(connection);
@@ -1592,7 +1592,7 @@ function pruneInactive(threshold: number) {
 				if (
 					// conn's been inactive for 24h, just kill it
 					(now - connection.lastActiveTime > CONNECTION_EXPIRY_TIME) ||
-					// they're connected and not named, but not namelocked. this is unusual behavior, ultimately just wasting resources.
+					// they're connected and not named, but not namelocked. this is unusual behaviour, ultimately just wasting resources.
 					// people have been spamming us with conns as of writing this, so it appears to be largely bots doing this.
 					// so we're just gonna go ahead and dc them. if they're a real user, they can rejoin and go back to... whatever.
 					suspicious && (now - connection.connectedAt) > threshold

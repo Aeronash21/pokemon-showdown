@@ -339,7 +339,7 @@ export class RandomBDSPTeams {
 	}
 
 	unrejectableMovesInSingles(move: Move) {
-		// These moves cannot be rejected in favor of a forced move in singles
+		// These moves cannot be rejected in favour of a forced move in singles
 		return (move.category !== 'Status' || !move.flags.heal) && ![
 			'facade', 'leechseed', 'lightscreen', 'reflect', 'sleeptalk', 'spore', 'substitute', 'switcheroo',
 			'teleport', 'toxic', 'trick',
@@ -392,7 +392,7 @@ export class RandomBDSPTeams {
 					// Certain moves aren't acceptable as a Pokemon's only STAB attack
 					if (!this.noStab.includes(moveid) && (!moveid.startsWith('hiddenpower') || types.length === 1)) {
 						counter.add('stab');
-						// Ties between Physical and Special setup should broken in favor of STABs
+						// Ties between Physical and Special setup should broken in favour of STABs
 						categories[move.category] += 0.1;
 					}
 				} else if (
@@ -1469,7 +1469,7 @@ export class RandomBDSPTeams {
 				// Reversal users should be able to use four Substitutes
 				if (hp % 4 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins
+				// Maximise number of Stealth Rock switch-ins
 				if (srWeakness <= 0 || hp % (4 / srWeakness) > 0) break;
 			}
 			evs.hp -= 4;

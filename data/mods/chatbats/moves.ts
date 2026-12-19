@@ -1042,7 +1042,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 70,
 		basePowerCallback(pokemon, target, move) {
 			if (target.status === 'par') {
-				this.debug('BP doubled on paralyzed target');
+				this.debug('BP doubled on paralysed target');
 				return move.basePower * 2;
 			}
 			return move.basePower;
@@ -1066,8 +1066,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal",
 		type: "Rock",
 		contestType: "Tough",
-		desc: "Double power if target is Paralyzed. Super-effective against Water and Steel.",
-		shortDesc: "2x BP if target is Paralyzed, Water type, or Steel type.",
+		desc: "Double power if target is Paralysed. Super-effective against Water and Steel.",
+		shortDesc: "2x BP if target is Paralysed, Water type, or Steel type.",
 	},
 	flyby: {
 		num: -1006,

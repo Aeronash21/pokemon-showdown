@@ -533,7 +533,7 @@ export const commands: Chat.ChatCommands = {
 			// If it doesn't work as a single IP, it's a range.
 			if (!IPTools.ipRegex.test(ip)) {
 				// if it doesn't end with *, it doesn't function as a range in IPTools#stringToRange, only as a single IP.
-				// that's valid behavior, but it's detrimental here.
+				// that's valid behaviour, but it's detrimental here.
 				if (!ip.endsWith('*')) {
 					throw new Chat.ErrorMessage([`That looks like a range, but it is invalid.`,
 						`Append * to the end of the range and try again.`]);

@@ -47,7 +47,7 @@ function pokeRogueNumber(species: Species, dex: ModdedDex, key: 'starterCost' | 
 }
 
 /*
- * PokéRogue's randomizer challenges (PokeRogue Moveset Randomizer / Ability
+ * PokéRogue's randomiser challenges (PokeRogue Moveset Randomizer / Ability
  * Randomizer): what they hand out. (Exported for scripts.ts, which re-rolls a
  * Mega Evolution's ability.)
  */
@@ -910,7 +910,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					pokemon.baseAbility = pokemon.ability = ability;
 					pokemon.abilityState = this.initEffectState({id: ability, target: pokemon});
 				}
-				// (PokéRogue randomizes every passive; only the ability keeps a form-change ability)
+				// (PokéRogue randomises every passive; only the ability keeps a form-change ability)
 				if (pokemon.m.passiveOn && pokemon.m.passive) {
 					// (it stays through form changes: see updatePassive and onBeforeSwitchIn)
 					pokemon.m.passive = pokemon.m.randomPassive = randomizerAbility(this, [pokemon.baseAbility]);

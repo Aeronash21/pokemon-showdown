@@ -124,9 +124,9 @@ export const commands: Chat.ChatCommands = {
 	},
 	dexsearchhelp() {
 		this.sendReplyBox(
-			`<details class="readmore"><summary><code>/dexsearch [parameter], [parameter], [parameter], ...</code>: searches for Pok\u00e9mon that fulfill the selected criteria.<br/>` +
-			`Search categories are: type, tier, color, moves, ability, gen, resists, weak, recovery, zrecovery, priority, stat, weight, height, egg group, pivot and restricted.<br/>` +
-			`Valid colors are: green, red, blue, white, brown, yellow, purple, pink, gray and black.<br/>` +
+			`<details class="readmore"><summary><code>/dexsearch [parameter], [parameter], [parameter], ...</code>: searches for Pok\u00e9mon that fulfil the selected criteria.<br/>` +
+			`Search categories are: type, tier, colour, moves, ability, gen, resists, weak, recovery, zrecovery, priority, stat, weight, height, egg group, pivot and restricted.<br/>` +
+			`Valid colours are: green, red, blue, white, brown, yellow, purple, pink, gray and black.<br/>` +
 			`Valid tiers are: AG/Uber/OU/UUBL/UU/RUBL/RU/NUBL/NU/PUBL/PU/ZUBL/ZU/NFE/LC/CAP/CAP NFE/CAP LC.<br/>` +
 			`Valid doubles tiers are: DUber/DOU/DBL/DUU/DNU.</summary>` +
 			`Types can be searched for by either having the type precede <code>type</code> or just using the type itself as a parameter; e.g., both <code>fire type</code> and <code>fire</code> show all Fire types; however, using <code>psychic</code> as a parameter will show all Pok\u00e9mon that learn the move Psychic and not Psychic types.<br/>` +
@@ -341,7 +341,7 @@ export const commands: Chat.ChatCommands = {
 	},
 	movesearchhelp() {
 		this.sendReplyBox(
-			`<code>/movesearch [parameter], [parameter], [parameter], ...</code>: searches for moves that fulfill the selected criteria.<br/><br/>` +
+			`<code>/movesearch [parameter], [parameter], [parameter], ...</code>: searches for moves that fulfil the selected criteria.<br/><br/>` +
 			`Search categories are: type, category, gen, contest condition, flag, status inflicted, stat boosted, Pok\u00e9mon targeted, and numeric range for base power, pp, priority, and accuracy.<br/><br/>` +
 			`<details class="readmore"><summary>Parameter Options</summary>` +
 			`- Types can be followed by <code> type</code> for clarity; e.g. <code>dragon type</code>.<br/>` +
@@ -406,8 +406,8 @@ export const commands: Chat.ChatCommands = {
 			`This command accepts natural language. (tip: fewer words tend to work better)<br/>` +
 			`The <code>gen</code> keyword can be used to search for items introduced in a given generation; e.g., <code>/is gen4</code> searches for items introduced in Generation 4.<br/>` +
 			`To search for items within a generation, append the generation to <code>/is</code> or use the <code>maxgen</code> keyword; e.g., <code>/is4 Water-type</code> or <code>/is maxgen4 Water-type</code> searches for items whose Generation 4 description includes "Water-type".<br/>` +
-			`Searches with <code>fling</code> in them will find items with the specified Fling behavior.<br/>` +
-			`Searches with <code>natural gift</code> in them will find items with the specified Natural Gift behavior.`
+			`Searches with <code>fling</code> in them will find items with the specified Fling behaviour.<br/>` +
+			`Searches with <code>natural gift</code> in them will find items with the specified Natural Gift behaviour.`
 		);
 	},
 
@@ -989,7 +989,7 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 					orGroup['egg groups'][target] = !isNotSearch;
 					continue;
 				} else {
-					return { error: `'${target}' is not a recognized egg group.` };
+					return { error: `'${target}' is not a recognised egg group.` };
 				}
 			}
 			if (toID(target) in allEggGroups) {
@@ -1144,7 +1144,7 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 							continue;
 						}
 					} else {
-						return { error: `'${targetResist}' is not a recognized type or move.` };
+						return { error: `'${targetResist}' is not a recognised type or move.` };
 					}
 				}
 			}
@@ -1168,7 +1168,7 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 							continue;
 						}
 					} else {
-						return { error: `'${targetWeak}' is not a recognized type or move.` };
+						return { error: `'${targetWeak}' is not a recognised type or move.` };
 					}
 				}
 			}
@@ -1321,7 +1321,7 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 		}
 	}
 
-	// Prioritize searches with the least alternatives.
+	// Prioritise searches with the least alternatives.
 	const accumulateKeyCount = (count: number, searchData: AnyObject) =>
 		count + (typeof searchData === 'object' ? Object.keys(searchData).length : 0);
 	Utils.sortBy(searches, search => (
@@ -1930,7 +1930,7 @@ function runMovesearch(target: string, cmd: string, message: string, isTest: boo
 				} else if (target === "-") {
 					sign = 'less';
 				} else {
-					return { error: `Priority type '${target}' not recognized.` };
+					return { error: `Priority type '${target}' not recognised.` };
 				}
 				if (orGroup.property['priority']) {
 					return { error: "Priority cannot be set with both shorthand and inequality range." };
@@ -1957,7 +1957,7 @@ function runMovesearch(target: string, cmd: string, message: string, isTest: boo
 				case 'evasiveness': target = 'evasion'; break;
 				default: target = target.substr(7);
 				}
-				if (!allBoosts.includes(target)) return { error: `'${target}' is not a recognized stat.` };
+				if (!allBoosts.includes(target)) return { error: `'${target}' is not a recognised stat.` };
 				if (isBoost) {
 					if ((orGroup.boost[target] && isNotSearch) || (orGroup.boost[target] === false && !isNotSearch)) {
 						return { error: 'A search cannot both exclude and include a stat boost.' };
@@ -1985,7 +1985,7 @@ function runMovesearch(target: string, cmd: string, message: string, isTest: boo
 				case 'evasiveness': target = 'evasion'; break;
 				default: target = target.substr(8);
 				}
-				if (!allBoosts.includes(target)) return { error: `'${target}' is not a recognized stat.` };
+				if (!allBoosts.includes(target)) return { error: `'${target}' is not a recognised stat.` };
 				if ((orGroup.zboost[target] && isNotSearch) || (orGroup.zboost[target] === false && !isNotSearch)) {
 					return { error: 'A search cannot both exclude and include a stat boost.' };
 				}
@@ -2429,7 +2429,7 @@ function runItemsearch(target: string, cmd: string, message: string) {
 		case 'holders':
 			newWord = '';
 			break;
-		// replace variations of common words with standardized versions
+		// replace variations of common words with standardised versions
 		case 'opponent': newWord = 'attacker'; break;
 		case 'flung': newWord = 'fling'; break;
 		case 'heal': case 'heals':
@@ -2709,7 +2709,7 @@ function runAbilitysearch(target: string, cmd: string, message: string) {
 		case 'user':
 			newWord = '';
 			break;
-		// replace variations of common words with standardized versions
+		// replace variations of common words with standardised versions
 		case 'opponent': newWord = 'attacker'; break;
 		case 'heal':
 		case 'heals':
@@ -3085,7 +3085,7 @@ export const PM = new ProcessManager.QueryProcessManager<AnyObject, AnyObject>('
 		case 'randtype':
 			return runRandtype(query.target, query.cmd, query.message);
 		default:
-			throw new Error(`Unrecognized Dexsearch command "${query.cmd}"`);
+			throw new Error(`Unrecognised Dexsearch command "${query.cmd}"`);
 		}
 	} catch (err) {
 		Monitor.crashlog(err, 'A search query', query);

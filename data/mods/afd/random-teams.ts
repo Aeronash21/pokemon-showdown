@@ -135,7 +135,7 @@ export class RandomAFDTeams extends RandomTeams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(
 				a => ['Chlorophyll', 'Hydration', 'Sand Force', 'Sand Rush', 'Slush Rush', 'Solar Power', 'Swift Swim'].includes(a)
@@ -462,7 +462,7 @@ export class RandomAFDTeams extends RandomTeams {
 				// Luvdisc should be able to Substitute down to very low HP
 				if (hp % 4 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins in singles
+				// Maximise number of Stealth Rock switch-ins in singles
 				if (isDoubles) break;
 				if (srWeakness <= 0 || ability === 'Regenerator' || ['Leftovers', 'Life Orb'].includes(item)) break;
 				if (item !== 'Sitrus Berry' && hp % (4 / srWeakness) > 0) break;

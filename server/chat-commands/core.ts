@@ -1044,7 +1044,7 @@ export const commands: Chat.ChatCommands = {
 		}
 		this.checkCan('roomvoice', null, room);
 		if (cmd === 'accepttie' && !battle.players.some(player => player.wantsTie)) {
-			throw new Chat.ErrorMessage(this.TL`No other player is requesting a tie right now. It was probably canceled.`);
+			throw new Chat.ErrorMessage(this.TL`No other player is requesting a tie right now. It was probably cancelled.`);
 		}
 		const player = battle.playerTable[user.id];
 		if (!battle.players.some(curPlayer => curPlayer.wantsTie)) {
@@ -1090,7 +1090,7 @@ export const commands: Chat.ChatCommands = {
 			throw new Chat.ErrorMessage(this.TL`Must be a player to reject ties.`);
 		}
 		if (!battle.players.some(curPlayer => curPlayer.wantsTie)) {
-			throw new Chat.ErrorMessage(this.TL`No other player is requesting a tie right now. It was probably canceled.`);
+			throw new Chat.ErrorMessage(this.TL`No other player is requesting a tie right now. It was probably cancelled.`);
 		}
 		if (player.wantsTie) player.wantsTie = false;
 		for (const otherPlayer of battle.players) {
@@ -1426,7 +1426,7 @@ export const commands: Chat.ChatCommands = {
 		} else if (this.meansYes(target) || target === 'start') {
 			timer.start(user);
 		} else {
-			throw new Chat.ErrorMessage(this.TL`"${target}" is not a recognized timer state.`);
+			throw new Chat.ErrorMessage(this.TL`"${target}" is not a recognised timer state.`);
 		}
 	},
 	timerhelp: [
@@ -1445,7 +1445,7 @@ export const commands: Chat.ChatCommands = {
 			Config.forcetimer = true;
 			this.addModAction(room.TL`Forcetimer is now ON: All battles will be timed. (set by ${user.name})`);
 		} else {
-			throw new Chat.ErrorMessage(this.TL`'${target}' is not a recognized forcetimer setting.`);
+			throw new Chat.ErrorMessage(this.TL`'${target}' is not a recognised forcetimer setting.`);
 		}
 	},
 	forcetimerhelp: [

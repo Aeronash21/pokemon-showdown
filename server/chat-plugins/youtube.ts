@@ -674,7 +674,7 @@ export const commands: Chat.ChatCommands = {
 		`/youtube addcategory [name] - Adds the [category] to the channel category list. Requires: @ # ~`,
 		`/youtube removecategory [name] - Removes the [category] from the channel category list. Requires: @ # ~`,
 		`/youtube setcategory [category], [channel name] - Sets the category for [channel] to [category]. Requires: @ # ~`,
-		`/youtube decategorize [channel name] - Removes the category for the [channel], if there is one. Requires: @ # ~`,
+		`/youtube decategorise [channel name] - Removes the category for the [channel], if there is one. Requires: @ # ~`,
 		`/youtube categores - View all channels sorted by category.`,
 	],
 	groupwatch: {

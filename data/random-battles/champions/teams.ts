@@ -198,7 +198,7 @@ export class RandomChampionsTeams extends RandomTeams {
 
 		if (isDoubles) {
 			const doublesIncompatiblePairs = [
-				// In order of decreasing generalizability
+				// In order of decreasing generalisability
 				[SPEED_CONTROL, SPEED_CONTROL],
 				[SETUP, ['fakeout', 'helpinghand']],
 				[RECOVERY_MOVES, ['healpulse', 'lifedew']],
@@ -655,7 +655,7 @@ export class RandomChampionsTeams extends RandomTeams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(
 				a => ['Chlorophyll', 'Sand Rush', 'Slush Rush', 'Solar Power', 'Swift Swim'].includes(a)

@@ -190,7 +190,7 @@ export class Pokemon {
 	 *
 	 * false indicates that the move completely failed to execute for any
 	 * reason not mentioned above, including missing, the target being
-	 * immune, the user being immobilized by an effect such as paralysis, etc.
+	 * immune, the user being immobilised by an effect such as paralysis, etc.
 	 *
 	 * true indicates that the move successfully executed one or more of
 	 * its effects on one or more targets, including hitting with an attack
@@ -201,7 +201,7 @@ export class Pokemon {
 	/**
 	 * The result of the most recent move used this turn by this Pokemon.
 	 * At the start of each turn, the value stored here is moved to its
-	 * counterpart, moveLastTurnResult, and this property is reinitialized
+	 * counterpart, moveLastTurnResult, and this property is reinitialised
 	 * to undefined. This property can have one of four possible values:
 	 *
 	 * undefined indicates that this Pokemon has not yet finished an
@@ -217,7 +217,7 @@ export class Pokemon {
 	 *
 	 * false indicates that the move completely failed to execute for any
 	 * reason not mentioned above, including missing, the target being
-	 * immune, the user being immobilized by an effect such as paralysis, etc.
+	 * immune, the user being immobilised by an effect such as paralysis, etc.
 	 *
 	 * true indicates that the move successfully executed one or more of
 	 * its effects on one or more targets, including hitting with an attack
@@ -413,7 +413,7 @@ export class Pokemon {
 		this.baseHpType = this.hpType;
 		this.baseHpPower = this.hpPower;
 
-		// initialized in this.setSpecies(this.baseSpecies)
+		// initialised in this.setSpecies(this.baseSpecies)
 		this.baseStoredStats = null!;
 		this.storedStats = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
 		this.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
@@ -1479,7 +1479,7 @@ export class Pokemon {
 				// Ogerpon/Terapagos text goes here
 				this.formeRegression = true;
 			} else if (source.effectType === 'Item') {
-				this.canTerastallize = null; // National Dex behavior
+				this.canTerastallize = null; // National Dex behaviour
 				if (source.zMove) {
 					this.battle.add('-burst', this, apparentSpecies, species.requiredItem);
 					this.moveThisTurnResult = true; // Ultra Burst counts as an action for Truant

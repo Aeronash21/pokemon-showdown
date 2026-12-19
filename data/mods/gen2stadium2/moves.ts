@@ -40,7 +40,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	/**
 	 * In Stadium 2, moves which affect the stat stages of a Pokemon, such as moves which boost ones own stats,
 	 * lower the targets stats, or Haze, causes the afflicted stat to be re-calculated without factoring in
-	 * status aliments, thus if a Pokemon is burned or paralyzed and either active Pokemon uses Haze, then their
+	 * status aliments, thus if a Pokemon is burned or paralysed and either active Pokemon uses Haze, then their
 	 * attack and speed are re-calculated while ignoring their status ailments, so their attack would go from 50% to normal
 	 */
 	haze: {

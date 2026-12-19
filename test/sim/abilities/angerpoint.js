@@ -10,7 +10,7 @@ describe('Anger Point', () => {
 		battle.destroy();
 	});
 
-	it('should maximize Attack when hit by a critical hit', () => {
+	it('should maximise Attack when hit by a critical hit', () => {
 		battle = common.createBattle([[
 			{ species: "Cryogonal", ability: 'noguard', moves: ['frostbreath'] },
 		], [
@@ -22,7 +22,7 @@ describe('Anger Point', () => {
 		assert.statStage(angerMon, 'atk', 6);
 	});
 
-	it('should maximize Attack when hit by a critical hit even if the foe has Mold Breaker', () => {
+	it('should maximise Attack when hit by a critical hit even if the foe has Mold Breaker', () => {
 		battle = common.createBattle([[
 			{ species: "Haxorus", ability: 'moldbreaker', item: 'scopelens', moves: ['focusenergy', 'falseswipe'] },
 		], [
@@ -35,7 +35,7 @@ describe('Anger Point', () => {
 		assert.statStage(angerMon, 'atk', 6);
 	});
 
-	it('should not maximize Attack when dealing a critical hit', () => {
+	it('should not maximise Attack when dealing a critical hit', () => {
 		battle = common.createBattle([[
 			{ species: "Cryogonal", ability: 'noguard', moves: ['endure'] },
 		], [
@@ -48,7 +48,7 @@ describe('Anger Point', () => {
 		assert.statStage(angerMon, 'atk', 0);
 	});
 
-	it('should not maximize Attack when behind a substitute', () => {
+	it('should not maximise Attack when behind a substitute', () => {
 		battle = common.createBattle([[
 			{ species: "Cryogonal", ability: 'noguard', item: 'laggingtail', moves: ['frostbreath'] },
 		], [

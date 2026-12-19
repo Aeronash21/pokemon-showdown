@@ -988,7 +988,7 @@ export async function getBattleLog(battle: string, noReplay = false): Promise<Ba
 	return null;
 }
 
-// Prevent a desynchronization issue when hotpatching
+// Prevent a desynchronisation issue when hotpatching
 for (const room of Rooms.rooms.values()) {
 	if (!room.settings.isHelp || !room.game) continue;
 	const game = room.getGame(HelpTicket)!;
@@ -998,7 +998,7 @@ for (const room of Rooms.rooms.values()) {
 // convert old-style Staff-room ticketbans to regular ones
 void convertRoomPunishments();
 
-const delayWarningPreamble = TLkey`Hi! All global staff members are busy right now and we apologize for the delay. `;
+const delayWarningPreamble = TLkey`Hi! All global staff members are busy right now and we apologise for the delay. `;
 const delayWarnings: { [k: string]: string } = {
 	'PM Harassment': TLkey`Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.`,
 	'Battle Harassment': TLkey`Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.`,
@@ -1030,7 +1030,7 @@ const ticketPages: { [k: string]: string } = {
 	appeal: TLkey`I want to appeal a punishment`,
 	permalock: TLkey`I want to appeal my permalock`,
 	lock: TLkey`I want to appeal my lock`,
-	ip: TLkey`I'm locked because I have the same IP as someone I don't recognize.`,
+	ip: TLkey`I'm locked because I have the same IP as someone I don't recognise.`,
 	homeip: TLkey`I'm locked because someone in my home was punished.`,
 	device: TLkey`I'm locked because someone misused my device or account.`,
 	mobileip: TLkey`I am using mobile data.`,
@@ -1568,7 +1568,7 @@ export const pages: Chat.PageTable = {
 								buf += `<p><Button>${type}</Button></p>`;
 							}
 						}
-						buf += `<p><strong>I'm locked under a name or IP I don't recognize.</strong></p>`;
+						buf += `<p><strong>I'm locked under a name or IP I don't recognise.</strong></p>`;
 						if (hostfiltered) {
 							buf += `<p><Button>hostfilter</Button></p>`;
 						}
@@ -1589,7 +1589,7 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>other</Button></p>`;
 					break;
 				case 'permalock':
-					buf += `<p>${this.TL`Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.`}</p>`;
+					buf += `<p>${this.TL`Permalocks are usually for repeated incidents of poor behaviour over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.`}</p>`;
 					buf += `<p>${this.TL`Please visit the <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeals</a> page to appeal your permalock.`}</p>`;
 					break;
 				case 'lock':
@@ -1599,7 +1599,7 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>confirmappeal</Button></p>`;
 					break;
 				case 'ip':
-					buf += `<p>${this.TL`If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.`}</p>`;
+					buf += `<p>${this.TL`If you are locked or namelocked under a name you don't recognise, click the button below to call a global staff member so we can check.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirmipappeal</Button></p>`;
 					break;
@@ -1620,7 +1620,7 @@ export const pages: Chat.PageTable = {
 					break;
 				case 'public':
 					if (user.ips.some(ip => Punishments.sharedIpBlacklist.has(ip))) {
-						buf += "<p>The public place you are in has had frequent misbehavior. As such, we can not unlock it, to prevent the bad users on it from abusing this. We apologize for the inconvenience.</p>";
+						buf += "<p>The public place you are in has had frequent misbehaviour. As such, we can not unlock it, to prevent the bad users on it from abusing this. We apologise for the inconvenience.</p>";
 						break;
 					} else {
 						buf += `<p>If you have been locked at school or in a library, please write down its name, city and country in the form below so we can verify your claim. This information is strictly confidential, and global staff will only use it to deal with your appeal.</p>`;
@@ -1653,7 +1653,7 @@ export const pages: Chat.PageTable = {
 					}
 					break;
 				case 'startedit':
-					buf += `<p>If you have been locked, it is because your behavior on its own has broken PS rules - whether someone else "started" it does not excuse it.</p>`;
+					buf += `<p>If you have been locked, it is because your behaviour on its own has broken PS rules - whether someone else "started" it does not excuse it.</p>`;
 					buf += `<p>If someone broke the rules during the interaction with led to your lock, they should have been punished as well when we addressed the report concerning you.</p>`;
 					break;
 				case 'hostfilter':
@@ -2161,7 +2161,7 @@ export const pages: Chat.PageTable = {
 
 				const sortedStats = Utils.sortBy(Object.keys(typeStats), t => {
 					if (col === 'type') {
-						// Alphabetize strings
+						// Alphabetise strings
 						return t;
 					} else if (col === 'resolution') {
 						return -(typeStats[t].resolved || 0);
@@ -2189,7 +2189,7 @@ export const pages: Chat.PageTable = {
 				}
 				const sortedStaff = Utils.sortBy(Object.keys(staffStats), staff => {
 					if (col === 'staff') {
-						// Alphabetize strings
+						// Alphabetise strings
 						return staff;
 					}
 					return -staffStats[staff][col];

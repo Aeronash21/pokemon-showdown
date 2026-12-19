@@ -240,7 +240,7 @@ describe('Choices', () => {
 			assert.species(battle.p2.active[0], 'Charmeleon');
 		});
 
-		it('should allow shifting the Pokémon on the left to the center', () => {
+		it('should allow shifting the Pokémon on the left to the centre', () => {
 			battle = common.gen(5).createBattle({ gameType: 'triples' }, [[
 				{ species: "Pineco", ability: 'sturdy', moves: ['harden'] },
 				{ species: "Geodude", ability: 'sturdy', moves: ['defensecurl'] },
@@ -261,7 +261,7 @@ describe('Choices', () => {
 			}
 		});
 
-		it('should allow shifting the Pokémon on the right to the center', () => {
+		it('should allow shifting the Pokémon on the right to the centre', () => {
 			battle = common.gen(5).createBattle({ gameType: 'triples' }, [[
 				{ species: "Pineco", ability: 'sturdy', moves: ['harden'] },
 				{ species: "Geodude", ability: 'sturdy', moves: ['defensecurl'] },

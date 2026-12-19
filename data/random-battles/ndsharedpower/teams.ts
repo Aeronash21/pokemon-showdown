@@ -342,7 +342,7 @@ export class NDSharedPowerTeams extends RandomTeams {
 		/*
 		 * A malformed imported template could theoretically
 		 * provide no alternative. In that rare case, retain
-		 * upstream behavior instead of crashing generation.
+		 * upstream behaviour instead of crashing generation.
 		 */
 		if (!candidates.length) {
 			candidates =

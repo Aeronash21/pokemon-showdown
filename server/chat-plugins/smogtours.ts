@@ -50,7 +50,7 @@ export const tours: Record<string, TourTable> = {
 };
 try {
 	const data = JSON.parse(FS('config/chat-plugins/smogtours.json').readSync());
-	// settings should prioritize hardcoded values for these keys
+	// settings should prioritise hardcoded values for these keys
 	const PRIO = ['title', 'icon'];
 	for (const key in data) {
 		const section = (tours[key] ||= data[key]) as any;
@@ -510,7 +510,7 @@ export const pages: Chat.PageTable = {
 			let possibleCategory = Object.keys(tours)[0];
 			for (const k in tours) {
 				if (tours[k].whitelist?.includes(user.id)) {
-					// favor first one where user is whitelisted where applicable
+					// favour first one where user is whitelisted where applicable
 					possibleCategory = k;
 					break;
 				}

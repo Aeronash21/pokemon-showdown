@@ -97,7 +97,7 @@ describe("Terastallization", () => {
 			"Terastallizing did not keep old changed type's STAB; actual damage: " + damage);
 	});
 
-	describe('Buffing low BP move behavior', () => {
+	describe('Buffing low BP move behaviour', () => {
 		it(`should boost the base power of weaker moves with the same Tera Type to 60 BP`, () => {
 			battle = common.gen(9).createBattle([[
 				{ species: 'magnemite', moves: ['nuzzle'] },

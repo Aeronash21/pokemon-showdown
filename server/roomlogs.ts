@@ -76,7 +76,7 @@ export class Roomlog {
 	visibleMessageCount = 0;
 	broadcastBuffer: string[];
 	/**
-	 * undefined = uninitialized,
+	 * undefined = uninitialised,
 	 * null = disabled
 	 */
 	roomlogStream?: Streams.WriteStream | null;

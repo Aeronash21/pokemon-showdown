@@ -12,7 +12,7 @@ describe('Dex data', () => {
 			assert(!entry.name.startsWith("-") && !entry.name.endsWith("-"), `Pokemon name "${entry.name}" should not start or end with a hyphen`);
 			assert.equal(entry.name, entry.name.trim(), `Pokemon name "${entry.name}" should not start or end with whitespace`);
 
-			assert(entry.color, `Pokemon ${entry.name} must have a color.`);
+			assert(entry.color, `Pokemon ${entry.name} must have a colour.`);
 			if (!entry.isCosmeticForme) assert(entry.heightm, `Pokemon ${entry.name} must have a height.`);
 
 			if (entry.forme) {

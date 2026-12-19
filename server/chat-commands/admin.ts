@@ -292,11 +292,11 @@ export const commands: Chat.ChatCommands = {
 			source = '';
 		} else if (!source || source.length > 18) {
 			throw new Chat.ErrorMessage(
-				`Specify a source username to take the color from. Name must be <19 characters.`
+				`Specify a source username to take the colour from. Name must be <19 characters.`
 			);
 		}
 		if (!userid || userid.length > 18) {
-			throw new Chat.ErrorMessage(`Specify a valid name to set a new color for. Names must be <19 characters.`);
+			throw new Chat.ErrorMessage(`Specify a valid name to set a new colour for. Names must be <19 characters.`);
 		}
 		const [res, error] = await LoginServer.request('updatenamecolor', {
 			userid,
@@ -320,7 +320,7 @@ export const commands: Chat.ChatCommands = {
 		}
 	},
 	setnamecolorhelp: [
-		`/setnamecolor OR /snc [username], [source name] - Set [username]'s name color to match the [source name]'s color.`,
+		`/setnamecolor OR /snc [username], [source name] - Set [username]'s name colour to match the [source name]'s colour.`,
 		`Requires: ~`,
 	],
 	deletenamecolorhelp: [
@@ -881,7 +881,7 @@ export const commands: Chat.ChatCommands = {
 				this.sendReply("Disabling hot-patch has been moved to its own command:");
 				return this.parse('/help nohotpatch');
 			} else {
-				throw new Chat.ErrorMessage("Your hot-patch command was unrecognized.");
+				throw new Chat.ErrorMessage("Your hot-patch command was unrecognised.");
 			}
 		} catch (e: any) {
 			Rooms.global.notifyRooms(
@@ -1238,7 +1238,7 @@ export const commands: Chat.ChatCommands = {
 
 		const message = cmd === 'crashfixed' ?
 			`<div class="broadcast-green"><b>We fixed the crash without restarting the server!</b></div>` :
-			`<div class="broadcast-green"><b>The server restart was canceled.</b></div>`;
+			`<div class="broadcast-green"><b>The server restart was cancelled.</b></div>`;
 		if (Rooms.global.lockdown === true) {
 			for (const curRoom of Rooms.rooms.values()) {
 				curRoom.addRaw(message).update();
@@ -1247,7 +1247,7 @@ export const commands: Chat.ChatCommands = {
 				curUser.send(`|pm|~|${curUser.tempGroup}${curUser.name}|/raw ${message}`);
 			}
 		} else {
-			this.sendReply("Preparation for the server shutdown was canceled.");
+			this.sendReply("Preparation for the server shutdown was cancelled.");
 		}
 		Rooms.global.lockdown = false;
 

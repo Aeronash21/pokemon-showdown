@@ -40,7 +40,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 				pokemon.removeVolatile('bide');
 				if (pokemon.removeVolatile('twoturnmove')) {
 					if (pokemon.volatiles['invulnerability']) {
-						this.hint(`In Gen 1, when a Dig/Fly user is fully paralyzed while semi-invulnerable, ` +
+						this.hint(`In Gen 1, when a Dig/Fly user is fully paralysed while semi-invulnerable, ` +
 							`it will remain semi-invulnerable until it switches out or fully executes Dig/Fly`, true);
 					}
 				}

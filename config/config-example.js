@@ -26,7 +26,7 @@ exports.bindaddress = '0.0.0.0';
 exports.wsdeflate = null;
 
 /**
- * lazysockets - disables eager initialization of network services
+ * lazysockets - disables eager initialisation of network services
  *  Turn this on if you'd prefer to manually connect Showdown to the network,
  *  or you intend to run it offline.
  *
@@ -325,7 +325,7 @@ exports.nothrottle = false;
 exports.noipchecks = false;
 
 /**
- * controls the behavior of the /battlesearch command
+ * controls the behaviour of the /battlesearch command
  *
  * valid values are:
  *   - true: disables battlesearch entirely
@@ -523,7 +523,7 @@ exports.disablehotpatchall = false;
 exports.forcedpublicprefixes = [];
 
 /**
- * startuphook - function to call when the server is fully initialized and ready
+ * startuphook - function to call when the server is fully initialised and ready
  * to serve requests.
  */
 exports.startuphook = function () {};

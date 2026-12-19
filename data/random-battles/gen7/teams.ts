@@ -634,7 +634,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 		// Pick a random allowed ability
 		if (abilityAllowed.length >= 1) return this.sample(abilityAllowed);
 
-		// If all abilities are rejected, prioritize weather abilities over non-weather abilities
+		// If all abilities are rejected, prioritise weather abilities over non-weather abilities
 		if (!abilityAllowed.length) {
 			const weatherAbilities = abilities.filter(
 				a => ['Chlorophyll', 'Hydration', 'Sand Force', 'Sand Rush', 'Slush Rush', 'Solar Power', 'Swift Swim'].includes(a)
@@ -941,7 +941,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// Crash damage move users want an odd HP to survive two misses
 				if (hp % 2 > 0) break;
 			} else {
-				// Maximize number of Stealth Rock switch-ins
+				// Maximise number of Stealth Rock switch-ins
 				if (srWeakness <= 0 || ability === 'Regenerator') break;
 				if (srWeakness === 1 && ['Black Sludge', 'Leftovers', 'Life Orb'].includes(item)) break;
 				if (item !== 'Sitrus Berry' && hp % (4 / srWeakness) > 0) break;
@@ -1185,7 +1185,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// Zoroark copies the last Pokemon and should not be generated in that slot
 				if (set.ability === 'Illusion' && pokemon.length < 1) continue;
 
-				// Prevent Shedinja from generating for Chimera 1v1 (for Randomized Format Spotlight)
+				// Prevent Shedinja from generating for Chimera 1v1 (for Randomised Format Spotlight)
 				if (set.ability === 'Wonder Guard' && ruleTable.has('chimera1v1rule')) continue;
 
 				// Okay, the set passes, add it to our team

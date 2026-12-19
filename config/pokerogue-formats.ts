@@ -254,7 +254,7 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 
 	{
 		name: '[Gen 9] PokeRogue Random Battle',
-		desc: `Randomized teams of Pok&eacute;Rogue Pok&eacute;mon whose sets use their egg moves and passives. ` +
+		desc: `Randomised teams of Pok&eacute;Rogue Pok&eacute;mon whose sets use their egg moves and passives. ` +
 			`Levels are lower for Pok&eacute;mon their passive and egg moves make stronger.`,
 		mod: 'pokerogue',
 		team: 'random',

@@ -137,7 +137,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 			onOverrideAction(pokemon, target, move) {
 				if (!this.effectState.timesActivated[this.turn]) {
-					// Initialize Encore effect for this turn
+					// Initialise Encore effect for this turn
 					this.effectState.timesActivated[this.turn] = 0;
 				} else if (this.effectState.timesActivated[this.turn] >= (Array.isArray(this.effectState.move) ?
 					this.effectState.move.length : 1)) {

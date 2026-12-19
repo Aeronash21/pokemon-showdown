@@ -24,7 +24,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Neutralizing Gas, as the ability or the passive: switches off the
 	// abilities AND passives of the holder's foes. The holder keeps its own
-	// ability / passive, and its allies keep theirs. Pokémon with Neutralizing
+	// ability / passive, and its allies keep theirs. Pokémon with Neutralising
 	// Gas themselves aren't affected. (The suppression check is
 	// Pokemon#ignoringAbility in scripts.ts; passives are also removed here, so
 	// that ones on unsuppressable abilities' holders, like Aegislash, go too.)

@@ -17009,7 +17009,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 70,
 		basePowerCallback(pokemon, target, move) {
 			if (target.status === 'par') {
-				this.debug('BP doubled on paralyzed target');
+				this.debug('BP doubled on paralysed target');
 				return move.basePower * 2;
 			}
 			return move.basePower;

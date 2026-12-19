@@ -1101,9 +1101,9 @@ export class Side {
 		} else if (this.requestState !== 'move') {
 			return this.emitChoiceError(`Can't shift: You can only shift during a move phase`);
 		} else if (this.battle.gameType !== 'triples') {
-			return this.emitChoiceError(`Can't shift: You can only shift to the center in triples`);
+			return this.emitChoiceError(`Can't shift: You can only shift to the centre in triples`);
 		} else if (index === 1) {
-			return this.emitChoiceError(`Can't shift: You can only shift from the edge to the center`);
+			return this.emitChoiceError(`Can't shift: You can only shift from the edge to the centre`);
 		}
 		const pokemon: Pokemon = this.active[index];
 
@@ -1276,7 +1276,7 @@ export class Side {
 				if (!this.chooseSwitch(data)) return false;
 				break;
 			case 'shift':
-				if (data) return this.emitChoiceError(`Unrecognized data after "shift": ${data}`);
+				if (data) return this.emitChoiceError(`Unrecognised data after "shift": ${data}`);
 				if (!this.chooseShift()) return false;
 				break;
 			case 'team':
@@ -1284,7 +1284,7 @@ export class Side {
 				break;
 			case 'pass':
 			case 'skip':
-				if (data) return this.emitChoiceError(`Unrecognized data after "pass": ${data}`);
+				if (data) return this.emitChoiceError(`Unrecognised data after "pass": ${data}`);
 				if (!this.choosePass()) return false;
 				break;
 			case 'auto':

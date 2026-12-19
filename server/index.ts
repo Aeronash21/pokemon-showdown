@@ -96,7 +96,7 @@ function setupGlobals() {
 
 	const { Rooms } = require('./rooms');
 	global.Rooms = Rooms;
-	// We initialize the global room here because roomlogs.ts needs the Rooms global
+	// We initialise the global room here because roomlogs.ts needs the Rooms global
 	Rooms.global = new Rooms.GlobalRoomState();
 
 	const { Teams } = require('../sim/teams');
@@ -181,7 +181,7 @@ export const readyPromise = cleanupStale().then(() => {
 	Repl.startGlobal('app');
 
 	/*********************************************************
-	 * Fully initialized, run startup hook
+	 * Fully initialised, run startup hook
 	 *********************************************************/
 
 	if (Config.startuphook) {

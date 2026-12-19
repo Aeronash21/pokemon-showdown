@@ -374,7 +374,7 @@ describe('Neutralizing Gas', () => {
 		battle.makeChoices('auto', 'auto', 'move sleeptalk terastallize', 'move memento 1');
 		assert.statStage(hearthflame, 'atk', 4, `Ogerpon-Hearthflame-Tera's Embody Aspect should not have been reactivated`);
 		assert.statStage(wellspring, 'spd', 1, `Ogerpon-Wellspring-Tera's Embody Aspect should not have activated twice`);
-		assert.statStage(cornerstone, 'def', 1, `Ogerpon-Cornerstone-Tera's Embody Aspect should have been activated by Neutalizing Gas ending`);
+		assert.statStage(cornerstone, 'def', 1, `Ogerpon-Cornerstone-Tera's Embody Aspect should have been activated by Neutalising Gas ending`);
 	});
 
 	describe(`Ability reactivation order`, () => {

@@ -1,5 +1,5 @@
 /**
- * Converts modlogs between text and SQLite; also modernizes old-format modlogs
+ * Converts modlogs between text and SQLite; also modernises old-format modlogs
  * @author Annika
  * @author jetou
  */
@@ -107,7 +107,7 @@ export function modernizeLog(line: string, nextLine?: string): string | undefine
 				const reason = parseBrackets(line, '(', true);
 				return `${prefix}${line.replace(` (${reason})`, '')}: ${reason}`;
 			}
-			// Log is already modernized
+			// Log is already modernised
 			return `${prefix}${line}`;
 		}
 	}
@@ -430,7 +430,7 @@ export function parseModlog(raw: string, nextLine?: string, isGlobal = false): M
 	const actionColonIndex = line.indexOf(':');
 	const action = line.slice(0, actionColonIndex);
 	if (action !== action.toUpperCase()) {
-		// no action (probably an old-format log that slipped past the modernizer)
+		// no action (probably an old-format log that slipped past the moderniser)
 		log.action = 'OLD MODLOG';
 		log.loggedBy = 'unknown' as ID;
 		log.note = line.trim();

@@ -256,7 +256,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	cheriberry: {
 		name: "Cheri Berry",
-		shortDesc: "Holder cures itself if it is paralyzed. Single use.",
+		shortDesc: "Holder cures itself if it is paralysed. Single use.",
 	},
 	cherishball: {
 		name: "Cherish Ball",
@@ -342,7 +342,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	covertcloak: {
 		name: "Covert Cloak",
-		desc: "The holder is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyze, sleep, freeze, burn, poison, confuse, cause the holder to flinch, cause the holder's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if the holder is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against the holder.",
+		desc: "The holder is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyse, sleep, freeze, burn, poison, confuse, cause the holder to flinch, cause the holder's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if the holder is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against the holder.",
 		shortDesc: "Holder is not affected by the secondary effect of another Pokemon's attack.",
 	},
 	crabominite: {
@@ -1394,7 +1394,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	ovalstone: {
 		name: "Oval Stone",
-		shortDesc: "Evolves Happiny into Chansey when held and leveled up during the day.",
+		shortDesc: "Evolves Happiny into Chansey when held and levelled up during the day.",
 	},
 	pamtreberry: {
 		name: "Pamtre Berry",
@@ -1608,12 +1608,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	razorclaw: {
 		name: "Razor Claw",
-		desc: "Holder's critical hit ratio is raised by 1 stage. Evolves Sneasel into Weavile when held and leveled up during the night.",
+		desc: "Holder's critical hit ratio is raised by 1 stage. Evolves Sneasel into Weavile when held and levelled up during the night.",
 		shortDesc: "Holder's critical hit ratio is raised by 1 stage.",
 	},
 	razorfang: {
 		name: "Razor Fang",
-		desc: "Holder's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch. Evolves Gligar into Gliscor when held and leveled up during the night.",
+		desc: "Holder's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch. Evolves Gligar into Gliscor when held and levelled up during the night.",
 		shortDesc: "Holder's attacks without a chance to flinch gain a 10% chance to flinch.",
 	},
 	razzberry: {
@@ -2607,7 +2607,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	przcureberry: {
 		name: "PRZ Cure Berry",
-		shortDesc: "(Gen 2) Holder cures itself if it is paralyzed. Single use.",
+		shortDesc: "(Gen 2) Holder cures itself if it is paralysed. Single use.",
 	},
 	psncureberry: {
 		name: "PSN Cure Berry",

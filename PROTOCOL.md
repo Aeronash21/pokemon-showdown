@@ -111,7 +111,7 @@ Server-to-client message types
 `USER` = a user, the first character being their rank (users with no rank are
 represented by a space), and the rest of the string being their username.
 
-### Room initialization
+### Room initialisation
 
 `|init|ROOMTYPE`
 
@@ -139,7 +139,7 @@ represented by a space), and the rest of the string being their username.
 
 `|html|HTML`
 
-> We received an HTML message, which should be sanitized and displayed
+> We received an HTML message, which should be sanitised and displayed
 > directly in the room's log.
 
 `|uhtml|NAME|HTML`
@@ -204,7 +204,7 @@ represented by a space), and the rest of the string being their username.
 > adjusted and reported in the local time in the case of a discrepancy.
 >
 > The exact fate of this command is uncertain - it may or may not be
-> replaced with a more generalized way to transmit timestamps at some point.
+> replaced with a more generalised way to transmit timestamps at some point.
 
 `|battle|ROOMID|USER1|USER2` or `|b|ROOMID|USER1|USER2`
 
@@ -465,7 +465,7 @@ Teams are in [packed format](./sim/TEAMS.md#packed-format). `TEAM` can also be
 Invalid teams will send a `|popup|` with validation errors, and the `/accept`
 or `/challenge` command won't take effect.
 
-If the challenge is accepted, you will receive a room initialization message.
+If the challenge is accepted, you will receive a room initialisation message.
 
 ### Starting battles through laddering
 

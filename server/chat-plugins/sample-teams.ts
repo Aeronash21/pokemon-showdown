@@ -163,7 +163,7 @@ export const SampleTeams = new class SampleTeams {
 	 * @param formatid
 	 * @param teamName
 	 * @param team - Can be a team in the packed, JSON, or exported format
-	 * @param category - Category the team will go in, defaults to uncategorized
+	 * @param category - Category the team will go in, defaults to uncategorised
 	 */
 	addTeam(user: User, formatid: string, teamName: string, team: string, category = "uncategorized") {
 		formatid = this.sanitizeFormat(formatid);

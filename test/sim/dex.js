@@ -144,7 +144,7 @@ describe('DexText#get', () => {
 		assert.deepEqual(Dex.loadTextData('en-afd').Moves.tackle, Dex.loadTextData('en').Moves.tackle);
 	});
 
-	it(`should allow localized text files to be omitted`, () => {
+	it(`should allow localised text files to be omitted`, () => {
 		const afd = Dex.loadTextData('en-afd');
 		const english = Dex.loadTextData('en');
 		const rawAfdDefault = Dex.loadTextFile('en-afd/default', 'DefaultText');
@@ -174,8 +174,8 @@ describe('DexText#get', () => {
 		const text = dex.text.get(ability, 'ja');
 		assert.deepEqual(text, {
 			name: 'Chaos Saliva',
-			desc: "Contact moves have a 20% chance to paralyze and a 20% chance to confuse.",
-			shortDesc: "Contact moves have a 20% chance to paralyze and a 20% chance to confuse.",
+			desc: "Contact moves have a 20% chance to paralyse and a 20% chance to confuse.",
+			shortDesc: "Contact moves have a 20% chance to paralyse and a 20% chance to confuse.",
 		});
 	});
 });

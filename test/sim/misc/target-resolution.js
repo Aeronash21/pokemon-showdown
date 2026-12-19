@@ -358,7 +358,7 @@ describe('Target Resolution', () => {
 	});
 
 	it(`should cause Rollout to target the same slot after being called as a submove`, () => {
-		// hardcoded RNG seed to show the erroneous targeting behavior
+		// hardcoded RNG seed to show the erroneous targeting behaviour
 		battle = common.createBattle({ gameType: 'doubles', seed: [1, 2, 3, 4] }, [[
 			{ species: 'shuckle', ability: 'compoundeyes', moves: ['copycat'] },
 			{ species: 'foongus', item: 'laggingtail', moves: ['spore'] },

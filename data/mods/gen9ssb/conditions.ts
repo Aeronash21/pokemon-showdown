@@ -80,7 +80,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 	},
 	IMPORTANT: Obtain the username from getName
 	*/
-	// Please keep statuses organized alphabetically based on staff member name!
+	// Please keep statuses organised alphabetically based on staff member name!
 	aegii: {
 		noCopy: true,
 		onStart() {
@@ -123,7 +123,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 			this.add(`c:|${getName('Aethernum')}|We are the Shadow Garden, and your time has come. Prepare yourself`);
 		},
 		onSwitchOut() {
-			this.add(`c:|${getName('Aethernum')}|Better play the side character for now, i'll wait a more favorable opportunity`);
+			this.add(`c:|${getName('Aethernum')}|Better play the side character for now, i'll wait a more favourable opportunity`);
 		},
 		onFaint() {
 			this.add(`c:|${getName('Aethernum')}|There are important things that i have to attend, i don't have any more time for you`);
@@ -387,7 +387,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 	audiino: {
 		noCopy: true,
 		onStart() {
-			this.add(`c:|${getName('Audiino')}|anyone up for othello, scrabble, connect 4, splendor, codenames, catan, actually that's a long enough list already so don't actually take me up on all of those simultaneously`);
+			this.add(`c:|${getName('Audiino')}|anyone up for othello, scrabble, connect 4, splendour, codenames, catan, actually that's a long enough list already so don't actually take me up on all of those simultaneously`);
 		},
 		onSwitchOut() {
 			this.add(`c:|${getName('Audiino')}|im only thinking, ill be back...`);
@@ -1072,7 +1072,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 			this.add(`c:|${getName('HoeenHero')}|TODO think of a switch out message later.`);
 		},
 		onFaint() {
-			this.add(`c:|${getName('HoeenHero')}|I should of reprogrammed the RNG to be in my favor too...`);
+			this.add(`c:|${getName('HoeenHero')}|I should of reprogrammed the RNG to be in my favour too...`);
 		},
 	},
 	hsy: {
@@ -2715,7 +2715,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 			this.add(`c:|${getName('WarriorGallade')}|a wig flew, and now i must bid you adieu. farewell my berries accrued, for this is the end of my etude.`);
 		},
 		onSourceAfterFaint() {
-			this.add(`c:|${getName('WarriorGallade')}|Triumphant through trouncing tough, tenacious threats today, though testing 212 takeovers tarry. Theorizing these techniques tends to torrid, terribly tiresome tabulations, therefore torrential tactics traverse thorough thoughts.`);
+			this.add(`c:|${getName('WarriorGallade')}|Triumphant through trouncing tough, tenacious threats today, though testing 212 takeovers tarry. Theorising these techniques tends to torrid, terribly tiresome tabulations, therefore torrential tactics traverse thorough thoughts.`);
 		},
 		innateName: "Nutrient Boost",
 		shortDesc: "Gluttony + Thick Fat + Neuroforce + +1 Def/Sp. Def boost.",

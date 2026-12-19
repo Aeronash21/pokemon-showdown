@@ -168,7 +168,7 @@ describe('XY/ORAS Curse targeting when becoming Ghost the same turn', () => {
 
 		assert.notEqual(curseUser.hp, curseUser.maxhp); // Curse user cut its HP down
 		if (curseUser.position === 0) {
-			// Expected behavior
+			// Expected behaviour
 			assert.equal(cursePartner.hp, cursePartner.maxhp); // Partner unaffected by Curse
 			assert(foeHP[0] !== p2active[0].maxhp || foeHP[1] !== p2active[1].maxhp); // Foe afflicted by Curse
 		} else {

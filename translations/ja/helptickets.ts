@@ -21,10 +21,10 @@ export const translations: TranslationCatalog = {
 	"If a user has an inappropriate name, click the button below and a global staff member will take a look.": "ユーザー名が不適切な場合は、下のボタンをクリックすると、グローバルスタッフが対応します。",
 	"If a user has inappropriate Pokemon nicknames, click the button below and a global staff member will take a look.": "ポケモンのニックネームが不適切な場合は、下のボタンをクリックすると、グローバルスタッフが対応します。",
 	"What would you like to appeal?": "何を控訴したいですか?",
-	"Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "Permalockは通常、長期間にわたって繰り返し行われる不良行為に対して行われるもので、1回の重大な違反行為に対して行われることは稀です。Permalockを不服する場合は、このことを念頭に置いてください。",
+	"Permalocks are usually for repeated incidents of poor behaviour over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "Permalockは通常、長期間にわたって繰り返し行われる不良行為に対して行われるもので、1回の重大な違反行為に対して行われることは稀です。Permalockを不服する場合は、このことを念頭に置いてください。",
 	"Please visit the <a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a> page to appeal your permalock.": "Permalockの異議申し立てについては、<a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a> のページで行ってください。",
 	"If you want to appeal your lock or namelock, click the button below and a global staff member will be with you shortly.": "lockやnamelockを不服とする場合は、下のボタンをクリックすると、グローバルスタッフがすぐに対応します。",
-	"If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.": "見覚えのない名前でlockまたはnamelockされている場合は、下のボタンをクリックして、グローバルスタッフまでご連絡ください。",
+	"If you are locked or namelocked under a name you don't recognise, click the button below to call a global staff member so we can check.": "見覚えのない名前でlockまたはnamelockされている場合は、下のボタンをクリックして、グローバルスタッフまでご連絡ください。",
 	"We automatically lock proxies and VPNs to prevent evasion of punishments and other attacks on our server. To get unlocked, you need to disable your proxy or VPN.": "罰則逃れやサーバーへの攻撃を防ぐため、プロキシやVPNを自動的にロックしています。ロックを解除するためには、プロキシやVPNを無効化する必要があります。",
 	"Do you have an autoconfirmed account? An account is autoconfirmed when it has won at least one rated battle and has been registered for one week or longer.": "autoconfirmed(ac、自動承認)されたアカウントを持っていますか？レーティングバトルに1勝以上し、登録から1週間以上経過したアカウントは、自動承認されます。",
 	"Login to your autoconfirmed account by using the <code>/nick</code> command in any chatroom, and the semilock will automatically be removed. Afterwards, you can use the <code>/nick</code> command to switch back to your current username without being semilocked again.": "チャットルームで<code>/nick</code>コマンドを使用してautoconfirmedのアカウントにログインすると、セミロックが自動的に解除されます。その後<code>/nick</code>コマンドを使用して、再度セミロックされることなく現在のユーザー名に戻すことができます。",
@@ -55,7 +55,7 @@ export const translations: TranslationCatalog = {
 	"I want to appeal a punishment": "罰則を控訴したい",
 	"I want to appeal my permalock": "Permalockを控訴したい",
 	"I want to appeal my lock": "lockを控訴したい",
-	"I'm locked because I have the same IP as someone I don't recognize": "他の知らないユーザーと同じIPのためロックされている",
+	"I'm locked because I have the same IP as someone I don't recognise": "他の知らないユーザーと同じIPのためロックされている",
 	"I can't talk in chat because of my ISP": "プロパイダーの影響でチャットで発言できない",
 	"I'm locked because of a proxy or VPN": "VPNを使用しているためロックされています",
 	"Yes, I have an autoconfirmed account": "はい。自動承認されたアカウントを持っています",
@@ -151,7 +151,7 @@ export const translations: TranslationCatalog = {
 	"{TARGET} does not have a ticket.": "{TARGET}はチケットを作成していません。",
 	"You deleted {TARGET}'s ticket.": "{TARGET}のチケットを削除しました。",
 
-	"Hi! All global staff members are busy right now and we apologize for the delay. ": "こんにちは。グローバルスタッフ一同、ただいま多忙のため、対応が遅れることをお詫び申し上げます。",
+	"Hi! All global staff members are busy right now and we apologise for the delay. ": "こんにちは。グローバルスタッフ一同、ただいま多忙のため、対応が遅れることをお詫び申し上げます。",
 	"Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.": "報告したユーザーとあなたとの間のPMを確認する許可をスタッフに与えていることを確認してください。また、報告する相手との戦闘のリプレイなど、関連するものを提供することもできます。",
 	'Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.': 'バトルのリプレイを保存して、この欄にリンクを貼っていただければ、バトルが終了しても嫌がらせを見ることができますので、ご協力のほどよろしくお願いします。バトル終了後に"Upload and share replay"と書かれたボタンをクリックすると、リプレイを保存することができます。',
 	"Make sure you have provided the correct username, and if its meaning or why it is offensive is not obvious, please explain why it should not be allowed.": "正しいユーザー名を入力したことを確認し、その意味や不快な理由が明確でない場合は、許可すべきでない理由を説明してください。",
@@ -170,7 +170,7 @@ export const translations: TranslationCatalog = {
 	"Queued Tickets": null, // NEEDS TRANSLATION
 	" (Have you looked at https://{ROOT}/pages/proxyhelp?)": null, // NEEDS TRANSLATION
 	"Someone is hacking or cheating in my battle": null, // NEEDS TRANSLATION
-	"I'm locked because I have the same IP as someone I don't recognize.": null, // NEEDS TRANSLATION
+	"I'm locked because I have the same IP as someone I don't recognise.": null, // NEEDS TRANSLATION
 	"I'm locked because someone in my home was punished.": null, // NEEDS TRANSLATION
 	"I'm locked because someone misused my device or account.": null, // NEEDS TRANSLATION
 	"I am using mobile data.": null, // NEEDS TRANSLATION

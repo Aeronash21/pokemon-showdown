@@ -711,7 +711,7 @@ export class DexFormats {
 	}
 
 	/**
-	 * Returns a sanitized format ID if valid, or throws if invalid.
+	 * Returns a sanitised format ID if valid, or throws if invalid.
 	 */
 	validate(name: string) {
 		const [formatName, customRulesString] = name.split('@@@', 2);
@@ -871,7 +871,7 @@ export class DexFormats {
 					const complexBan: ComplexBan = ruleSpec.slice(1) as ComplexBan;
 					ruleTable.addComplexBan(complexBan[0], complexBan[1], complexBan[2], complexBan[3]);
 				} else {
-					throw new Error(`Unrecognized rule spec ${ruleSpec}`);
+					throw new Error(`Unrecognised rule spec ${ruleSpec}`);
 				}
 				continue;
 			}
@@ -1174,7 +1174,7 @@ export class DexFormats {
 				}
 				continue;
 			default:
-				throw new Error(`Unrecognized match type.`);
+				throw new Error(`Unrecognised match type.`);
 			}
 			if (table.hasOwnProperty(id)) {
 				if (matchType === 'pokemon') {

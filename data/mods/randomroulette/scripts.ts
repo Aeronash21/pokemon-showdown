@@ -54,7 +54,7 @@ export const Scripts: ModdedBattleScriptsData = {
 
 		// Everything below is copied from sim/battle.ts
 
-		// Deserialized games should use restart()
+		// Deserialised games should use restart()
 		if (this.deserialized) return;
 		// need all players to start
 		if (!this.sides.every(side => !!side)) throw new Error(`Missing sides: ${this.sides}`);

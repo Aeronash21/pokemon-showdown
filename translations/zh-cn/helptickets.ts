@@ -21,10 +21,10 @@ export const translations: TranslationCatalog = {
 	"If a user has an inappropriate name, click the button below and a global staff member will take a look.": "如果有个玩家有违规的用户名，点击这个按钮就可以叫全服管理来查看。",
 	"If a user has inappropriate Pokemon nicknames, click the button below and a global staff member will take a look.": "如果有个玩家给他的宝可梦取了违禁的昵称，点击这个按钮就可以叫全服管理来查看。",
 	"What would you like to appeal?": "你想申诉什么？",
-	"Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "永久锁定通常是因为在一段时间内有多次不良行为而很少是因为一次严重违规，请记住。",
+	"Permalocks are usually for repeated incidents of poor behaviour over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.": "永久锁定通常是因为在一段时间内有多次不良行为而很少是因为一次严重违规，请记住。",
 	"Please visit the <a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a> page to appeal your permalock.": "请前往<a href=\"https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/\">Discipline Appeals</a>来申诉你的永久锁定。",
 	"If you want to appeal your lock or namelock, click the button below and a global staff member will be with you shortly.": "如果你想申请解除对你账号的锁定或者用户名锁定，按这个按钮，然后全服管理很快就会来了。",
-	"If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.": "如果你在一个不认识的名下被锁定或者用户名锁定，按下这个按钮来叫全服管理，这样我们就可以来检查一下。",
+	"If you are locked or namelocked under a name you don't recognise, click the button below to call a global staff member so we can check.": "如果你在一个不认识的名下被锁定或者用户名锁定，按下这个按钮来叫全服管理，这样我们就可以来检查一下。",
 	"We automatically lock proxies and VPNs to prevent evasion of punishments and other attacks on our server. To get unlocked, you need to disable your proxy or VPN.": "为了防止有人逃避惩罚或者攻击我们的服务器，我们会自动锁定使用代理或者VPN的账号，关掉你的代理或者VPN就可以不被锁定。",
 	"Do you have an autoconfirmed account? An account is autoconfirmed when it has won at least one rated battle and has been registered for one week or longer.": "你有被确认的账号吗？一个账号在注册一个星期后且至少打赢过一场计分比赛就会被视为受信任的账号。",
 	"Login to your autoconfirmed account by using the <code>/nick</code> command in any chatroom, and the semilock will automatically be removed. Afterwards, you can use the <code>/nick</code> command to switch back to your current username without being semilocked again.": "通过<code>/nick</code>来登录一个在任何房间都受信任的账号，你的半锁定状态就会消失。此后，你可以使用<code>/nick</code>来更改你的用户名而不陷入半锁定状态。",
@@ -55,7 +55,7 @@ export const translations: TranslationCatalog = {
 	"I want to appeal a punishment": "我想要申请解除惩罚",
 	"I want to appeal my permalock": "我想要申请解除永久锁定",
 	"I want to appeal my lock": "我想要申请解除锁定",
-	"I'm locked because I have the same IP as someone I don't recognize": "我因为用了和别人一样的IP被锁定了，但我并不认识那个人。",
+	"I'm locked because I have the same IP as someone I don't recognise": "我因为用了和别人一样的IP被锁定了，但我并不认识那个人。",
 	"I can't talk in chat because of my ISP": "我不能在房间里说话，因为我有网络代理",
 	"I'm locked because of a proxy or VPN": "因为我开了代理或是VPN，我被锁定了",
 	"Yes, I have an autoconfirmed account": "是的，我有被确认的账号",
@@ -151,7 +151,7 @@ export const translations: TranslationCatalog = {
 	"{TARGET} does not have a ticket.": "{TARGET}没有请求。",
 	"You deleted {TARGET}'s ticket.": "你删掉了{TARGET}的请求。",
 
-	"Hi! All global staff members are busy right now and we apologize for the delay. ": null,
+	"Hi! All global staff members are busy right now and we apologise for the delay. ": null,
 	"Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.": null,
 	'Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.': null,
 	"Make sure you have provided the correct username, and if its meaning or why it is offensive is not obvious, please explain why it should not be allowed.": null,
@@ -170,7 +170,7 @@ export const translations: TranslationCatalog = {
 	"Queued Tickets": null, // NEEDS TRANSLATION
 	" (Have you looked at https://{ROOT}/pages/proxyhelp?)": null, // NEEDS TRANSLATION
 	"Someone is hacking or cheating in my battle": null, // NEEDS TRANSLATION
-	"I'm locked because I have the same IP as someone I don't recognize.": null, // NEEDS TRANSLATION
+	"I'm locked because I have the same IP as someone I don't recognise.": null, // NEEDS TRANSLATION
 	"I'm locked because someone in my home was punished.": null, // NEEDS TRANSLATION
 	"I'm locked because someone misused my device or account.": null, // NEEDS TRANSLATION
 	"I am using mobile data.": null, // NEEDS TRANSLATION

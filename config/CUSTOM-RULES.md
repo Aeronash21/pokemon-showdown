@@ -212,7 +212,7 @@ Instead of a banlist, you can have a list of allowed things:
 Legality rules
 --------------
 
-Custom rules can have more complicated behavior. They can also include other rules.
+Custom rules can have more complicated behaviour. They can also include other rules.
 
 ### Obtainability rules
 
@@ -274,7 +274,7 @@ Custom rules can have more complicated behavior. They can also include other rul
 
 `Accuracy Moves Clause` - ban moves that have a chance to lower the target's accuracy when used
 
-`Same Color Clause` - force all Pokémon on a team to share a Pokédex color with one another
+`Same Color Clause` - force all Pokémon on a team to share a Pokédex colour with one another
 
 `Same Letter Clause` - force all Pokémon on a team to have their species names start with the same English letter
 

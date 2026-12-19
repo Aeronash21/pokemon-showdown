@@ -173,7 +173,7 @@ export const commands: Chat.ChatCommands = {
 		}
 
 		if (Repeats.hasRepeat(room, id)) {
-			throw new Chat.ErrorMessage(this.TL`The phrase labeled with "${id}" is already being repeated in this room.`);
+			throw new Chat.ErrorMessage(this.TL`The phrase labelled with "${id}" is already being repeated in this room.`);
 		}
 
 		if (isHTML) this.checkHTML(phrase);
@@ -190,8 +190,8 @@ export const commands: Chat.ChatCommands = {
 		this.modlog('REPEATPHRASE', null, `every ${interval} ${isByMessages ? `chat messages` : `minute`}${Chat.plural(interval)}: "${phrase.replace(/\n/g, ' ')}"`);
 		this.privateModAction(
 			isByMessages ?
-				room.TL`${user.name} set the phrase labeled with "${id}" to be repeated every ${interval} chat message(s).` :
-				room.TL`${user.name} set the phrase labeled with "${id}" to be repeated every ${interval} minute(s).`
+				room.TL`${user.name} set the phrase labelled with "${id}" to be repeated every ${interval} chat message(s).` :
+				room.TL`${user.name} set the phrase labelled with "${id}" to be repeated every ${interval} minute(s).`
 		);
 	},
 	repeathelp() {
@@ -261,13 +261,13 @@ export const commands: Chat.ChatCommands = {
 		}
 
 		if (!Repeats.hasRepeat(room, id)) {
-			throw new Chat.ErrorMessage(this.TL`The phrase labeled with "${id}" is not being repeated in this room.`);
+			throw new Chat.ErrorMessage(this.TL`The phrase labelled with "${id}" is not being repeated in this room.`);
 		}
 
 		Repeats.removeRepeat(room, id);
 
 		this.modlog('REMOVE REPEATPHRASE', null, `"${id}"`);
-		this.privateModAction(room.TL`${user.name} removed the repeated phrase labeled with "${id}".`);
+		this.privateModAction(room.TL`${user.name} removed the repeated phrase labelled with "${id}".`);
 		this.refreshPage(`repeats-${room.roomid}`);
 	},
 

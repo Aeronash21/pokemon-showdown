@@ -3931,7 +3931,7 @@ export const PokedexText: { [id: IDEntry]: SpeciesText } = {
 	},
 	magearnaoriginalmega: {
 		name: "Magearna-Original-Mega",
-		forme: "Mega Magearna (Original Color)",
+		forme: "Mega Magearna (Original Colour)",
 	},
 	magearnaoriginal: {
 		name: "Magearna-Original",

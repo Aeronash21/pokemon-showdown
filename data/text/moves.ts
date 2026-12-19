@@ -274,7 +274,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		end: "  {POKEMON} got over its infatuation!",
 		endFromItem: "  {POKEMON} cured its infatuation using its {ITEM}!",
 		activate: "  {POKEMON} is in love with {TARGET}!",
-		cant: "{POKEMON} is immobilized by love!",
+		cant: "{POKEMON} is immobilised by love!",
 	},
 	aurasphere: {
 		name: "Aura Sphere",
@@ -445,12 +445,12 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	bellydrum: {
 		name: "Belly Drum",
 		desc: "Raises the user's Attack by 12 stages in exchange for the user losing 1/2 of its maximum HP, rounded down. Fails if the user would faint or if its Attack stat stage is 6.",
-		shortDesc: "User loses 50% max HP. Maximizes Attack.",
+		shortDesc: "User loses 50% max HP. Maximises Attack.",
 		gen2: {
 			desc: "The user loses 1/2 of its maximum HP, rounded down, unless the user would faint or its Attack stat stage is 6. If the user did not have enough HP, its Attack is raised by 2 stages. Otherwise, while the user's Attack stat stage is less than 6 it is raised by 2, and if its Attack stat before this step was 999 then the stat stage is lowered by 1 and the loop ends.",
 		},
 
-		boost: "  {POKEMON} cut its own HP and maximized its Attack!",
+		boost: "  {POKEMON} cut its own HP and maximised its Attack!",
 	},
 	bestow: {
 		name: "Bestow",
@@ -611,10 +611,10 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	bodyslam: {
 		name: "Body Slam",
-		desc: "Has a 30% chance to paralyze the target. Damage doubles and no accuracy check is done if the target has used Minimize while active.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target. Damage doubles and no accuracy check is done if the target has used Minimize while active.",
+		shortDesc: "30% chance to paralyse the target.",
 		gen5: {
-			desc: "Has a 30% chance to paralyze the target.",
+			desc: "Has a 30% chance to paralyse the target.",
 		},
 	},
 	boltbeak: {
@@ -624,8 +624,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	boltstrike: {
 		name: "Bolt Strike",
-		desc: "Has a 20% chance to paralyze the target.",
-		shortDesc: "20% chance to paralyze the target.",
+		desc: "Has a 20% chance to paralyse the target.",
+		shortDesc: "20% chance to paralyse the target.",
 	},
 	boneclub: {
 		name: "Bone Club",
@@ -667,16 +667,16 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	bounce: {
 		name: "Bounce",
-		desc: "Has a 30% chance to paralyze the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Hurricane, Sky Uppercut, Smack Down, Thousand Arrows, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
-		shortDesc: "Bounces turn 1. Hits turn 2. 30% paralyze.",
+		desc: "Has a 30% chance to paralyse the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Hurricane, Sky Uppercut, Smack Down, Thousand Arrows, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
+		shortDesc: "Bounces turn 1. Hits turn 2. 30% paralyse.",
 		gen5: {
-			desc: "Has a 30% chance to paralyze the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Hurricane, Sky Uppercut, Smack Down, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
+			desc: "Has a 30% chance to paralyse the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Hurricane, Sky Uppercut, Smack Down, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
 		},
 		gen4: {
-			desc: "Has a 30% chance to paralyze the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Sky Uppercut, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
+			desc: "Has a 30% chance to paralyse the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Sky Uppercut, Thunder, and Twister, and Gust and Twister have doubled power when used against it. If the user is holding a Power Herb, the move completes in one turn.",
 		},
 		gen3: {
-			desc: "Has a 30% chance to paralyze the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Sky Uppercut, Thunder, and Twister, and Gust and Twister have doubled power when used against it.",
+			desc: "Has a 30% chance to paralyse the target. This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Sky Uppercut, Thunder, and Twister, and Gust and Twister have doubled power when used against it.",
 		},
 
 		prepare: "{POKEMON} sprang up!",
@@ -823,8 +823,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	buzzybuzz: {
 		name: "Buzzy Buzz",
-		desc: "Has a 100% chance to paralyze the foe.",
-		shortDesc: "100% chance to paralyze the foe.",
+		desc: "Has a 100% chance to paralyse the foe.",
+		shortDesc: "100% chance to paralyse the foe.",
 	},
 	calmmind: {
 		name: "Calm Mind",
@@ -1004,8 +1004,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	combattorque: {
 		name: "Combat Torque",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	cometpunch: {
 		name: "Comet Punch",
@@ -1400,18 +1400,18 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Earthquake, Fissure, and Magnitude, the user is unaffected by weather, and Earthquake and Magnitude have doubled power when used against the user.",
 		},
 		gen1: {
-			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Bide, Swift, and Transform. If the user is fully paralyzed on the second turn, it continues avoiding attacks until it switches out or successfully executes the second turn of this move or Fly.",
+			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Bide, Swift, and Transform. If the user is fully paralysed on the second turn, it continues avoiding attacks until it switches out or successfully executes the second turn of this move or Fly.",
 		},
 
 		prepare: "{POKEMON} burrowed its way under the ground!",
 	},
 	direclaw: {
 		name: "Dire Claw",
-		desc: "Has a 50% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
-		shortDesc: "50% chance to sleep, poison, or paralyze target.",
+		desc: "Has a 50% chance to cause the target to either fall asleep, become poisoned, or become paralysed.",
+		shortDesc: "50% chance to sleep, poison, or paralyse target.",
 		champions: {
-			desc: "Has a 30% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
-			shortDesc: "30% chance to sleep, poison, or paralyze target.",
+			desc: "Has a 30% chance to cause the target to either fall asleep, become poisoned, or become paralysed.",
+			shortDesc: "30% chance to sleep, poison, or paralyse target.",
 		},
 	},
 	disable: {
@@ -1452,8 +1452,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	discharge: {
 		name: "Discharge",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze adjacent Pokemon.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse adjacent Pokemon.",
 	},
 	dive: {
 		name: "Dive",
@@ -1576,8 +1576,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	dragonbreath: {
 		name: "Dragon Breath",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	dragoncheer: {
 		name: "Dragon Cheer",
@@ -1933,10 +1933,10 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	facade: {
 		name: "Facade",
-		desc: "Power doubles if the user is burned, paralyzed, or poisoned. The physical damage halving effect from the user's burn is ignored.",
+		desc: "Power doubles if the user is burned, paralysed, or poisoned. The physical damage halving effect from the user's burn is ignored.",
 		shortDesc: "Power doubles if user is burn/poison/paralyzed.",
 		gen5: {
-			desc: "Power doubles if the user is burned, paralyzed, or poisoned.",
+			desc: "Power doubles if the user is burned, paralysed, or poisoned.",
 		},
 	},
 	fairylock: {
@@ -2248,7 +2248,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Gust, Thunder, Twister, and Whirlwind, and Gust and Twister have doubled power when used against it.",
 		},
 		gen1: {
-			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Bide, Swift, and Transform. If the user is fully paralyzed on the second turn, it continues avoiding attacks until it switches out or successfully executes the second turn of this move or Dig.",
+			desc: "This attack charges on the first turn and executes on the second. On the first turn, the user avoids all attacks other than Bide, Swift, and Transform. If the user is fully paralysed on the second turn, it continues avoiding attacks until it switches out or successfully executes the second turn of this move or Dig.",
 		},
 
 		prepare: "{POKEMON} flew up high!",
@@ -2310,8 +2310,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	forcepalm: {
 		name: "Force Palm",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	foresight: {
 		name: "Foresight",
@@ -2350,8 +2350,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	freezeshock: {
 		name: "Freeze Shock",
-		desc: "Has a 30% chance to paralyze the target. This attack charges on the first turn and executes on the second. If the user is holding a Power Herb, the move completes in one turn.",
-		shortDesc: "Charges turn 1. Hits turn 2. 30% paralyze.",
+		desc: "Has a 30% chance to paralyse the target. This attack charges on the first turn and executes on the second. If the user is holding a Power Herb, the move completes in one turn.",
+		shortDesc: "Charges turn 1. Hits turn 2. 30% paralyse.",
 
 		prepare: "  {POKEMON} became cloaked in a freezing light!",
 	},
@@ -2522,13 +2522,13 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	glare: {
 		name: "Glare",
-		desc: "Paralyzes the target.",
-		shortDesc: "Paralyzes the target.",
+		desc: "Paralyses the target.",
+		shortDesc: "Paralyses the target.",
 		gen3: {
-			desc: "Paralyzes the target. This move does not ignore type immunity.",
+			desc: "Paralyses the target. This move does not ignore type immunity.",
 		},
 		gen1: {
-			desc: "Paralyzes the target.",
+			desc: "Paralyses the target.",
 		},
 	},
 	glitzyglow: {
@@ -2538,7 +2538,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxbefuddle: {
 		name: "G-Max Befuddle",
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either falls asleep, becomes poisoned, or becomes paralyzed, even if they have a substitute.",
+		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either falls asleep, becomes poisoned, or becomes paralysed, even if they have a substitute.",
 		shortDesc: "Base move affects power. Foes: slp or psn or par.",
 	},
 	gmaxcannonade: {
@@ -2669,7 +2669,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxstunshock: {
 		name: "G-Max Stun Shock",
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either becomes poisoned or paralyzed, even if they have a substitute.",
+		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either becomes poisoned or paralysed, even if they have a substitute.",
 		shortDesc: "Base move affects power. Foes: psn or par.",
 	},
 	gmaxsweetness: {
@@ -2705,8 +2705,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxvoltcrash: {
 		name: "G-Max Volt Crash",
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side becomes paralyzed, even if they have a substitute.",
-		shortDesc: "Base move affects power. Foes: paralyzed.",
+		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side becomes paralysed, even if they have a substitute.",
+		shortDesc: "Base move affects power. Foes: paralysed.",
 	},
 	gmaxwildfire: {
 		name: "G-Max Wildfire",
@@ -3649,8 +3649,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	lick: {
 		name: "Lick",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	lifedew: {
 		name: "Life Dew",
@@ -4538,8 +4538,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	nuzzle: {
 		name: "Nuzzle",
-		desc: "Has a 100% chance to paralyze the target.",
-		shortDesc: "100% chance to paralyze the target.",
+		desc: "Has a 100% chance to paralyse the target.",
+		shortDesc: "100% chance to paralyse the target.",
 	},
 	oblivionwing: {
 		name: "Oblivion Wing",
@@ -5294,7 +5294,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	refresh: {
 		name: "Refresh",
-		desc: "The user cures its burn, poison, or paralysis. Fails if the user is not burned, poisoned, or paralyzed.",
+		desc: "The user cures its burn, poison, or paralysis. Fails if the user is not burned, poisoned, or paralysed.",
 		shortDesc: "User cures its burn, poison, or paralysis.",
 	},
 	relicsong: {
@@ -6033,14 +6033,14 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	smellingsalts: {
 		name: "Smelling Salts",
-		desc: "Power doubles if the target is paralyzed. If the user has not fainted, the target is cured of paralysis.",
-		shortDesc: "Power doubles if target is paralyzed, and cures it.",
+		desc: "Power doubles if the target is paralysed. If the user has not fainted, the target is cured of paralysis.",
+		shortDesc: "Power doubles if target is paralysed, and cures it.",
 		gen4: {
-			desc: "Power doubles if the target is paralyzed. If this move is successful, the target is cured of paralysis.",
+			desc: "Power doubles if the target is paralysed. If this move is successful, the target is cured of paralysis.",
 		},
 		gen3: {
-			desc: "Damage doubles if the target is paralyzed. If this move is successful, the target is cured of paralysis.",
-			shortDesc: "Damage doubles if target is paralyzed; cures it.",
+			desc: "Damage doubles if the target is paralysed. If this move is successful, the target is cured of paralysis.",
+			shortDesc: "Damage doubles if target is paralysed; cures it.",
 		},
 	},
 	smog: {
@@ -6180,8 +6180,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	spark: {
 		name: "Spark",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	sparklingaria: {
 		name: "Sparkling Aria",
@@ -6337,8 +6337,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	splishysplash: {
 		name: "Splishy Splash",
-		desc: "Has a 30% chance to paralyze the target.",
-		shortDesc: "30% chance to paralyze the target.",
+		desc: "Has a 30% chance to paralyse the target.",
+		shortDesc: "30% chance to paralyse the target.",
 	},
 	spore: {
 		name: "Spore",
@@ -6428,8 +6428,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	stokedsparksurfer: {
 		name: "Stoked Sparksurfer",
-		desc: "Has a 100% chance to paralyze the target.",
-		shortDesc: "100% chance to paralyze the target.",
+		desc: "Has a 100% chance to paralyse the target.",
+		shortDesc: "100% chance to paralyse the target.",
 	},
 	stomp: {
 		name: "Stomp",
@@ -6540,13 +6540,13 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	stunspore: {
 		name: "Stun Spore",
-		desc: "Paralyzes the target.",
-		shortDesc: "Paralyzes the target.",
+		desc: "Paralyses the target.",
+		shortDesc: "Paralyses the target.",
 		gen3: {
-			desc: "Paralyzes the target. This move does not ignore type immunity.",
+			desc: "Paralyses the target. This move does not ignore type immunity.",
 		},
 		gen1: {
-			desc: "Paralyzes the target.",
+			desc: "Paralyses the target.",
 		},
 	},
 	submission: {
@@ -7014,29 +7014,29 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	thunder: {
 		name: "Thunder",
-		desc: "Has a 30% chance to paralyze the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Heavy Rain or Rain, this move does not check accuracy. If the weather is Intense Sun or Sun, this move's accuracy is 50%. If this move is used against a Pokemon holding Utility Umbrella, this move's accuracy remains at 70%.",
-		shortDesc: "30% chance to paralyze. Can't miss in rain.",
+		desc: "Has a 30% chance to paralyse the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Heavy Rain or Rain, this move does not check accuracy. If the weather is Intense Sun or Sun, this move's accuracy is 50%. If this move is used against a Pokemon holding Utility Umbrella, this move's accuracy remains at 70%.",
+		shortDesc: "30% chance to paralyse. Can't miss in rain.",
 		gen7: {
-			desc: "Has a 30% chance to paralyze the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Heavy Rain or Rain, this move does not check accuracy. If the weather is Intense Sun or Sun, this move's accuracy is 50%.",
+			desc: "Has a 30% chance to paralyse the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Heavy Rain or Rain, this move does not check accuracy. If the weather is Intense Sun or Sun, this move's accuracy is 50%.",
 		},
 		gen5: {
-			desc: "Has a 30% chance to paralyze the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
+			desc: "Has a 30% chance to paralyse the target. This move can hit a target using Bounce, Fly, or Sky Drop, or is under the effect of Sky Drop. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
 		},
 		gen4: {
-			desc: "Has a 30% chance to paralyze the target. This move can hit a target using Bounce or Fly. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
+			desc: "Has a 30% chance to paralyse the target. This move can hit a target using Bounce or Fly. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
 		},
 		gen2: {
-			desc: "Has a 30% chance to paralyze the target. This move can hit a target using Fly. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
+			desc: "Has a 30% chance to paralyse the target. This move can hit a target using Fly. If the weather is Rain, this move does not check accuracy. If the weather is Sun, this move's accuracy is 50%.",
 		},
 		gen1: {
-			desc: "Has a 10% chance to paralyze the target.",
-			shortDesc: "10% chance to paralyze the target.",
+			desc: "Has a 10% chance to paralyse the target.",
+			shortDesc: "10% chance to paralyse the target.",
 		},
 	},
 	thunderbolt: {
 		name: "Thunderbolt",
-		desc: "Has a 10% chance to paralyze the target.",
-		shortDesc: "10% chance to paralyze the target.",
+		desc: "Has a 10% chance to paralyse the target.",
+		shortDesc: "10% chance to paralyse the target.",
 	},
 	thundercage: {
 		name: "Thunder Cage",
@@ -7055,8 +7055,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	thunderfang: {
 		name: "Thunder Fang",
-		desc: "Has a 10% chance to paralyze the target and a 10% chance to make it flinch.",
-		shortDesc: "10% chance to paralyze. 10% chance to flinch.",
+		desc: "Has a 10% chance to paralyse the target and a 10% chance to make it flinch.",
+		shortDesc: "10% chance to paralyse. 10% chance to flinch.",
 	},
 	thunderouskick: {
 		name: "Thunderous Kick",
@@ -7065,18 +7065,18 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	thunderpunch: {
 		name: "Thunder Punch",
-		desc: "Has a 10% chance to paralyze the target.",
-		shortDesc: "10% chance to paralyze the target.",
+		desc: "Has a 10% chance to paralyse the target.",
+		shortDesc: "10% chance to paralyse the target.",
 	},
 	thundershock: {
 		name: "Thunder Shock",
-		desc: "Has a 10% chance to paralyze the target.",
-		shortDesc: "10% chance to paralyze the target.",
+		desc: "Has a 10% chance to paralyse the target.",
+		shortDesc: "10% chance to paralyse the target.",
 	},
 	thunderwave: {
 		name: "Thunder Wave",
-		desc: "Paralyzes the target. This move does not ignore type immunity.",
-		shortDesc: "Paralyzes the target.",
+		desc: "Paralyses the target. This move does not ignore type immunity.",
+		shortDesc: "Paralyses the target.",
 	},
 	tickle: {
 		name: "Tickle",
@@ -7167,8 +7167,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	triattack: {
 		name: "Tri Attack",
-		desc: "Has a 20% chance to either burn, freeze, or paralyze the target.",
-		shortDesc: "20% chance to paralyze or burn or freeze target.",
+		desc: "Has a 20% chance to either burn, freeze, or paralyse the target.",
+		shortDesc: "20% chance to paralyse or burn or freeze target.",
 		gen2: {
 			desc: "This move selects burn, freeze, or paralysis at random, and has a 20% chance to inflict the target with that status. If the target is frozen and burn was selected, it thaws out.",
 		},
@@ -7392,11 +7392,11 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	volttackle: {
 		name: "Volt Tackle",
-		desc: "Has a 10% chance to paralyze the target. If the target lost HP, the user takes recoil damage equal to 33% the HP lost by the target, rounded half up, but not less than 1 HP.",
-		shortDesc: "Has 33% recoil. 10% chance to paralyze target.",
+		desc: "Has a 10% chance to paralyse the target. If the target lost HP, the user takes recoil damage equal to 33% the HP lost by the target, rounded half up, but not less than 1 HP.",
+		shortDesc: "Has 33% recoil. 10% chance to paralyse target.",
 		gen4: {
-			desc: "Has a 10% chance to paralyze the target. If the target lost HP, the user takes recoil damage equal to 1/3 the HP lost by the target, rounded down, but not less than 1 HP.",
-			shortDesc: "Has 1/3 recoil. 10% chance to paralyze target.",
+			desc: "Has a 10% chance to paralyse the target. If the target lost HP, the user takes recoil damage equal to 1/3 the HP lost by the target, rounded down, but not less than 1 HP.",
+			shortDesc: "Has 1/3 recoil. 10% chance to paralyse target.",
 		},
 		gen3: {
 			desc: "If the target lost HP, the user takes recoil damage equal to 1/3 the HP lost by the target, rounded down, but not less than 1 HP.",
@@ -7560,8 +7560,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	wildboltstorm: {
 		name: "Wildbolt Storm",
-		desc: "Has a 20% chance to paralyze the target. If the weather is Heavy Rain or Rain, this move does not check accuracy. If this move is used against a Pokemon holding Utility Umbrella, this move's accuracy remains at 80%.",
-		shortDesc: "20% chance to paralyze foe(s). Rain: can't miss.",
+		desc: "Has a 20% chance to paralyse the target. If the weather is Heavy Rain or Rain, this move does not check accuracy. If this move is used against a Pokemon holding Utility Umbrella, this move's accuracy remains at 80%.",
+		shortDesc: "20% chance to paralyse foe(s). Rain: can't miss.",
 	},
 	wildcharge: {
 		name: "Wild Charge",
@@ -7681,8 +7681,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	zapcannon: {
 		name: "Zap Cannon",
-		desc: "Has a 100% chance to paralyze the target.",
-		shortDesc: "100% chance to paralyze the target.",
+		desc: "Has a 100% chance to paralyse the target.",
+		shortDesc: "100% chance to paralyse the target.",
 	},
 	zenheadbutt: {
 		name: "Zen Headbutt",

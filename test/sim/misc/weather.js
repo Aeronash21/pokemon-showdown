@@ -10,7 +10,7 @@ describe('Weather damage calculation', () => {
 		battle.destroy();
 	});
 
-	it('should multiply the damage (not the basePower) in favorable weather', () => {
+	it('should multiply the damage (not the basePower) in favourable weather', () => {
 		battle = common.createBattle([[
 			{ species: 'Ninetales', ability: 'drought', moves: ['incinerate'] },
 		], [
@@ -25,7 +25,7 @@ describe('Weather damage calculation', () => {
 		assert.equal(basePower, move.basePower);
 	});
 
-	it('should reduce the damage (not the basePower) in unfavorable weather', () => {
+	it('should reduce the damage (not the basePower) in unfavourable weather', () => {
 		battle = common.createBattle([[
 			{ species: 'Ninetales', ability: 'drizzle', moves: ['incinerate'] },
 		], [

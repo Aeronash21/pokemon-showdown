@@ -71,7 +71,7 @@ for (const move of moves) {
 			assert.equal(count, 5);
 		});
 
-		it('should reset its Base Power if the Pokemon is immobilized', () => {
+		it('should reset its Base Power if the Pokemon is immobilised', () => {
 			battle = common.createBattle([[
 				{ species: 'Shuckle', ability: 'gluttony', moves: [id] },
 			], [
@@ -86,7 +86,7 @@ for (const move of moves) {
 				count++;
 				if (count === 3) {
 					ebp = 30;
-					return false; // Imitate immobilization from Paralysis, etc.
+					return false; // Imitate immobilisation from Paralysis, etc.
 				}
 			});
 			battle.onEvent('BasePower', battle.format, basePower => {

@@ -18,13 +18,13 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 
 		// turn: "== Phase {NUMBER} ==",
 		// switchIn: "{TRAINER} would have us contend with {FULLNAME}!",
-		// switchInOwn: "{FULLNAME}! Honor demands your presence!",
+		// switchInOwn: "{FULLNAME}! Honour demands your presence!",
 		// switchOut: "{TRAINER} has other plans for {NICKNAME}!",
 		// switchOutOwn: "{NICKNAME}, the time for retreat is upon us!",
 		// drag: "{FULLNAME} was unprepared to join us!",
 		// faint: "{POKEMON}'s service has concluded.",
 		// swap: "{POKEMON} and {TARGET} switched places!",
-		// swapCenter: "{POKEMON} moved to the center!",
+		// swapCenter: "{POKEMON} moved to the centre!",
 
 		// zEffect: "  {POKEMON} isn't holding back anymore!",
 		// move: "{POKEMON} unleashes **{MOVE}**!",
@@ -102,7 +102,7 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 
 		swapBoost: "  {POKEMON} switched stat changes with its target!",
 		swapOffensiveBoost: "  {POKEMON} switched all changes to its Strength and Intelligence with its target!",
-		swapDefensiveBoost: "  {POKEMON} switched all changes to its Armor and Resistance with its target!",
+		swapDefensiveBoost: "  {POKEMON} switched all changes to its Armour and Resistance with its target!",
 		copyBoost: "  {POKEMON} copied {TARGET}'s stat changes!",
 		clearBoost: "  {POKEMON}'s stat changes were removed!",
 		clearBoostFromZEffect: "  {POKEMON} returned its decreased stats to normal using its Z-Power!",

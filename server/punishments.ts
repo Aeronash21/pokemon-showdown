@@ -231,7 +231,7 @@ export const Punishments = new class {
 	readonly sharedIps = new Map<string, string>();
 	/**
 	 * AddressRange:note map. In a separate map so we iterate a massive map a lot less.
-	 * (AddressRange is a bit of a premature optimization, but it saves us a conversion call on some trafficked spots)
+	 * (AddressRange is a bit of a premature optimisation, but it saves us a conversion call on some trafficked spots)
 	 */
 	sharedRanges = new Map<AddressRange, string>();
 	/**
@@ -1662,7 +1662,7 @@ export const Punishments = new class {
 					user.cancelReady();
 					if (!Punishments.userids.getByType(userid, 'BATTLEBAN')) {
 						const appealLink = ticket || (Config.appealurl ? `appeal at: ${Config.appealurl}` : ``);
-						// Prioritize popups for other global punishments
+						// Prioritise popups for other global punishments
 						user.send(
 							`|popup||html|You are banned from battling` +
 							`${punishment.id !== userid ? ` because you have the same IP as banned user: ${punishUserid}` : ''}. ` +

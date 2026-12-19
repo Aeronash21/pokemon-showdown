@@ -34,7 +34,7 @@ describe('Contrary', () => {
 		assert.statStage(contraryMon, 'atk', -1);
 	});
 
-	it('should invert Belly Drum\'s maximizing Attack', () => {
+	it('should invert Belly Drum\'s maximising Attack', () => {
 		battle = common.createBattle([[
 			{ species: "Spinda", ability: 'contrary', moves: ['bellydrum'] },
 		], [

@@ -64,7 +64,7 @@ export class PRNG {
 		} else if (/[0-9]/.test(seed.charAt(0))) {
 			this.rng = new Gen5RNG(seed.split(',').map(Number) as Gen5RNGSeed);
 		} else {
-			throw new Error(`Unrecognized RNG seed ${seed}`);
+			throw new Error(`Unrecognised RNG seed ${seed}`);
 		}
 	}
 	getSeed(): PRNGSeed {

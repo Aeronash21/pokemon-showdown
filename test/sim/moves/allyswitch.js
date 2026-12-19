@@ -27,7 +27,7 @@ describe(`Ally Switch`, () => {
 		assert.species(wynaut, 'Wynaut');
 	});
 
-	it(`should not work if the user is in the center of a Triple Battle`, () => {
+	it(`should not work if the user is in the centre of a Triple Battle`, () => {
 		battle = common.gen(6).createBattle({ gameType: 'triples' }, [[
 			{ species: 'Primeape', moves: ['sleeptalk'] },
 			{ species: 'Wynaut', moves: ['allyswitch'] },

@@ -781,7 +781,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 65,
 		accuracy: 100,
 		pp: 10,
-		shortDesc: "30% par. chance, 2x power on paralyzed target.",
+		shortDesc: "30% par. chance, 2x power on paralysed target.",
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, pokemon, target) {

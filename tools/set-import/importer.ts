@@ -526,7 +526,7 @@ function fromSpread(spread: string) {
 
 function top(weighted: { [key: string]: number }, n = 1): string | string[] | undefined {
 	if (n === 0) return undefined;
-	// Optimize the more common case with an linear algorithm instead of log-linear
+	// Optimise the more common case with an linear algorithm instead of log-linear
 	if (n === 1) {
 		let max;
 		for (const key in weighted) {

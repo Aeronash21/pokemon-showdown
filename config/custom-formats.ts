@@ -365,7 +365,7 @@ const dynamaxSide = {
 
 function ndspBegin(this: any) {
 	/*
-	 * Gen 9 normally initializes dynamaxUsed=true.
+	 * Gen 9 normally initialises dynamaxUsed=true.
 	 */
 	for (const side of this.sides) {
 		side.dynamaxUsed = false;
@@ -373,7 +373,7 @@ function ndspBegin(this: any) {
 	}
 
 	/*
-	 * Initialize shared alliance pools.
+	 * Initialise shared alliance pools.
 	 */
 	for (const side of this.sides) {
 		ndspPool(side);
@@ -584,7 +584,7 @@ function ndspRepairAll(this: any) {
 				/*
 				 * Extra recovery path for a Pokémon that
 				 * switched in before its history field was
-				 * initialized.
+				 * initialised.
 				 */
 				if (
 					pokemon.previouslySwitchedIn >

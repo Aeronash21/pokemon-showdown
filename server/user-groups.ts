@@ -264,7 +264,7 @@ export class RoomAuth extends Auth {
 			const roomGroup = this.getDirect(id);
 			let group = Config.greatergroupscache[`${roomGroup}${parentGroup}`];
 			if (!group) {
-				// unrecognized groups always trump higher global rank
+				// unrecognised groups always trump higher global rank
 				const roomRank = Auth.getGroup(roomGroup, { rank: Infinity }).rank;
 				const globalRank = Auth.getGroup(parentGroup).rank;
 				if (roomGroup === Users.PLAYER_SYMBOL || roomGroup === Users.HOST_SYMBOL || roomGroup === '#') {

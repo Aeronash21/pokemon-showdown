@@ -947,7 +947,7 @@ export const commands: Chat.ChatCommands = {
 				species = dex.species.get(speciesSearchResults[0].name);
 				imperfectMatch = true;
 			} else {
-				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognized type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
+				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognised type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
 			}
 		}
 
@@ -957,7 +957,7 @@ export const commands: Chat.ChatCommands = {
 				type2 = dex.types.get(searchResults[0].name);
 				imperfectMatch = true;
 			} else {
-				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognized type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
+				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognised type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
 			}
 		}
 
@@ -967,7 +967,7 @@ export const commands: Chat.ChatCommands = {
 				type3 = dex.types.get(searchResults[0].name);
 				imperfectMatch = true;
 			} else {
-				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognized type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
+				return this.sendReplyBox(Utils.html`${originalSearch} isn't a recognised type or Pokemon${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}.`);
 			}
 		}
 
@@ -1693,10 +1693,10 @@ export const commands: Chat.ChatCommands = {
 
 		const indefinitePunishments = [
 			this.TL`<strong>Indefinite global punishments</strong>:`,
-			this.TL`<strong>permalock</strong> - Issued for repeated instances of bad behavior and is rarely the result of a single action. ` +
+			this.TL`<strong>permalock</strong> - Issued for repeated instances of bad behaviour and is rarely the result of a single action. ` +
 			this.TL`These can be appealed in the <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeal</a>` +
 			this.TL` forum after at least 3 months without incident.`,
-			this.TL`<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behavior.`,
+			this.TL`<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behaviour.`,
 		];
 
 		this.sendReplyBox(

@@ -197,7 +197,7 @@ Commits should usually start with a verb in imperative mood, such as "Add", "Fix
 
 The first line of the commit summary should be under 50 characters long.
 
-The first letter of a commit summary should be capitalized (unless the first word starts with a number or is case-sensitive, e.g. `ls`).
+The first letter of a commit summary should be capitalised (unless the first word starts with a number or is case-sensitive, e.g. `ls`).
 
 The commit summary should not end in a period.
 

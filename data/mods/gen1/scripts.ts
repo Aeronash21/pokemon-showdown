@@ -622,7 +622,7 @@ export const Scripts: ModdedBattleScriptsData = {
 					}
 					didSomething = true;
 					// Check the status of the Pokémon whose turn is not.
-					// When a move that affects stat levels is used, if the Pokémon whose turn it is not right now is paralyzed or
+					// When a move that affects stat levels is used, if the Pokémon whose turn it is not right now is paralysed or
 					// burned, the corresponding stat penalties will be applied again to that Pokémon.
 					if (pokemon.side.foe.active[0].status) {
 						// If it's paralysed, quarter its speed.

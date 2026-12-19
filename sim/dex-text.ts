@@ -394,7 +394,7 @@ export function TLkey(strings: TemplateStringsArray): string {
 	return strings[0];
 }
 
-/** Merge catalogs into a language's shared translations. Null resets an entry to English fallback. */
+/** Merge catalogues into a language's shared translations. Null resets an entry to English fallback. */
 export function TLadd(language: string, additions: readonly TranslationCatalog[]) {
 	const merged: TranslationCatalog = catalogs.get(language) || Object.create(null);
 	for (const catalog of additions) {

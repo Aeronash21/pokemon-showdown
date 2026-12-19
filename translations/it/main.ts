@@ -71,10 +71,10 @@ export const translations: TranslationCatalog = {
 	"<strong>globalban</strong> - Globally bans (makes them unable to connect and play games) for a week.": "<strong>globalban</strong> - Banna globalmente un utente (gli impedisce di connettersi al server e di giocare) per una settimana.",
 
 	"<strong>Indefinite global punishments</strong>:": "<strong>Punizioni globali indeterminate</strong>:",
-	"<strong>permalock</strong> - Issued for repeated instances of bad behavior and is rarely the result of a single action. ": "<strong>permalock</strong> - Punizione data per casi ripetuti di comportamenti inadeguati e raramente è il risultato di una singola azione. ",
+	"<strong>permalock</strong> - Issued for repeated instances of bad behaviour and is rarely the result of a single action. ": "<strong>permalock</strong> - Punizione data per casi ripetuti di comportamenti inadeguati e raramente è il risultato di una singola azione. ",
 	'These can be appealed in the <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeal</a>': 'È possibile fare ricorso a questa punizione nel forum <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeal</a>',
 	" forum after at least 3 months without incident.": " dopo un minimo di 3 mesi dall'ultimo incidente.",
-	"<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behavior.": "<strong>permaban</strong> - Ban globale inappellabile dato per i casi più severi di comportamento offensivo e/o inappropriato.",
+	"<strong>permaban</strong> - Unappealable global ban typically issued for the most severe cases of offensive/inappropriate behaviour.": "<strong>permaban</strong> - Ban globale inappellabile dato per i casi più severi di comportamento offensivo e/o inappropriato.",
 
 	"<strong>Room drivers (%)</strong> can use:": "<strong>I driver della room (%)</strong> possono usare:",
 	"- /warn OR /k <em>username</em>: warn a user and show the Pok&eacute;mon Showdown rules": "- /warn O /k <em>nome utente</em>: d&agrave; un avviso all'utente in questione e gli mostra le regole di Pok&eacute;mon Showdown",

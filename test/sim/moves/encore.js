@@ -81,7 +81,7 @@ describe('Encore', () => {
 		battle.makeChoices('move focuspunch 1, move teleport', 'move encore 1, move extremespeed 1');
 		assert.equal(battle.p2.active[0].hp, hp);
 
-		// During subsequent turns the normal Focus Punch behavior applies.
+		// During subsequent turns the normal Focus Punch behaviour applies.
 		battle.makeChoices('move focuspunch 1, move teleport', 'move splash, move extremespeed 1');
 		assert.equal(battle.p2.active[0].hp, hp);
 	});
@@ -108,7 +108,7 @@ describe('Encore', () => {
 		assert.notEqual(p2smeargle.hp, hp);
 		hp = p2smeargle.hp;
 
-		// During subsequent turns the normal Focus Punch behavior applies.
+		// During subsequent turns the normal Focus Punch behaviour applies.
 		battle.makeChoices('move focuspunch 1, move teleport', 'move splash, move extremespeed 1');
 		assert.equal(p2smeargle.hp, hp);
 	});
@@ -136,7 +136,7 @@ describe('Encore', () => {
 		assert.notEqual(battle.p2.active[0].hp, hp);
 		hp = battle.p2.active[0].hp;
 
-		// During subsequent turns the normal Shell Trap behavior applies.
+		// During subsequent turns the normal Shell Trap behaviour applies.
 		battle.makeChoices('move shelltrap, move teleport', 'move splash, move quickattack 1');
 		assert.notEqual(battle.p2.active[0].hp, hp);
 	});
@@ -164,7 +164,7 @@ describe('Encore', () => {
 		battle.makeChoices('move splash, move teleport', 'move encore 1, move quickattack 1');
 		assert.equal(battle.p2.active[0].hp, hp);
 
-		// During subsequent turns the normal Shell Trap behavior applies.
+		// During subsequent turns the normal Shell Trap behaviour applies.
 		battle.makeChoices('move shelltrap, move teleport', 'move splash, move quickattack 1');
 		assert.notEqual(battle.p2.active[0].hp, hp);
 	});

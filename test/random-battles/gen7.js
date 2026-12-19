@@ -1,5 +1,5 @@
 /**
- * Tests for Gen 7 randomized formats
+ * Tests for Gen 7 randomised formats
  */
 'use strict';
 

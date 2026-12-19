@@ -1595,7 +1595,7 @@ class Mafia extends Rooms.RoomGame<MafiaPlayer> {
 
 	ideaFinalizePicks() {
 		if (!this.IDEA?.data) {
-			return this.sendRoom(`Tried to finalize IDEA picks with no IDEA module running, please report this to a mod.`);
+			return this.sendRoom(`Tried to finalise IDEA picks with no IDEA module running, please report this to a mod.`);
 		}
 		const randed = [];
 		for (const player of this.players) {
@@ -4023,7 +4023,7 @@ export const commands: Chat.ChatCommands = {
 			this.sendReply(`The alignment ${id} was added to the database.`);
 		},
 		addalignmenthelp: [
-			`/mafia addalignment name|plural|color|button color|image|memo1|memo2... - adds a memo to the database. Name, plural, memo are required. Requires % @ # ~`,
+			`/mafia addalignment name|plural|colour|button colour|image|memo1|memo2... - adds a memo to the database. Name, plural, memo are required. Requires % @ # ~`,
 		],
 
 		overwritetheme: 'addtheme',

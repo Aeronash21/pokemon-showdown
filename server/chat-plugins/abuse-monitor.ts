@@ -554,9 +554,9 @@ export const chatfilter: Chat.ChatFilter = function (message, user, room) {
 		} else {
 			this.sendReply(
 				`|c|~|/raw <div class="message-error">` +
-				`Your behavior in this battle has been automatically identified as breaking ` +
+				`Your behaviour in this battle has been automatically identified as breaking ` +
 				`<a href="https://${Config.routes.root}/rules">Pokemon Showdown's global rules.</a> ` +
-				`Repeated instances of misbehavior may incur harsher punishment.</div>`
+				`Repeated instances of misbehaviour may incur harsher punishment.</div>`
 			);
 			return false;
 		}
