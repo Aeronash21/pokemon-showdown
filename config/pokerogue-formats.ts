@@ -174,14 +174,16 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		name: '[Gen 9] PokeRogue AAA',
 		desc: `Almost Any Ability with Pok&eacute;Rogue passives: each Pok&eacute;mon's ability <em>and</em> its ` +
 			`passive can be almost any ability, both chosen in the teambuilder (an empty Passive box keeps the ` +
-			`Pok&eacute;mon's own passive). The passive can't be the same as the ability, a chosen passive stays the ` +
-			`same through Mega Evolution and other form changes, and passives count toward Ability Clause (2 of each ` +
-			`ability per team). Smogon's National Dex AAA banlist, plus PokeRogue OU's Pok&eacute;Rogue bans. No ` +
-			`Terastallization. ${POKEROGUE_BUILDER_DESC}`,
+			`Pok&eacute;mon's own passive). A Pok&eacute;mon's own ability and passive are always allowed, even ` +
+			`banned ones (like Azumarill's Huge Power). The passive can't be the same as the ability, a chosen ` +
+			`passive stays the same through Mega Evolution and other form changes, and passives count toward ` +
+			`Ability Clause (2 of each ability per team). Smogon's National Dex AAA banlist, plus PokeRogue OU's ` +
+			`Pok&eacute;Rogue bans. No Terastallization. ${POKEROGUE_BUILDER_DESC}`,
 		mod: 'pokerogue',
 		ruleset: [
 			'Standard NatDex', 'PokeRogue Mod', 'PokeRogue All Moves', '!Obtainable Abilities', 'PokeRogue Custom Passives',
-			'Ability Clause = 2', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Terastal Clause', 'Z-Move Clause',
+			'PokeRogue Own Abilities', 'Ability Clause = 2', '!Sleep Clause Mod', 'Sleep Moves Clause',
+			'Terastal Clause', 'Z-Move Clause',
 		],
 		onValidateSet(set) {
 			return bitterBladeCheck.call(this, set);
@@ -189,6 +191,7 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		banlistNotes: [
 			`Each Pokémon's passive can be any ability that isn't banned, chosen in the teambuilder, but not the same ` +
 			`as its ability. A banned ability is banned as a passive too.`,
+			`A Pokémon's own ability and passive are always allowed, even banned ones (like Azumarill's Huge Power).`,
 			`Ability Clause counts passives: at most 2 of each ability across the team's abilities and passives.`,
 			`Bitter Blade: only Ceruledge can use it.`,
 		],
@@ -574,14 +577,13 @@ PokeRogueFormats.push({section: 'PokeRogue Challenges', column: 2});
 		name: '[Gen 9] PokeRogue Limited AAA',
 		desc: `Almost Any Ability, limited: each Pok&eacute;mon can change its ability <em>or</em> its passive to ` +
 			`almost any ability, but not both: the other stays its own (an ability it can normally have, or its usual ` +
-			`passive; an empty Passive box keeps its usual passive). A Pok&eacute;mon's own ability and passive are ` +
-			`always allowed, even banned ones (like Azumarill's Huge Power). Otherwise the same as PokeRogue AAA: the ` +
-			`same bans, passives count toward Ability Clause (2 of each ability per team), and no Terastallization. ` +
+			`passive; an empty Passive box keeps its usual passive). Otherwise the same as PokeRogue AAA: the same ` +
+			`bans (a Pok&eacute;mon's own ability and passive are always allowed, even banned ones), passives count ` +
+			`toward Ability Clause (2 of each ability per team), and no Terastallization. ` +
 			`${POKEROGUE_BUILDER_DESC}`,
 		ruleset: [...aaa.ruleset!, 'PokeRogue Ability or Passive'],
 		banlistNotes: [
 			`Each Pokémon can change its ability or its passive (to any ability that isn't banned), not both.`,
-			`A Pokémon's own ability and passive are always allowed, even banned ones (like Azumarill's Huge Power).`,
 			...aaa.banlistNotes!.slice(1),
 		],
 	});

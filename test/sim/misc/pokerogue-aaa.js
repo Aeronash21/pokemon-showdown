@@ -96,11 +96,9 @@ describe('[Gen 9] PokeRogue AAA', () => {
 		it('keeps the Pokémon\'s own passive when none is chosen', () => {
 			const ownPassive = Dex.mod('pokerogue').species.get('Garchomp').passive;
 			assert(ownPassive, 'Garchomp should have a PokéRogue passive');
-			// Arena Trap (Garchomp's own) is banned, so it has to be switched off or replaced
-			if (Dex.toID(ownPassive) === 'arenatrap') {
-				assert(validate([set('Garchomp', 'Rough Skin')]));
-				assert.equal(validate([set('Garchomp', 'Rough Skin', 'Sand Force')]), null);
-			}
+			// Arena Trap (Garchomp's own) is banned, but its own passive is always allowed
+			assert.equal(validate([set('Garchomp', 'Rough Skin')]), null);
+			assert.equal(validate([set('Garchomp', 'Rough Skin', 'Sand Force')]), null);
 		});
 
 		it('ignores a chosen passive in other PokéRogue formats', () => {
@@ -237,9 +235,28 @@ describe('[Gen 9] PokeRogue Limited AAA', () => {
 		assert.notEqual(problemsFor([
 			set('Garchomp', 'Rough Skin'), set('Dugtrio', 'Arena Trap'), set('Tyranitar', 'Unnerve', 'Arena Trap'),
 		]), null);
-		// PokeRogue AAA still bans them
-		assert.notEqual(validate([set('Azumarill', 'Huge Power')]), null);
-		assert.notEqual(validate([set('Garchomp', 'Rough Skin')]), null);
+	});
+
+	it('PokeRogue AAA allows them too, with any passive or ability for the other', () => {
+		assert(Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueaaa', true)).has('pokerogueownabilities'));
+		assert.equal(validate([set('Azumarill', 'Huge Power')]), null);
+		assert.equal(validate([set('Azumarill', 'Huge Power', 'Regenerator')]), null);
+		assert.equal(validate([set('Garchomp', 'Technician')]), null);
+		assert.equal(validate([set('Garchomp', 'Technician', 'Arena Trap')]), null);
+		assert.equal(validate([set('Blaziken', 'Speed Boost', 'Regenerator')]), null);
+		// (AAA lets both change)
+		assert.equal(validate([set('Azumarill', 'Technician', 'Regenerator')]), null);
+		for (const team of [
+			[set('Azumarill', 'Thick Fat', 'Huge Power')],
+			[set('Tyranitar', 'Huge Power')],
+			[set('Garchomp', 'Arena Trap')],
+			[set('Garchomp', 'Rough Skin', 'Speed Boost')],
+		]) {
+			const problems = validate(team);
+			assert(problems?.some(p => p.includes('banned')), `${JSON.stringify(team[0])}: ${JSON.stringify(problems)}`);
+		}
+		// other PokéRogue formats don't have the rule: Huge Power stays banned in PokeRogue OU
+		assert(!Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueou', true)).has('pokerogueownabilities'));
 	});
 
 	it('battles with its own banned ability and passive', () => {

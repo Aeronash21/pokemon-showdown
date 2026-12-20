@@ -208,8 +208,8 @@ function ownPassiveProblems(
 	validator: TeamValidator, set: PokemonSet, setHas: {[id: string]: true}, species: Species
 ): string[] {
 	if (set.passive === false || set.passiveAbility) return [];
-	// PokeRogue Limited AAA: a Pokémon can keep its own passive, even a banned one.
-	if (validator.ruleTable.has('pokerogueabilityorpassive')) return [];
+	// PokeRogue Own Abilities (the AAA formats): a Pokémon can keep its own passive, even a banned one.
+	if (validator.ruleTable.has('pokerogueownabilities')) return [];
 	const dex = validator.dex;
 	const {tierSpecies} = validator.getValidationSpecies(set);
 	for (const forme of reachableFormes.call(validator, set, species, tierSpecies)) {
@@ -992,12 +992,18 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (problems) return [...problems, `(Passives count toward Ability Clause in this format.)`];
 		},
 	},
+	pokerogueownabilities: {
+		effectType: 'ValidatorRule',
+		name: 'PokeRogue Own Abilities',
+		desc: "A Pok&eacute;mon's own ability and passive are always allowed, even when the format bans that " +
+			"ability (a chosen ability or passive still can't be a banned one).",
+		// (checked in the team validator's checkAbility and in PokeRogue Mod's passive checks)
+	},
 	pokerogueabilityorpassive: {
 		effectType: 'ValidatorRule',
 		name: 'PokeRogue Ability or Passive',
 		desc: "Each Pok&eacute;mon can change its ability <em>or</em> its passive to almost any ability, but not " +
-			"both: the other has to be its own (an ability it can normally have, or its usual passive). Its own " +
-			"ability and passive are allowed even when the format bans that ability.",
+			"both: the other has to be its own (an ability it can normally have, or its usual passive).",
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
 			const ability = this.dex.abilities.get(set.ability);
@@ -1161,9 +1167,9 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					problems.push(`${name}'s passive "${set.passiveAbility}" isn't an ability.`);
 				} else if (set.passive !== false) {
 					set.passiveAbility = passive.name;
-					// PokeRogue Limited AAA: its own passive, chosen in the Passive box, is
+					// PokeRogue Own Abilities: its own passive, chosen in the Passive box, is
 					// allowed even when it's banned (like an empty box).
-					const ownKept = this.ruleTable.has('pokerogueabilityorpassive') &&
+					const ownKept = this.ruleTable.has('pokerogueownabilities') &&
 						passive.id === dex.toID(passiveOf(species)) && passive.id !== dex.toID(set.ability);
 					if (passive.id === dex.toID(set.ability)) {
 						problems.push(`${name}'s passive is the same as its ability (${passive.name}): choose a ` +
