@@ -2020,6 +2020,11 @@ export class TeamValidator {
 		}
 
 		let banReason = ruleTable.check('ability:' + ability.id);
+		// PokeRogue Limited AAA: a Pokémon can keep its own ability, even a banned one.
+		if (banReason && ruleTable.has('pokerogueabilityorpassive') && ability.id === toID(set.ability) &&
+			Object.values(dex.species.get(set.species).abilities).some(name => toID(name) === ability.id)) {
+			banReason = '';
+		}
 		if (banReason) {
 			return `${set.name}'s ability ${ability.name} is ${banReason}.`;
 		}

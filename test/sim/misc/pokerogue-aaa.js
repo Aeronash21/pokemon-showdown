@@ -211,6 +211,44 @@ describe('[Gen 9] PokeRogue Limited AAA', () => {
 		]), null);
 	});
 
+	it("allows a Pokémon's own ability and passive even when they're banned", () => {
+		// its own banned ability (Huge Power), with its own passive or a changed one
+		assert.equal(problemsFor([set('Azumarill', 'Huge Power')]), null);
+		assert.equal(problemsFor([set('Azumarill', 'Huge Power', 'Regenerator')]), null);
+		// its own banned passive (Arena Trap; empty box, or chosen explicitly), with its own ability or a changed one
+		assert.equal(ownPassive('Garchomp'), 'Arena Trap');
+		assert.equal(problemsFor([set('Garchomp', 'Rough Skin')]), null);
+		assert.equal(problemsFor([set('Garchomp', 'Technician')]), null);
+		assert.equal(problemsFor([set('Garchomp', 'Technician', 'Arena Trap')]), null);
+		assert.equal(problemsFor([set('Blaziken', 'Speed Boost', 'Regenerator')]), null);
+		// a banned ability can't be the changed one, even one it could otherwise have
+		for (const team of [
+			[set('Azumarill', 'Thick Fat', 'Huge Power')], // Huge Power as a changed passive
+			[set('Tyranitar', 'Huge Power')], // not its ability
+			[set('Garchomp', 'Arena Trap')], // its passive, not its ability
+			[set('Garchomp', 'Rough Skin', 'Speed Boost')],
+		]) {
+			const problems = problemsFor(team);
+			assert(problems?.some(p => p.includes('banned')), `${JSON.stringify(team[0])}: ${JSON.stringify(problems)}`);
+		}
+		// still not both
+		assert.notEqual(problemsFor([set('Garchomp', 'Technician', 'Regenerator')]), null);
+		// Ability Clause still counts them
+		assert.notEqual(problemsFor([
+			set('Garchomp', 'Rough Skin'), set('Dugtrio', 'Arena Trap'), set('Tyranitar', 'Unnerve', 'Arena Trap'),
+		]), null);
+		// PokeRogue AAA still bans them
+		assert.notEqual(validate([set('Azumarill', 'Huge Power')]), null);
+		assert.notEqual(validate([set('Garchomp', 'Rough Skin')]), null);
+	});
+
+	it('battles with its own banned ability and passive', () => {
+		b = battle([[set('Azumarill', 'Huge Power')], [set('Garchomp', 'Technician')]], FORMAT);
+		assert.equal(b.p1.active[0].ability, 'hugepower');
+		assert.equal(b.p2.active[0].ability, 'technician');
+		assert.equal(b.p2.active[0].m.passive, 'arenatrap');
+	});
+
 	it('battles with the chosen ability and its own passive, or its own ability and the chosen passive', () => {
 		b = battle([[set('Tyranitar', 'Technician')], [set('Corviknight', 'Pressure', 'Regenerator')]], FORMAT);
 		assert.equal(b.p1.active[0].ability, 'technician');

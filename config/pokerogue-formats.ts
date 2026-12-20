@@ -574,12 +574,14 @@ PokeRogueFormats.push({section: 'PokeRogue Challenges', column: 2});
 		name: '[Gen 9] PokeRogue Limited AAA',
 		desc: `Almost Any Ability, limited: each Pok&eacute;mon can change its ability <em>or</em> its passive to ` +
 			`almost any ability, but not both: the other stays its own (an ability it can normally have, or its usual ` +
-			`passive; an empty Passive box keeps its usual passive). Otherwise the same as PokeRogue AAA: the same ` +
-			`bans, passives count toward Ability Clause (2 of each ability per team), and no Terastallization. ` +
+			`passive; an empty Passive box keeps its usual passive). A Pok&eacute;mon's own ability and passive are ` +
+			`always allowed, even banned ones (like Azumarill's Huge Power). Otherwise the same as PokeRogue AAA: the ` +
+			`same bans, passives count toward Ability Clause (2 of each ability per team), and no Terastallization. ` +
 			`${POKEROGUE_BUILDER_DESC}`,
 		ruleset: [...aaa.ruleset!, 'PokeRogue Ability or Passive'],
 		banlistNotes: [
 			`Each Pokémon can change its ability or its passive (to any ability that isn't banned), not both.`,
+			`A Pokémon's own ability and passive are always allowed, even banned ones (like Azumarill's Huge Power).`,
 			...aaa.banlistNotes!.slice(1),
 		],
 	});

@@ -208,6 +208,8 @@ function ownPassiveProblems(
 	validator: TeamValidator, set: PokemonSet, setHas: {[id: string]: true}, species: Species
 ): string[] {
 	if (set.passive === false || set.passiveAbility) return [];
+	// PokeRogue Limited AAA: a Pokémon can keep its own passive, even a banned one.
+	if (validator.ruleTable.has('pokerogueabilityorpassive')) return [];
 	const dex = validator.dex;
 	const {tierSpecies} = validator.getValidationSpecies(set);
 	for (const forme of reachableFormes.call(validator, set, species, tierSpecies)) {
@@ -994,7 +996,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		effectType: 'ValidatorRule',
 		name: 'PokeRogue Ability or Passive',
 		desc: "Each Pok&eacute;mon can change its ability <em>or</em> its passive to almost any ability, but not " +
-			"both: the other has to be its own (an ability it can normally have, or its usual passive).",
+			"both: the other has to be its own (an ability it can normally have, or its usual passive). Its own " +
+			"ability and passive are allowed even when the format bans that ability.",
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
 			const ability = this.dex.abilities.get(set.ability);
@@ -1158,15 +1161,19 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					problems.push(`${name}'s passive "${set.passiveAbility}" isn't an ability.`);
 				} else if (set.passive !== false) {
 					set.passiveAbility = passive.name;
+					// PokeRogue Limited AAA: its own passive, chosen in the Passive box, is
+					// allowed even when it's banned (like an empty box).
+					const ownKept = this.ruleTable.has('pokerogueabilityorpassive') &&
+						passive.id === dex.toID(passiveOf(species)) && passive.id !== dex.toID(set.ability);
 					if (passive.id === dex.toID(set.ability)) {
 						problems.push(`${name}'s passive is the same as its ability (${passive.name}): choose a ` +
 							`different passive.`);
 					}
 					// (does it exist here; tag bans) without counting it as the ability for other checks
-					const unusable = this.checkAbility({...set, name}, passive, {...setHas});
+					const unusable = ownKept ? null : this.checkAbility({...set, name}, passive, {...setHas});
 					if (unusable) {
 						problems.push(unusable.replace(`'s ability `, `'s passive `));
-					} else {
+					} else if (!ownKept) {
 						// The chosen passive stays through form changes: check it against every form.
 						const {tierSpecies} = this.getValidationSpecies(set);
 						for (const forme of reachableFormes.call(this, set, species, tierSpecies)) {
