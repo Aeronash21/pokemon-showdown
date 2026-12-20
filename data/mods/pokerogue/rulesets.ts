@@ -990,6 +990,25 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (problems) return [...problems, `(Passives count toward Ability Clause in this format.)`];
 		},
 	},
+	pokerogueabilityorpassive: {
+		effectType: 'ValidatorRule',
+		name: 'PokeRogue Ability or Passive',
+		desc: "Each Pok&eacute;mon can change its ability <em>or</em> its passive to almost any ability, but not " +
+			"both: the other has to be its own (an ability it can normally have, or its usual passive).",
+		onValidateSet(set) {
+			const species = this.dex.species.get(set.species);
+			const ability = this.dex.abilities.get(set.ability);
+			const ownAbility = Object.values(species.abilities).some(name => this.toID(name) === ability.id);
+			const passive = set.passive === false ? '' : this.toID(set.passiveAbility);
+			const passiveChanged = !!passive && passive !== this.toID(passiveOf(species));
+			if (!ownAbility && passiveChanged) {
+				const name = set.name || species.name;
+				return [`${name} can change its ability (${ability.name}) or its passive ` +
+					`(${this.dex.abilities.get(passive).name}), not both: one of them has to be its own ` +
+					`(its abilities: ${Object.values(species.abilities).join(', ')}; its passive: ${passiveOf(species) || 'none'}).`];
+			}
+		},
+	},
 	pokeroguemovesetrandomizer: {
 		effectType: 'Rule',
 		name: 'PokeRogue Moveset Randomizer',

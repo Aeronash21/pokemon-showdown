@@ -28,7 +28,10 @@ function battle(teams, formatid = 'gen9pokerogueaaa') {
 let b;
 
 describe('[Gen 9] PokeRogue AAA', () => {
-	afterEach(() => b?.destroy());
+	afterEach(() => {
+		b?.destroy();
+		b = undefined;
+	});
 
 	describe('team format', () => {
 		it('packs, unpacks, exports and imports a chosen passive', () => {
@@ -153,5 +156,66 @@ describe('[Gen 9] PokeRogue AAA', () => {
 			const own = Dex.mod('pokerogue').species.get('Venusaur').passive;
 			assert.equal(b.p1.active[0].m.passive, Dex.toID(own));
 		});
+	});
+});
+
+describe('[Gen 9] PokeRogue Limited AAA', () => {
+	const FORMAT = 'gen9pokeroguelimitedaaa';
+	const prDex = Dex.mod('pokerogue');
+	const ownPassive = species => prDex.species.get(species).passive;
+	const problemsFor = team => validate(team, FORMAT);
+	afterEach(() => {
+		b?.destroy();
+		b = undefined;
+	});
+
+	it('is PokeRogue AAA plus the Ability or Passive rule', () => {
+		const aaa = Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueaaa', true));
+		const limited = Dex.formats.getRuleTable(Dex.formats.get(FORMAT, true));
+		assert(limited.has('pokerogueabilityorpassive'));
+		assert(!aaa.has('pokerogueabilityorpassive'));
+		assert.deepEqual([...limited.keys()].filter(rule => !aaa.has(rule)), ['pokerogueabilityorpassive']);
+	});
+
+	it('allows changing the ability, or the passive, but not both', () => {
+		// a changed ability, with its own passive (empty box, or chosen explicitly)
+		assert.equal(problemsFor([set('Tyranitar', 'Technician')]), null);
+		assert.equal(problemsFor([set('Tyranitar', 'Technician', ownPassive('Tyranitar'))]), null);
+		// its own ability, with a changed passive
+		assert.equal(problemsFor([set('Tyranitar', 'Unnerve', 'Regenerator')]), null);
+		// neither changed
+		assert.equal(problemsFor([set('Tyranitar', 'Unnerve')]), null);
+		// both changed
+		const problems = problemsFor([set('Tyranitar', 'Technician', 'Regenerator')]);
+		assert(problems?.some(p => p.includes('not both')), JSON.stringify(problems));
+		// PokeRogue AAA allows both
+		assert.equal(validate([set('Tyranitar', 'Technician', 'Regenerator')]), null);
+	});
+
+	it('a switched-off passive does not count as changed', () => {
+		assert.equal(problemsFor([set('Tyranitar', 'Technician', 'Regenerator', { passive: false })]), null);
+	});
+
+	it("a Mega's ability is checked against the Pokémon it's set as", () => {
+		assert.equal(problemsFor([set('Charizard', 'Technician', '', { item: 'Charizardite X' })]), null);
+		assert.equal(problemsFor([set('Charizard', 'Blaze', 'Regenerator', { item: 'Charizardite X' })]), null);
+		assert.notEqual(problemsFor([set('Charizard', 'Technician', 'Regenerator', { item: 'Charizardite X' })]), null);
+	});
+
+	it("keeps PokeRogue AAA's other rules: banned passives and Ability Clause", () => {
+		assert.notEqual(problemsFor([set('Tyranitar', 'Unnerve', 'Arena Trap')]), null);
+		// (each legal alone: only Ability Clause rejects three Technicians)
+		for (const species of ['Tyranitar', 'Corviknight', 'Metagross']) assert.equal(problemsFor([set(species, 'Technician')]), null);
+		assert.notEqual(problemsFor([
+			set('Tyranitar', 'Technician'), set('Corviknight', 'Technician'), set('Metagross', 'Technician'),
+		]), null);
+	});
+
+	it('battles with the chosen ability and its own passive, or its own ability and the chosen passive', () => {
+		b = battle([[set('Tyranitar', 'Technician')], [set('Corviknight', 'Pressure', 'Regenerator')]], FORMAT);
+		assert.equal(b.p1.active[0].ability, 'technician');
+		assert.equal(b.p1.active[0].m.passive, Dex.toID(ownPassive('Tyranitar')));
+		assert.equal(b.p2.active[0].ability, 'pressure');
+		assert.equal(b.p2.active[0].m.passive, 'regenerator');
 	});
 });

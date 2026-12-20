@@ -566,6 +566,25 @@ const POKEROGUE_CHALLENGES: {name: string, rules: string[], desc: string, note: 
 const STARTER_POINTS: {[baseName: string]: number} = {OU: 10, Ubers: 20, AG: 30};
 
 PokeRogueFormats.push({section: 'PokeRogue Challenges', column: 2});
+// PokeRogue Limited AAA: PokeRogue AAA where each Pokémon changes its ability or its passive, not both
+{
+	const aaa = PokeRogueFormats.find(format => format.name === '[Gen 9] PokeRogue AAA')!;
+	PokeRogueFormats.splice(PokeRogueFormats.indexOf(aaa) + 1, 0, {
+		...aaa,
+		name: '[Gen 9] PokeRogue Limited AAA',
+		desc: `Almost Any Ability, limited: each Pok&eacute;mon can change its ability <em>or</em> its passive to ` +
+			`almost any ability, but not both: the other stays its own (an ability it can normally have, or its usual ` +
+			`passive; an empty Passive box keeps its usual passive). Otherwise the same as PokeRogue AAA: the same ` +
+			`bans, passives count toward Ability Clause (2 of each ability per team), and no Terastallization. ` +
+			`${POKEROGUE_BUILDER_DESC}`,
+		ruleset: [...aaa.ruleset!, 'PokeRogue Ability or Passive'],
+		banlistNotes: [
+			`Each Pokémon can change its ability or its passive (to any ability that isn't banned), not both.`,
+			...aaa.banlistNotes!.slice(1),
+		],
+	});
+}
+
 for (const baseName of ['OU', 'Ubers', 'AG']) {
 	const base = PokeRogueFormats.find(format => 'name' in format && format.name === `[Gen 9] PokeRogue ${baseName}`);
 	if (!base || !('name' in base)) throw new Error(`PokeRogue ${baseName} is missing`);
