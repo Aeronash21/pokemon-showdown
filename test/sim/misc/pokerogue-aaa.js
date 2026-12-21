@@ -237,6 +237,16 @@ describe('[Gen 9] PokeRogue Limited AAA', () => {
 		]), null);
 	});
 
+	it('bans Toxic Boost as a chosen ability or passive, but Zangoose keeps its own', () => {
+		for (const fid of ['gen9pokerogueaaa', FORMAT]) {
+			assert.equal(validate([set('Zangoose', 'Toxic Boost')], fid), null);
+			assert.equal(validate([set('Zangoose', 'Toxic Boost', fid === FORMAT ? '' : 'Regenerator')], fid), null);
+			assert(validate([set('Tyranitar', 'Toxic Boost')], fid)?.some(p => p.includes('banned')));
+			assert(validate([set('Tyranitar', 'Unnerve', 'Toxic Boost')], fid)?.some(p => p.includes('banned')));
+			assert(validate([set('Zangoose', 'Immunity', 'Toxic Boost')], fid)?.some(p => p.includes('banned')));
+		}
+	});
+
 	it('PokeRogue AAA allows them too, with any passive or ability for the other', () => {
 		assert(Dex.formats.getRuleTable(Dex.formats.get('gen9pokerogueaaa', true)).has('pokerogueownabilities'));
 		assert.equal(validate([set('Azumarill', 'Huge Power')]), null);

@@ -211,6 +211,8 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 			'Huge Power', 'Ice Scales', 'Illusion', 'Imposter', 'Innards Out', 'Intrepid Sword', 'Magic Bounce',
 			'Magnet Pull', 'Moody', 'Neutralizing Gas', 'Orichalcum Pulse', 'Parental Bond', 'Poison Heal', 'Pure Power',
 			'Shadow Tag', 'Simple', 'Speed Boost', 'Stakeout', 'Triage', 'Unburden', 'Water Bubble', 'Wonder Guard',
+			// (chosen only: Zangoose keeps its own, see 'PokeRogue Own Abilities')
+			'Toxic Boost',
 			"King's Rock", 'Light Clay', 'Assist', 'Baton Pass', 'Electrify', 'Last Respects', 'Shed Tail',
 			// Anything Goes-tier forms (Eternamax Eternatus, Mega Rayquaza...)
 			'ND AG',
