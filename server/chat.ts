@@ -90,6 +90,8 @@ interface Handlers {
 	onDisconnect: (user: User) => void;
 	onRoomDestroy: (roomid: RoomID) => void;
 	onBattleEnd: (battle: RoomBattle, winner: ID, players: ID[]) => void;
+	/** a tournament that finished normally (not /tour end) */
+	onTournamentEnd: (tournament: import('./tournaments').Tournament) => void;
 	onBattleCreate: (battle: RoomBattle, players: ID[]) => void;
 	onLadderSearch: (user: User, connection: Connection, format: ID) => void;
 	onBattleRanked: (

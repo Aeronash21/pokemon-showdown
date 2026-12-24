@@ -1175,6 +1175,8 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 			bracketData: this.getBracketData(),
 		};
 		this.room.add(`|tournament|end|${JSON.stringify(update)}`);
+		// (tournament medals: server/chat-plugins/tour-medals.ts)
+		Chat.runHandlers('onTournamentEnd', this);
 		const settings = this.room.settings.tournaments;
 		if (settings?.recentToursLength) {
 			if (!settings.recentTours) settings.recentTours = [];
