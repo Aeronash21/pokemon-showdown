@@ -75,7 +75,28 @@ export class ChaosTeams extends PokeRogueTeams {
 	override getTeam(options: PlayerOptions | null = null): PokemonSet[] {
 		const team = super.getTeam(options);
 		this.addChaosItems(team as RandomTeamsTypes.RandomSet[]);
+		for (const set of team) this.removeNeutralizingGas(set);
 		return team;
+	}
+
+	/**
+	 * Neutralizing Gas is banned in Chaos (shared, it would switch off everyone's abilities):
+	 * Koffing and Weezing get another ability, and a Pokémon whose passive it is (Garbodor,
+	 * Eternatus...: in any form its item or the G-Max factor can give it) gets its passive off.
+	 */
+	protected removeNeutralizingGas(set: PokemonSet) {
+		const species = this.dex.species.get(set.species);
+		if (this.dex.toID(set.ability) === 'neutralizinggas') {
+			const others = Object.values(species.abilities).filter(name => this.dex.toID(name) !== 'neutralizinggas');
+			set.ability = others[0] || 'No Ability';
+		}
+		const item = this.dex.items.get(set.item);
+		const formes = [species];
+		// (in Mix and Mega, any holder takes the Mega's passive)
+		if (item.megaStone) formes.push(...Object.values(item.megaStone).map(name => this.dex.species.get(name)));
+		if (set.gigantamax && species.canGigantamax) formes.push(this.dex.species.get(species.canGigantamax));
+		const passives = formes.filter(forme => forme?.exists).map(forme => (forme as AnyObject).passive);
+		if (passives.some(passive => this.dex.toID(passive) === 'neutralizinggas')) set.passive = false;
 	}
 
 	protected isTransformationItem(item: Item) {

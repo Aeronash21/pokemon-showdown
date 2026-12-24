@@ -10,6 +10,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			'Arena Trap',
 			'Simple',
 			'Moody',
+			'Neutralizing Gas',
 
 			'Shedinja',
 			'Eternatus-Eternamax',

@@ -81,6 +81,12 @@ function ndspAbilityAllowed(
 		return false;
 	}
 
+	// Neutralizing Gas is banned in every Shared Power and Chaos format (shared, it would switch off
+	// everyone's abilities); never share it even if one turns up (Skill Swap, Transform...).
+	if (ability === 'neutralizinggas') {
+		return false;
+	}
+
 	/*
 	 * Trace isn't shared (as in Showdown's own Shared Power for other mods):
 	 * a shared Trace copies an ability and goes away, then the pool gives it
@@ -955,6 +961,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'Max Level = 9999',
 			'Default Level = 100',
 		],
+		banlist: ['Neutralizing Gas'],
 
 		...ndspHooks,
 	},
@@ -1250,17 +1257,19 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: '[Gen 9] Chaos',
-		desc: `${CHAOS_DESC} Build your own team. Anything Goes: one of each Mega Stone / transformation item per ` +
-			`team is the only limit.`,
+		desc: `${CHAOS_DESC} Build your own team. Anything Goes: Neutralizing Gas (as an ability or a passive) and ` +
+			`more than one of each Mega Stone / transformation item per team are the only limits.`,
 		mod: 'chaos',
 		ruleset: ['Standard AG', 'Chaos Mod'],
+		// (as a passive too: Pokémon whose own passive it is have to switch their passive off)
+		banlist: ['Neutralizing Gas'],
 		onValidateTeam: mnmBuilderValidateTeam,
 		...chaosHooks,
 	},
 	{
 		name: '[Gen 9] Chaos Random Battle',
 		desc: `${CHAOS_DESC} Random teams of Pok&eacute;Rogue sets, some holding a Mega Stone or a Z-Crystal. ` +
-			`Shadow Tag, Arena Trap, Moody and Simple aren't shared. Bring 12, pick 6.`,
+			`Neutralizing Gas is banned; Shadow Tag, Arena Trap, Moody and Simple aren't shared. Bring 12, pick 6.`,
 		mod: 'chaos',
 		team: 'random',
 		rated: false,
@@ -1274,7 +1283,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		// Four players, every one for themselves; Shared Power is per player.
 		name: '[Gen 9] Chaos FFA',
 		desc: `${CHAOS_DESC} Four-player free-for-all with random Chaos teams (Pok&eacute;Rogue FFA sets, some ` +
-			`holding a Mega Stone or a Z-Crystal). Shadow Tag, Arena Trap, Moody and Simple aren't shared. ` +
+			`holding a Mega Stone or a Z-Crystal). Neutralizing Gas is banned; Shadow Tag, Arena Trap, Moody and ` +
+			`Simple aren't shared. ` +
 			`Bring 12, pick 6.`,
 		mod: 'chaos',
 		team: 'random',

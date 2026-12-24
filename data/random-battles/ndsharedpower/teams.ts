@@ -63,6 +63,7 @@ const NDSP_RANDOM_BANNED_ABILITIES =
 		'arenatrap',
 		'simple',
 		'moody',
+		'neutralizinggas',
 	]);
 
 function ndspAbilityID(
