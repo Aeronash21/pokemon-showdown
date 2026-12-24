@@ -553,6 +553,24 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 		}
 
+		// A PokéRogue egg move is one of the species' own four. (Eternal Floette,
+		// Battle Bond Greninja and Bloodmoon Ursaluna are starters of their own,
+		// with their own egg moves, not Flabébé's, Froakie's or Teddiursa's.)
+		for (const id of legal) {
+			const learnset = this.data.Learnsets[id]?.learnset as {[moveid: string]: string[]} | undefined;
+			const own = (this.data.Pokedex[id] as AnyObject | undefined)?.eggMoves as string[] | undefined;
+			if (!learnset || !own) continue;
+			const ownIDs = own.map(toID);
+			for (const moveid in learnset) {
+				const sources = learnset[moveid];
+				if (ownIDs.includes(toID(moveid)) || !sources.some(source => /^\d+E/.test(source))) continue;
+				const kept = sources.filter(source => !/^\d+E/.test(source));
+				const modLearnset = this.modData('Learnsets', id).learnset as {[moveid: string]: string[]};
+				if (kept.length) modLearnset[moveid] = kept;
+				else delete modLearnset[moveid];
+			}
+		}
+
 		// Pokémon Champions' move and ability changes (not its move bans), apart
 		// from the ones PokéRogue didn't take (KEEP_MAIN_SERIES).
 		applyChampionsChanges(this);

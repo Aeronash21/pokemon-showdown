@@ -371,57 +371,65 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 	// ========================================================
 
 	{
-		// Four players, p1 + p3 vs p2 + p4. Each player brings 6, picks 3 at Team Preview and
-		// controls one active Pokémon. Started by challenging one player and adding the other
-		// two with /addplayer (Multi Battles can't use the ladder search).
-		//
-		// Banlist (for now): every Restricted Legendary except Cosmog, Cosmoem, Necrozma, Calyrex and
-		// Terapagos, plus everything Smogon's Gen 7, 8 and 9 2v2 Doubles ban. Bans are
-		// kept simple: Pokémon, abilities / items / moves for everyone, and passive bans.
+		// Four players, p1 + p3 vs p2 + p4, one team each. Each player brings 6, picks 3 at Team
+		// Preview and controls one active Pokémon. Started by challenging one player and adding
+		// the other two with /addplayer (Multi Battles can't use the ladder search).
 		name: '[Gen 9] PokeRogue 2v2 (Bring 6 Pick 3)',
-		desc: `${POKEROGUE_BUILDER_DESC} Four-player 2v2 Multi Battle: every player builds a team of 6, picks 3 at ` +
-			`Team Preview and controls one active Pok&eacute;mon. Challenge one player, then add the other two ` +
-			`with <code>/addplayer [user], p3</code> and <code>/addplayer [user], p4</code>.`,
+		desc: `Four-player 2v2 Multi Battle with your own Pok&eacute;Rogue teams (one team each); each player ` +
+			`controls one Pok&eacute;mon. Bring 6, pick 3 each. Challenge one player, then add the other two with ` +
+			`<code>/addplayer [user], p3</code> and <code>/addplayer [user], p4</code>. ${POKEROGUE_BUILDER_DESC}`,
 		mod: 'pokerogue',
 		gameType: 'multi',
 		searchShow: false,
 		tournamentShow: false,
 		ruleset: [
-			// (Smogon 2v2 Doubles: Standard Doubles, Accuracy Moves, Terastal, Sleep and Evasion Items Clauses)
-			'Standard Doubles', 'PokeRogue Mod', 'PokeRogue All Moves', 'Accuracy Moves Clause', 'Evasion Abilities Clause',
-			'Evasion Items Clause', 'Sleep Clause Mod', 'Terastal Clause', 'Max Team Size = 6', 'Picked Team Size = 3',
+			// (Standard Doubles without its Acupressure and Gravity bans; OHKO Clause: Fissure, Guillotine,
+			// Horn Drill, Sheer Cold)
+			'Standard AG', 'Species Clause', 'Nickname Clause', 'OHKO Clause', 'Sleep Clause Mod', 'PokeRogue Mod',
+			'PokeRogue All Moves', 'Terastal Clause', 'Max Team Size = 6', 'Picked Team Size = 3',
+		],
+		onValidateSet(set) {
+			return bitterBladeCheck.call(this, set);
+		},
+		banlistNotes: [
+			`Bitter Blade: only Ceruledge can use it. Sketch: only Smeargle can use it.`,
+			`Banned abilities are banned as passives too.`,
+			`Passive bans: these Pokémon are allowed with their passive switched off in the teambuilder.`,
 		],
 		banlist: [
-			'Restricted Legendary', // (exceptions in unbanlist)
-			// Smogon 2v2 Doubles, Gen 7 + 8 + 9 (their other Pokémon are Restricted Legendaries)
-			'Arceus', 'Chi-Yu', 'Deoxys-Attack', 'Magearna', 'Urshifu', 'Urshifu-Rapid-Strike', // Gen 9
-			'Jirachi', 'Marshadow', 'Melmetal', 'Tornadus-Base', // Gen 8 (Whimsicott allowed by request)
-			'Gengar-Mega', 'Kangaskhan-Mega', 'Salamence-Mega', 'Tapu Lele', // Gen 7 (Snorlax allowed by request)
-			'Deoxys-Base', // by request (Deoxys-Defense / Speed are allowed)
-			'Moody', 'Power Construct', // (Commander allowed by request)
-			"King's Rock", // (Focus Sash and Razor Fang allowed by request)
-			'Dark Void', // (Ally Switch, Final Gambit, Perish Song and Swagger allowed by request)
-			// Also banned for everyone
-			'Arena Trap', 'Shadow Tag', 'Simple',
-			'Assist', 'Last Respects', 'Shed Tail', // (Baton Pass, Coaching and Revival Blessing allowed by request)
+			// Pokémon
+			'Restricted Legendary', 'Mythical',
+			'Latias-Mega', 'Latios-Mega', 'Heatran-Mega', 'Enamorus-Incarnate', 'Chien-Pao', 'Chi-Yu', 'Ogerpon',
+			'Flutter Mane',
+			// Gigantamax
+			'Gengar-Gmax', 'Lapras-Gmax', 'Garbodor-Gmax', 'Melmetal-Gmax', 'Cinderace-Gmax', 'Inteleon-Gmax',
+			'Hatterene-Gmax', 'Alcremie-Gmax', 'Urshifu-Gmax', 'Urshifu-Rapid-Strike-Gmax',
+			// Other: the Starmobiles, Hisuian Lilligant, Mega Raichu Y, Mega Pinsir, Mega Staraptor
+			'Revavroom-Segin', 'Revavroom-Schedar', 'Revavroom-Navi', 'Revavroom-Ruchbah', 'Revavroom-Caph',
+			'Lilligant-Hisui', 'Raichu-Mega-Y', 'Pinsir-Mega', 'Staraptor-Mega',
+			// Abilities (as passives too)
+			'Moody', 'Simple',
+			// Items
+			'Bright Powder', 'Lax Incense', "King's Rock", 'Razor Fang', 'Focus Band',
+			// Moves (Bitter Blade: onValidateSet; the OHKO moves: OHKO Clause)
+			'Assist', 'After You', 'Ally Switch', 'Dark Void', 'Double Team', 'Minimize',
+			'Ditto + Sketch', 'Shroodle + Sketch', 'Grafaiai + Sketch', // (only Smeargle can Sketch)
 			// Passive bans (the Pokémon is allowed with its passive switched off)
-			'Blacephalon + Magic Guard', 'Electrode-Hisui + Magic Guard', // recoil-free Mind Blown (hits both foes)
-			'Floette-Eternal + Magic Guard', // recoil-free Light of Ruin
-			'Dragapult + Parental Bond',
-			'Dragonite + Aerilate', // Flying Extreme Speed and Hyper Voice (Mega Dragonite too)
-			'Gallade-Mega + Sharpness',
-			'Heracross-Mega + Technician',
-			'Kingambit + Sword of Ruin', 'Bisharp + Sword of Ruin',
-			'Manaphy + Primordial Sea',
-			'Smeargle + Prankster', // priority Spore
-			'Grafaiai + Prankster', // (its regular ability, not its passive) priority Sketched moves like Spore
-			'Thundurus + Drizzle', 'Thundurus-Therian + Drizzle', 'Tornadus + Drizzle', 'Tornadus-Therian + Drizzle',
-			'Zapdos + Drizzle', // their own rain: 100% accurate Thunder / Hurricane / Bleakwind and Sandsear Storm
-		],
-		unbanlist: [
-			// Restricted Legendaries allowed here (only these forms: Ice / Shadow Calyrex and Dusk Mane /
-			// Dawn Wings / Ultra Necrozma stay banned). Terapagos can't Terastallize here.
-			'Cosmog', 'Cosmoem', 'Necrozma-Base', 'Calyrex-Base', 'Terapagos',
+			'Smeargle + Prankster', 'Bisharp + Sword of Ruin', 'Kingambit + Sword of Ruin', 'Garchomp + Arena Trap',
+			'Sylveon + Competitive', 'Sneasler + Scrappy', 'Blacephalon + Magic Guard',
+			'Typhlosion + Drought', // (Hisuian Typhlosion too)
+			'Floette-Eternal + Magic Guard', 'Floette-Mega + Magic Guard',
+			'Orbeetle + Psychic Surge', // (Gigantamax Orbeetle too)
+			'Charizard-Mega-Y + Turboblaze',
+			'Dragonite + Aerilate', // (Mega Dragonite too)
+			'Gardevoir-Mega + Psychic Surge', 'Gallade-Mega + Sharpness', 'Heracross-Mega + Technician',
+			'Froslass-Mega + Queenly Majesty', 'Sceptile-Mega + Tinted Lens', 'Salamence-Mega + Rock Head',
+			'Metagross-Mega + Full Metal Body', 'Aerodactyl-Mega + Rocky Payload',
+			'Brute Bonnet + Chlorophyll',
+			'Thundurus + Drizzle', 'Tornadus + Drizzle', // (their Therian formes too)
+			'Zapdos + Drizzle', 'Moltres + Drought', 'Terrakion + Rocky Payload', 'Cresselia + Shadow Shield',
+			'Walking Wake + Beast Boost', 'Gouging Fire + Beast Boost', 'Raging Bolt + Beast Boost',
+			'Iron Boulder + Sharpness', 'Iron Crown + Sharpness',
 		],
 	},
 

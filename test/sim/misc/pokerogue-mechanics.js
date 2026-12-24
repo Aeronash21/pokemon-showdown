@@ -381,4 +381,26 @@ describe('PokéRogue 1.12.3.0 balance changes', () => {
 		assert.equal(validator.validateTeam([{species: 'Eternatus', ability: 'pressure', moves: ['sludgewave'], evs: {hp: 4}}]),
 			null, 'Eternatus learns Sludge Wave');
 	});
+
+	it("Eternal Floette, Battle Bond Greninja and Bloodmoon Ursaluna have only their own egg moves", () => {
+		const validator = Sim.TeamValidator.get('gen9pokerogueag');
+		const check = (species, ability, move) =>
+			validator.validateTeam([{species, ability, item: '', moves: [move], nature: 'Hardy', evs: {hp: 4}}]);
+		for (const [species, ability, own, notOwn] of [
+			['Floette-Eternal', 'Flower Veil', ['Mystical Fire', 'Chloroblast', 'Luster Purge', 'Earth Power'],
+				['Glitzy Glow', 'Take Heart', 'Seed Flare']], // Flabébé's
+			['Greninja-Bond', 'Battle Bond', ['Moonblast', 'Aura Sphere', 'Calm Mind', 'Fiery Wrath'],
+				['Shell Side Arm', 'Night Daze', 'Steam Eruption']], // Froakie's
+			['Ursaluna-Bloodmoon', "Mind's Eye", ['Nasty Plot', 'Rock Polish', 'Moongeist Beam', 'Sandsear Storm'],
+				['Fake Out', 'Precipice Blades', 'Slack Off']], // Teddiursa's
+		]) {
+			assert.deepEqual(Dex.mod('pokerogue').species.get(species).eggMoves, own);
+			for (const move of own) assert.equal(check(species, ability, move), null, `${species}: ${move}`);
+			for (const move of notOwn) assert(check(species, ability, move), `${species} shouldn't get ${move}`);
+		}
+		// (their base lines keep theirs)
+		assert.equal(check('Greninja', 'Protean', 'Steam Eruption'), null);
+		assert.equal(check('Florges', 'Flower Veil', 'Seed Flare'), null);
+		assert.equal(check('Ursaluna', 'Guts', 'Precipice Blades'), null);
+	});
 });
