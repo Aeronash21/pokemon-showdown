@@ -118,7 +118,7 @@ const POKEROGUE_DOUBLES_BANLIST = [
 	// Pokémon
 	'Restricted Legendary', 'Mythical',
 	'Latias-Mega', 'Latios-Mega', 'Heatran-Mega', 'Enamorus-Incarnate', 'Chien-Pao', 'Chi-Yu', 'Ogerpon',
-	'Flutter Mane',
+	'Flutter Mane', 'Palafin', // (both forms)
 	// Gigantamax
 	'Gengar-Gmax', 'Lapras-Gmax', 'Garbodor-Gmax', 'Melmetal-Gmax', 'Cinderace-Gmax', 'Inteleon-Gmax',
 	'Hatterene-Gmax', 'Alcremie-Gmax', 'Urshifu-Gmax', 'Urshifu-Rapid-Strike-Gmax',

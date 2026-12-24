@@ -39,6 +39,7 @@ describe('[Gen 9] PokeRogue 2v2 (Bring 6 Pick 3)', () => {
 		for (const species of [
 			'Mewtwo', 'Cosmog', 'Calyrex', 'Terapagos', 'Mew', 'Melmetal', 'Chien-Pao', 'Chi-Yu', 'Ogerpon',
 			'Ogerpon-Wellspring', 'Flutter Mane', 'Enamorus', 'Lilligant-Hisui', 'Revavroom-Segin', 'Revavroom-Caph',
+			'Palafin', 'Palafin-Hero',
 		]) {
 			assertBanned(set(species, Sim.Dex.mod('pokerogue').species.get(species).abilities[0]));
 		}
@@ -149,7 +150,7 @@ describe('[Gen 9] PokeRogue Doubles OU', () => {
 		const team = mon => [mon, set('Corviknight', 'Pressure'), set('Tyranitar', 'Sand Stream')];
 		assert.equal(validator.validateTeam(team(set('Garchomp', 'Rough Skin', ['protect'], { passive: false }))), null);
 		for (const mon of [
-			set('Garchomp', 'Rough Skin'), set('Mewtwo', 'Pressure'), set('Gengar', 'Cursed Body', ['protect'], { item: 'Max Mushrooms' }),
+			set('Garchomp', 'Rough Skin'), set('Mewtwo', 'Pressure'), set('Palafin', 'Zero to Hero'), set('Gengar', 'Cursed Body', ['protect'], { item: 'Max Mushrooms' }),
 			set('Grafaiai', 'Poison Touch', ['spore']), set('Kingambit', 'Defiant', ['bitterblade'], { passive: false }),
 			set('Hypno', 'Insomnia', ['protect'], { item: 'Focus Band' }),
 		]) {
