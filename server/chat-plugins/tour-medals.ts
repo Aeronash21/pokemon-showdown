@@ -65,6 +65,22 @@ export function addMedal(userid: ID, formatid: ID, tier: Tier, count = 1) {
 	save();
 }
 
+/**
+ * Medals for tournaments from before tournament medals existed, given once (marked by
+ * SEED_MARKER: to give more, add them here and bump its number).
+ */
+const SEEDED_MEDALS: [ID, ID, Tier][] = [
+	['simplyagoober' as ID, 'gen9ndsharedpowerrandbats' as ID, 'gold'],
+	['cubehead74' as ID, 'gen9pokerogueou' as ID, 'gold'],
+	['ilackbraincellz' as ID, 'gen9ndsharedpowerrandbats' as ID, 'silver'],
+	['ilackbraincellz' as ID, 'gen9pokerogueou' as ID, 'silver'],
+];
+const SEED_MARKER = 'config/chat-plugins/tour-medals-seeded-1';
+if (!FS(SEED_MARKER).existsSync()) {
+	for (const [userid, formatid, tier] of SEEDED_MEDALS) addMedal(userid, formatid, tier);
+	FS(SEED_MARKER).writeSync('');
+}
+
 function bestTier(counts: Counts) {
 	return TIERS.find(tier => counts[tier]) || null;
 }
