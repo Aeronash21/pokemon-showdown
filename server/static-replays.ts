@@ -56,6 +56,7 @@ export function replayFileHTML(replay: StaticReplay, fullid: string, client: str
 	const log = replay.log.replace(/\//g, '\\/');
 	return `<!DOCTYPE html>
 <meta charset="utf-8" />
+<meta name="robots" content="noindex" />
 <!-- version 1 -->
 <title>${format} replay: ${players.join(' vs. ')}</title>
 <style>
@@ -117,6 +118,7 @@ export const INDEX_PAGE = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="robots" content="noindex" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Replays</title>
 <style>

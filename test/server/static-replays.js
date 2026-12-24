@@ -6,7 +6,7 @@ const assert = require('assert').strict;
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { saveStaticReplay } = require('../../dist/server/static-replays');
+const { saveStaticReplay, replayFileHTML, INDEX_PAGE } = require('../../dist/server/static-replays');
 
 describe('Replays saved as pages', () => {
 	let dir, nofswriting;
@@ -64,5 +64,11 @@ describe('Replays saved as pages', () => {
 
 	it('refuses IDs that could leave the folder', async () => {
 		await assert.rejects(saveStaticReplay(dir, replay({ id: '../evil' }), 'example.duckdns.org'));
+	});
+
+	it('asks search engines not to index replays or the list', () => {
+		const noindex = '<meta name="robots" content="noindex" />';
+		assert(replayFileHTML(replay(), 'gen9ou-1', 'example.duckdns.org').includes(noindex));
+		assert(INDEX_PAGE.includes(noindex));
 	});
 });
