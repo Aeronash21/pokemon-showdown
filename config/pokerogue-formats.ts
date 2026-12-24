@@ -102,6 +102,54 @@ function bitterBladeCheck(this: import('../sim/team-validator').TeamValidator, s
 	}
 }
 
+// PokeRogue 2v2 (Bring 6 Pick 3) and PokeRogue Doubles OU: the same bans
+const POKEROGUE_DOUBLES_RULESET = [
+	// (Standard Doubles without its Acupressure and Gravity bans; OHKO Clause: Fissure, Guillotine,
+	// Horn Drill, Sheer Cold)
+	'Standard AG', 'Species Clause', 'Nickname Clause', 'OHKO Clause', 'Sleep Clause Mod', 'PokeRogue Mod',
+	'PokeRogue All Moves', 'Terastal Clause',
+];
+const POKEROGUE_DOUBLES_BANLIST_NOTES = [
+	`Bitter Blade: only Ceruledge can use it. Sketch: only Smeargle can use it.`,
+	`Banned abilities are banned as passives too.`,
+	`Passive bans: these Pokémon are allowed with their passive switched off in the teambuilder.`,
+];
+const POKEROGUE_DOUBLES_BANLIST = [
+	// Pokémon
+	'Restricted Legendary', 'Mythical',
+	'Latias-Mega', 'Latios-Mega', 'Heatran-Mega', 'Enamorus-Incarnate', 'Chien-Pao', 'Chi-Yu', 'Ogerpon',
+	'Flutter Mane',
+	// Gigantamax
+	'Gengar-Gmax', 'Lapras-Gmax', 'Garbodor-Gmax', 'Melmetal-Gmax', 'Cinderace-Gmax', 'Inteleon-Gmax',
+	'Hatterene-Gmax', 'Alcremie-Gmax', 'Urshifu-Gmax', 'Urshifu-Rapid-Strike-Gmax',
+	// Other: the Starmobiles, Hisuian Lilligant, Mega Raichu Y, Mega Pinsir, Mega Staraptor
+	'Revavroom-Segin', 'Revavroom-Schedar', 'Revavroom-Navi', 'Revavroom-Ruchbah', 'Revavroom-Caph',
+	'Lilligant-Hisui', 'Raichu-Mega-Y', 'Pinsir-Mega', 'Staraptor-Mega',
+	// Abilities (as passives too)
+	'Moody', 'Simple',
+	// Items
+	'Bright Powder', 'Lax Incense', "King's Rock", 'Razor Fang', 'Focus Band',
+	// Moves (Bitter Blade: onValidateSet; the OHKO moves: OHKO Clause)
+	'Assist', 'After You', 'Ally Switch', 'Dark Void', 'Double Team', 'Minimize',
+	'Ditto + Sketch', 'Shroodle + Sketch', 'Grafaiai + Sketch', // (only Smeargle can Sketch)
+	// Passive bans (the Pokémon is allowed with its passive switched off)
+	'Smeargle + Prankster', 'Bisharp + Sword of Ruin', 'Kingambit + Sword of Ruin', 'Garchomp + Arena Trap',
+	'Sylveon + Competitive', 'Sneasler + Scrappy', 'Blacephalon + Magic Guard',
+	'Typhlosion + Drought', // (Hisuian Typhlosion too)
+	'Floette-Eternal + Magic Guard', 'Floette-Mega + Magic Guard',
+	'Orbeetle + Psychic Surge', // (Gigantamax Orbeetle too)
+	'Charizard-Mega-Y + Turboblaze',
+	'Dragonite + Aerilate', // (Mega Dragonite too)
+	'Gardevoir-Mega + Psychic Surge', 'Gallade-Mega + Sharpness', 'Heracross-Mega + Technician',
+	'Froslass-Mega + Queenly Majesty', 'Sceptile-Mega + Tinted Lens', 'Salamence-Mega + Rock Head',
+	'Metagross-Mega + Full Metal Body', 'Aerodactyl-Mega + Rocky Payload',
+	'Brute Bonnet + Chlorophyll',
+	'Thundurus + Drizzle', 'Tornadus + Drizzle', // (their Therian formes too)
+	'Zapdos + Drizzle', 'Moltres + Drought', 'Terrakion + Rocky Payload', 'Cresselia + Shadow Shield',
+	'Walking Wake + Beast Boost', 'Gouging Fire + Beast Boost', 'Raging Bolt + Beast Boost',
+	'Iron Boulder + Sharpness', 'Iron Crown + Sharpness',
+];
+
 export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 	{
 		section: 'PokeRogue',
@@ -382,55 +430,30 @@ export const PokeRogueFormats: import('../sim/dex-formats').FormatList = [
 		gameType: 'multi',
 		searchShow: false,
 		tournamentShow: false,
-		ruleset: [
-			// (Standard Doubles without its Acupressure and Gravity bans; OHKO Clause: Fissure, Guillotine,
-			// Horn Drill, Sheer Cold)
-			'Standard AG', 'Species Clause', 'Nickname Clause', 'OHKO Clause', 'Sleep Clause Mod', 'PokeRogue Mod',
-			'PokeRogue All Moves', 'Terastal Clause', 'Max Team Size = 6', 'Picked Team Size = 3',
-		],
+		ruleset: [...POKEROGUE_DOUBLES_RULESET, 'Max Team Size = 6', 'Picked Team Size = 3'],
 		onValidateSet(set) {
 			return bitterBladeCheck.call(this, set);
 		},
-		banlistNotes: [
-			`Bitter Blade: only Ceruledge can use it. Sketch: only Smeargle can use it.`,
-			`Banned abilities are banned as passives too.`,
-			`Passive bans: these Pokémon are allowed with their passive switched off in the teambuilder.`,
-		],
-		banlist: [
-			// Pokémon
-			'Restricted Legendary', 'Mythical',
-			'Latias-Mega', 'Latios-Mega', 'Heatran-Mega', 'Enamorus-Incarnate', 'Chien-Pao', 'Chi-Yu', 'Ogerpon',
-			'Flutter Mane',
-			// Gigantamax
-			'Gengar-Gmax', 'Lapras-Gmax', 'Garbodor-Gmax', 'Melmetal-Gmax', 'Cinderace-Gmax', 'Inteleon-Gmax',
-			'Hatterene-Gmax', 'Alcremie-Gmax', 'Urshifu-Gmax', 'Urshifu-Rapid-Strike-Gmax',
-			// Other: the Starmobiles, Hisuian Lilligant, Mega Raichu Y, Mega Pinsir, Mega Staraptor
-			'Revavroom-Segin', 'Revavroom-Schedar', 'Revavroom-Navi', 'Revavroom-Ruchbah', 'Revavroom-Caph',
-			'Lilligant-Hisui', 'Raichu-Mega-Y', 'Pinsir-Mega', 'Staraptor-Mega',
-			// Abilities (as passives too)
-			'Moody', 'Simple',
-			// Items
-			'Bright Powder', 'Lax Incense', "King's Rock", 'Razor Fang', 'Focus Band',
-			// Moves (Bitter Blade: onValidateSet; the OHKO moves: OHKO Clause)
-			'Assist', 'After You', 'Ally Switch', 'Dark Void', 'Double Team', 'Minimize',
-			'Ditto + Sketch', 'Shroodle + Sketch', 'Grafaiai + Sketch', // (only Smeargle can Sketch)
-			// Passive bans (the Pokémon is allowed with its passive switched off)
-			'Smeargle + Prankster', 'Bisharp + Sword of Ruin', 'Kingambit + Sword of Ruin', 'Garchomp + Arena Trap',
-			'Sylveon + Competitive', 'Sneasler + Scrappy', 'Blacephalon + Magic Guard',
-			'Typhlosion + Drought', // (Hisuian Typhlosion too)
-			'Floette-Eternal + Magic Guard', 'Floette-Mega + Magic Guard',
-			'Orbeetle + Psychic Surge', // (Gigantamax Orbeetle too)
-			'Charizard-Mega-Y + Turboblaze',
-			'Dragonite + Aerilate', // (Mega Dragonite too)
-			'Gardevoir-Mega + Psychic Surge', 'Gallade-Mega + Sharpness', 'Heracross-Mega + Technician',
-			'Froslass-Mega + Queenly Majesty', 'Sceptile-Mega + Tinted Lens', 'Salamence-Mega + Rock Head',
-			'Metagross-Mega + Full Metal Body', 'Aerodactyl-Mega + Rocky Payload',
-			'Brute Bonnet + Chlorophyll',
-			'Thundurus + Drizzle', 'Tornadus + Drizzle', // (their Therian formes too)
-			'Zapdos + Drizzle', 'Moltres + Drought', 'Terrakion + Rocky Payload', 'Cresselia + Shadow Shield',
-			'Walking Wake + Beast Boost', 'Gouging Fire + Beast Boost', 'Raging Bolt + Beast Boost',
-			'Iron Boulder + Sharpness', 'Iron Crown + Sharpness',
-		],
+		banlistNotes: POKEROGUE_DOUBLES_BANLIST_NOTES,
+		banlist: POKEROGUE_DOUBLES_BANLIST,
+	},
+
+	// ========================================================
+	// DOUBLES OU
+	// ========================================================
+
+	{
+		name: '[Gen 9] PokeRogue Doubles OU',
+		desc: `${POKEROGUE_BUILDER_DESC} Doubles with your own Pok&eacute;Rogue team of 6, with the same bans as ` +
+			`PokeRogue 2v2 (Bring 6 Pick 3).`,
+		mod: 'pokerogue',
+		gameType: 'doubles',
+		ruleset: POKEROGUE_DOUBLES_RULESET,
+		onValidateSet(set) {
+			return bitterBladeCheck.call(this, set);
+		},
+		banlistNotes: POKEROGUE_DOUBLES_BANLIST_NOTES,
+		banlist: POKEROGUE_DOUBLES_BANLIST,
 	},
 
 	// ========================================================

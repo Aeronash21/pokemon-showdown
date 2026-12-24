@@ -1,6 +1,6 @@
 'use strict';
 
-// [Gen 9] PokeRogue 2v2 (Bring 6 Pick 3) (config/pokerogue-formats.ts)
+// [Gen 9] PokeRogue 2v2 (Bring 6 Pick 3) and PokeRogue Doubles OU (config/pokerogue-formats.ts)
 
 const assert = require('./../../assert');
 const Sim = require('./../../../dist/sim');
@@ -121,5 +121,39 @@ describe('[Gen 9] PokeRogue 2v2 (Bring 6 Pick 3)', () => {
 		assertLegal(set('Charizard', 'Blaze', ['protect'], { item: 'Charizardite X' }));
 		assertLegal(set('Gardevoir', 'Trace'));
 		assertLegal(set('Floette', 'Flower Veil'));
+	});
+});
+
+describe('[Gen 9] PokeRogue Doubles OU', () => {
+	const DOUBLES = 'gen9pokeroguedoublesou';
+	const bans = id => {
+		const ruleTable = Sim.Dex.formats.getRuleTable(Sim.Dex.formats.get(id, true));
+		return {
+			rules: [...ruleTable.keys()].filter(rule => !/^(maxteamsize|pickedteamsize)$/.test(rule)).sort(),
+			complex: [...ruleTable.complexBans.map(ban => ban[0])].sort(),
+		};
+	};
+
+	it('is doubles, 6 Pokémon a side, with the same bans as PokeRogue 2v2 (Bring 6 Pick 3)', () => {
+		const format = Sim.Dex.formats.get(DOUBLES, true);
+		const ruleTable = Sim.Dex.formats.getRuleTable(format);
+		assert.equal(format.gameType, 'doubles');
+		assert.equal(ruleTable.maxTeamSize, 6);
+		assert.equal(ruleTable.pickedTeamSize, null);
+		assert.deepEqual(bans(DOUBLES), bans(FORMAT));
+		assert.deepEqual(format.banlistNotes, Sim.Dex.formats.get(FORMAT, true).banlistNotes);
+	});
+
+	it('validates like it', () => {
+		const validator = TeamValidator.get(DOUBLES);
+		const team = mon => [mon, set('Corviknight', 'Pressure'), set('Tyranitar', 'Sand Stream')];
+		assert.equal(validator.validateTeam(team(set('Garchomp', 'Rough Skin', ['protect'], { passive: false }))), null);
+		for (const mon of [
+			set('Garchomp', 'Rough Skin'), set('Mewtwo', 'Pressure'), set('Gengar', 'Cursed Body', ['protect'], { item: 'Max Mushrooms' }),
+			set('Grafaiai', 'Poison Touch', ['spore']), set('Kingambit', 'Defiant', ['bitterblade'], { passive: false }),
+			set('Hypno', 'Insomnia', ['protect'], { item: 'Focus Band' }),
+		]) {
+			assert(validator.validateTeam(team(mon)), `${mon.species} should be refused`);
+		}
 	});
 });
