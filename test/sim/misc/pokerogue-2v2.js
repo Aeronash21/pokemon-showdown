@@ -157,4 +157,35 @@ describe('[Gen 9] PokeRogue Doubles OU', () => {
 			assert(validator.validateTeam(team(mon)), `${mon.species} should be refused`);
 		}
 	});
+
+	it('Revival Blessing brings a Mega Evolved or Gigantamax Pokémon back in that form', () => {
+		for (const [species, ability, item, forme, formeAbility] of [
+			['Medicham', 'Pure Power', 'Medichamite', 'Medicham-Mega', 'purepower'],
+			['Charizard', 'Blaze', 'Charizardite X', 'Charizard-Mega-X', 'toughclaws'],
+			['Snorlax', 'Immunity', 'Max Mushrooms', 'Snorlax-Gmax', 'thickfat'],
+		]) {
+			const battle = new Sim.Battle({ formatid: DOUBLES, seed: [1, 2, 3, 4] });
+			battle.setPlayer('p1', { team: [
+				set(species, ability, ['memento'], { item }), set('Rabsca', 'Synchronize', ['splash', 'revivalblessing']),
+				set('Chansey', 'Natural Cure', ['splash']),
+			] });
+			battle.setPlayer('p2', { team: [set('Blissey', 'Natural Cure', ['splash']), set('Lapras', 'Shell Armor', ['splash'])] });
+			battle.makeChoices();
+			const pokemon = battle.p1.active[0];
+			battle.makeChoices('move memento 1 mega, move splash', 'auto');
+			assert.fainted(pokemon);
+			const { atk } = pokemon.storedStats;
+			battle.makeChoices('switch 3, pass');
+			battle.makeChoices('move splash, move revivalblessing', 'auto');
+			battle.makeChoices('pass, switch 3');
+			assert.equal(pokemon.hp, Math.floor(pokemon.maxhp / 2), `${forme}'s HP`);
+			battle.makeChoices('switch 3, move splash', 'auto');
+			assert.equal(battle.p1.active[0], pokemon);
+			assert.species(pokemon, forme);
+			assert.equal(pokemon.ability, formeAbility);
+			assert.equal(pokemon.storedStats.atk, atk);
+			assert(battle.log.some(line => line.startsWith('|switch|p1a: ') && line.includes(`|${forme},`)), `${forme} on the field`);
+			battle.destroy();
+		}
+	});
 });

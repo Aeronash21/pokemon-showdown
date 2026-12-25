@@ -752,7 +752,11 @@ export const Scripts: ModdedBattleScriptsData = {
 				}
 				return changed;
 			}
+			const { formeRegression } = this;
 			const changed = Pokemon.prototype.formeChange.call(this, speciesId, source, isPermanent, abilitySlot, message);
+			// Mega Evolution, Gigantamax and Primal Reversion last after fainting, as in PokéRogue (and
+			// Champions): Revival Blessing brings the Pokémon back in that form, not its base one.
+			if (changed && isPermanent && source?.effectType === 'Item') this.formeRegression = formeRegression;
 			// (Ability Randomizer: it keeps its random ability after switching out too)
 			if (this.m.formeAbility) {
 				this.baseAbility = this.m.formeAbility;
