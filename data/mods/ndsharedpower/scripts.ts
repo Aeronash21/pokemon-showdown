@@ -44,6 +44,14 @@ export const Scripts: ModdedBattleScriptsData = {
 
 	gen: 9,
 
+	init() {
+		// Champions: no move has more than 20 PP (as data/mods/champions/scripts.ts, whose moves
+		// these are; done here too, so it doesn't depend on a Champions format having loaded)
+		for (const id in this.data.Moves) {
+			if (this.data.Moves[id].pp > 20) this.modData('Moves', id).pp = 20;
+		}
+	},
+
 	field: {
 		inherit: true,
 		...(SharedPowerScripts.field || {}),

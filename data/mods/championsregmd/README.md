@@ -5,6 +5,8 @@ commit 71f3f3178, 2026-12-16): the M-D roster, learnsets and the December
 2026 balance changes. This server's own `champions` mod is still the older
 data its `[Gen 9 Champions]` formats (and the PokéRogue formats' Champions
 changes, see `pokerogue/champions-changes.ts`) use, so this is kept apart.
+Its moves do have the December 2026 changes (Frost Breath, Metal Sound, Rock
+Slide, Screech, Steel Wing); `championsregmb` keeps the values from before.
 
 `pokedex.ts` and Greninjite's Greninja-Bond entry in `items.ts` add Showdown
 base-data changes from the same update (Mega Heatran's Water Compaction,
