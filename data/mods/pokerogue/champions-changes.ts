@@ -21,6 +21,8 @@ import {Moves as ChampionsMoves} from '../champions/moves';
 import {Abilities as ChampionsAbilities} from '../champions/abilities';
 import {Conditions as ChampionsConditions} from '../champions/conditions';
 import {Scripts as ChampionsScripts} from '../champions/scripts';
+import {MovesText} from '../../text/moves';
+import {AbilitiesText} from '../../text/abilities';
 
 /**
  * Champions' battle script changes, for a mod's `actions`: a move's after-hit
@@ -123,6 +125,26 @@ export function applyChampionsChanges(dex: ModdedDex) {
 	// Champions: no move has more than 20 PP.
 	for (const id in dex.data.Moves) {
 		if (dex.data.Moves[id].pp > 20) dex.modData('Moves', id).pp = 20;
+	}
+	applyChampionsText(dex);
+}
+
+/**
+ * Champions' descriptions for the moves and abilities it changed (the `champions` entries in
+ * data/text), as the mod's own desc / shortDesc, which take priority over data/text's main-series
+ * text (on the server and in the client's teambuilder and tooltips). A description the mod
+ * already has (its own change, such as PokéRogue's Zippy Zap) is kept.
+ */
+function applyChampionsText(dex: ModdedDex) {
+	for (const [table, text] of [['Moves', MovesText], ['Abilities', AbilitiesText]] as const) {
+		for (const [id, entry] of Object.entries(text)) {
+			const champions = (entry as AnyObject).champions as {desc?: string, shortDesc?: string} | undefined;
+			if (!champions || !dex.data[table][id]) continue;
+			if ((dex.data[table][id] as AnyObject).desc || (dex.data[table][id] as AnyObject).shortDesc) continue;
+			const data = dex.modData(table, id) as AnyObject;
+			data.desc = champions.desc || champions.shortDesc;
+			data.shortDesc = champions.shortDesc || champions.desc;
+		}
 	}
 }
 

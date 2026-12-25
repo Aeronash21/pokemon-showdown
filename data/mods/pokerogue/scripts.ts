@@ -583,6 +583,9 @@ export const Scripts: ModdedBattleScriptsData = {
 					if (original[field] === undefined) delete entry[field];
 					else entry[field] = original[field];
 				}
+				// ...and its main-series description (data/text), not Champions'
+				delete entry.desc;
+				delete entry.shortDesc;
 			}
 		}
 
