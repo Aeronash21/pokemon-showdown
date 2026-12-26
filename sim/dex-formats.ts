@@ -814,8 +814,10 @@ export class DexFormats {
 	}
 	getRuleTable(format: Format, depth = 1, repeals?: Map<string, number>): RuleTable {
 		if (format.ruleTable && !repeals) return format.ruleTable;
-		if (format.name.length > 50) {
-			throw new Error(`Format "${format.name}" has a name longer than 50 characters`);
+		// (Showdown's own limit is 50, for its ladder database; this server's has none. The longest
+		// here are the PokéRogue challenge formats without biomes.)
+		if (format.name.length > 60) {
+			throw new Error(`Format "${format.name}" has a name longer than 60 characters`);
 		}
 		if (depth === 1) {
 			const dex = this.dex.mod(format.mod);

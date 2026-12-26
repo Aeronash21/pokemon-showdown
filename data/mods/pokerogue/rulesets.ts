@@ -965,6 +965,17 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		},
 		// (PokeRogue Mod's onBegin leaves every passive off)
 	},
+	pokeroguenobiomes: {
+		effectType: 'Rule',
+		name: 'PokeRogue No Biomes',
+		desc: "Battles don't take place in a Pok&eacute;Rogue biome: without a terrain, Nature Power becomes Tri " +
+			"Attack, Camouflage makes the user Normal-type, and Secret Power can paralyse.",
+		onBegin() {
+			this.add('rule', 'PokeRogue No Biomes: Without a terrain, Nature Power becomes Tri Attack, Camouflage makes ' +
+				'the user Normal-type, and Secret Power can paralyse');
+		},
+		// (PokeRogue Mod's onBegin leaves the biome out; the moves are in moves.ts)
+	},
 	pokeroguecustompassives: {
 		effectType: 'Rule',
 		name: 'PokeRogue Custom Passives',
@@ -1240,13 +1251,15 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onBegin() {
 			// The battle takes place in a random PokéRogue biome (PokeRogueBiomes),
 			// which decides Nature Power, Camouflage and Secret Power. (The client
-			// shows its background.)
-			const biome = this.dex.deepClone(this.sample(Object.values(PokeRogueBiomes)));
-			this.formatData.pokeRogueBiome = biome;
-			// (the client reads the name from this, up to the " - ")
-			this.add('rule', `Biome: ${biome.name} - Nature Power becomes ` +
-				`${this.dex.moves.get(biome.naturePower).name}, Camouflage makes the user ${biome.camouflage}-type, ` +
-				`and Secret Power can ${biome.secretPowerText}`);
+			// shows its background.) Not with 'PokeRogue No Biomes'.
+			if (!this.ruleTable.has('pokeroguenobiomes')) {
+				const biome = this.dex.deepClone(this.sample(Object.values(PokeRogueBiomes)));
+				this.formatData.pokeRogueBiome = biome;
+				// (the client reads the name from this, up to the " - ")
+				this.add('rule', `Biome: ${biome.name} - Nature Power becomes ` +
+					`${this.dex.moves.get(biome.naturePower).name}, Camouflage makes the user ${biome.camouflage}-type, ` +
+					`and Secret Power can ${biome.secretPowerText}`);
+			}
 
 			for (const pokemon of this.getAllPokemon()) {
 				// Shedinja's Tera Type is always Bug.

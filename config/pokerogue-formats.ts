@@ -637,3 +637,39 @@ for (const baseName of ['OU', 'Ubers', 'AG']) {
 		});
 	}
 }
+
+// ========================================================
+// NO BIOMES
+// Every PokéRogue format above, with no biome: Nature Power, Camouflage and
+// Secret Power only depend on the terrain. (The PokeRogue Champions formats
+// don't have biomes.) The challenge formats' ones have their own section.
+// ========================================================
+
+{
+	const isBiomeFormat = (format: typeof PokeRogueFormats[number]): format is FormatData & {name: string} => (
+		'name' in format && format.mod === 'pokerogue'
+	);
+	const challengesStart = PokeRogueFormats.findIndex(
+		format => 'section' in format && format.section === 'PokeRogue Challenges'
+	);
+	const mainFormats = PokeRogueFormats.slice(0, challengesStart).filter(isBiomeFormat);
+	const challengeFormats = PokeRogueFormats.slice(challengesStart).filter(isBiomeFormat);
+	for (const [section, formats] of [
+		['PokeRogue No Biomes', mainFormats], ['PokeRogue Challenges No Biomes', challengeFormats],
+	] as const) {
+		PokeRogueFormats.push({section, column: 2});
+		for (const base of formats) {
+			PokeRogueFormats.push({
+				...base,
+				name: `${base.name} (No Biomes)`,
+				desc: `No biomes: without a terrain, Nature Power becomes Tri Attack, Camouflage makes the user ` +
+					`Normal-type, and Secret Power can paralyse. Otherwise the same as ${base.name.slice(8)}. ${base.desc || ''}`,
+				ruleset: [...base.ruleset || [], 'PokeRogue No Biomes'],
+				banlistNotes: [
+					`No Biomes: battles have no PokéRogue biome (it decides Nature Power, Camouflage and Secret Power).`,
+					...base.banlistNotes || [],
+				],
+			});
+		}
+	}
+}

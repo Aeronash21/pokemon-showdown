@@ -38,10 +38,9 @@ function set(species, moves, extra = {}) {
 	};
 }
 
-const BOSS_FORMATS = ['gen9pokeroguebossbattle', 'gen9pokeroguebossbattle2v1'];
 function startBattle(format) {
 	const battle = new Battle({ formatid: format.id, seed: [1, 2, 3, 4] });
-	const isBossBattle = BOSS_FORMATS.includes(format.id);
+	const isBossBattle = format.id.includes('bossbattle');
 	const slots = ['multi', 'freeforall'].includes(format.gameType) ? ['p1', 'p2', 'p3', 'p4'] : ['p1', 'p2'];
 	for (const slot of slots) {
 		if (isBossBattle && slot === 'p4') {
