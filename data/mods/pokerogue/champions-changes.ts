@@ -17,6 +17,7 @@
  * on switching, and CHAMPIONS_ACTIONS / CHAMPIONS_POKEMON below, which the
  * mods' scripts add.
  */
+import {Pokemon} from '../../../sim/pokemon';
 import {Moves as ChampionsMoves} from '../champions/moves';
 import {Abilities as ChampionsAbilities} from '../champions/abilities';
 import {Conditions as ChampionsConditions} from '../champions/conditions';
@@ -34,10 +35,24 @@ export const CHAMPIONS_ACTIONS = {
 };
 /**
  * ...and for a mod's `pokemon`: no Trick Room speed underflow (in Trick Room,
- * every Pokémon simply moves in reverse Speed order).
+ * every Pokémon simply moves in reverse Speed order), and Mega Evolution (and
+ * Gigantamax, Primal Reversion and Ultra Burst) lasts after fainting, so
+ * Revival Blessing brings the Pokémon back in that form, not its base one.
  */
 export const CHAMPIONS_POKEMON = {
 	getActionSpeed: ChampionsScripts.pokemon!.getActionSpeed!,
+	formeChange(
+		this: Pokemon, speciesId: string | Species, source?: Effect | null, isPermanent?: boolean,
+		abilitySlot?: '0' | '1' | 'H' | 'S', message?: string
+	) {
+		const { formeRegression } = this;
+		const changed = Pokemon.prototype.formeChange.call(this, speciesId, source, isPermanent, abilitySlot, message);
+		// (Mix and Mega's Terastal forms come from an item too, but they end with the Terastallization)
+		if (changed && isPermanent && source?.effectType === 'Item' && !this.terastallized) {
+			this.formeRegression = formeRegression;
+		}
+		return changed;
+	},
 };
 
 /**
