@@ -6025,7 +6025,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				this.add('-singleturn', pokemon, 'move: Focus Punch');
 			},
 			onHit(pokemon, source, move) {
-				if (move.category !== 'Status') {
+				// (surviving a one-hit KO move, such as with a Focus Sash, doesn't break its focus)
+				if (move.category !== 'Status' && !move.ohko) {
 					this.effectState.lostFocus = true;
 				}
 			},

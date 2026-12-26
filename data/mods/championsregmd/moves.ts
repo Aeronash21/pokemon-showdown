@@ -306,7 +306,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				const action = this.queue.willMove(target);
 				if (!action) {
 					this.effectState.duration!++;
-				} else if (action.moveid !== move.id && !target.hasItem('mentalherb')) {
+				} else if (action.moveid !== move.id && move.id !== 'focuspunch' && !target.hasItem('mentalherb')) {
 					this.queue.changeAction(target, {
 						choice: 'move',
 						// target: undefined,
@@ -315,7 +315,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 					});
 				}
 			},
-			onOverrideAction: undefined, // no inherit
+			// (this server's: Focus Punch is used at the chosen move's priority, without charging, so it can't
+			// lose its focus; any other move already replaced the chosen one, in onStart)
+			onOverrideAction(pokemon, target, move) {
+				if (this.effectState.move === 'focuspunch' && move.id !== 'focuspunch') return 'focuspunch';
+			},
 		},
 	},
 	esperwing: {

@@ -520,6 +520,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				return null;
 			}
 		},
+		condition: {
+			inherit: true,
+			onHit(pokemon, source, move) {
+				if (move.category !== 'Status') {
+					this.effectState.lostFocus = true;
+				}
+			},
+		},
 	},
 	foresight: {
 		inherit: true,

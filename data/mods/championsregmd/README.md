@@ -18,4 +18,8 @@ written the way this server's engine expects: in `scripts.ts`,
 HP check before `runEvent('EmergencyExit', ...)`; in `abilities.ts`,
 Emergency Exit and Wimp Out without that HP check (the caller makes it).
 
+In `moves.ts`, a Pokémon Encored into Focus Punch uses it at the priority of the
+move it chose, without charging (this server's rule for every format from Gen 5
+on; Showdown's Champions uses Focus Punch's own priority).
+
 Used by `championspokerogue` (the PokeRogue Champions formats).

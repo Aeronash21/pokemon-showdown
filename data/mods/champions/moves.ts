@@ -295,7 +295,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (!action) {
 					this.effectState.duration!++;
 					// TODO: this is a quick fix, check if move priority is changed when Mental Herb cures Encore
-				} else if (action.moveid !== move.id && !target.hasItem('mentalherb')) {
+					// (Focus Punch: used at the chosen move's priority instead, without charging; see onOverrideAction)
+				} else if (action.moveid !== move.id && move.id !== 'focuspunch' && !target.hasItem('mentalherb')) {
 					const priority = action.priority -
 						this.dex.moves.get(action.moveid).priority +
 						this.dex.moves.get(move.id).priority;
